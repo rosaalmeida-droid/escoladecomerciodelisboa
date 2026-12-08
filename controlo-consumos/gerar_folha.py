@@ -86,7 +86,7 @@ rows = [
     ("5. Guia Transferência", "Parte 1 da guia: produção para o bar e aproveitamento de excedentes de produção, com estado, método de conservação e data. Destino: Bar, Outro evento ou Oferta (ex.: Festival das Sopas: a folha calcula o valor da oferta). No fecho, o bar regista doses recebidas, vendidas, preço praticado, pessoal e rejeitadas. A Florinda confirma a receita entregue pelo bar."),
     ("6. Guia - Complementares", "Parte 2 da mesma guia, só se aplicável: matérias-primas complementares, não incluídas na requisição, utilizadas na regeneração, transformação ou finalização das preparações aproveitadas (economato, arca, bar ou compra específica). Em compras, escrever o preço pago."),
     ("7. Saídas Economato", "Tudo o que sai do economato sem requisição e sem guia, pela cozinha ou pelo bar (o bar também regista, mesmo quando leva para um pedido da cozinha). Se a saída já está na parte 2 de uma guia, não repetir."),
-    ("Avaliação", "No fim, o Resumo avalia o resultado com a comparticipação (G + P): Positivo forte (margem igual ou acima da margem normal da restauração, 65%), Positivo fraco (positivo mas abaixo dessa margem), Negativo próximo do custo (as receitas cobrem pelo menos 70% dos custos) e Muito negativo (cobrem menos de 70%). Os limites mudam-se na folha Equivalências Bar."),
+    ("Avaliação", "No fim, o Resumo calcula o food cost (custo das matérias-primas C ÷ receitas D + E + F + P, incluindo a comparticipação da escola) e avalia o resultado: Positivo forte (food cost até 35%, o normal na restauração), Positivo fraco (entre 35% e 100%), Negativo próximo do custo (entre 100% e 140%) e Muito negativo (acima de 140%). Os limites mudam-se na folha Equivalências Bar."),
     ("8. Resumo por Atividade", "Contas finais com as mesmas letras da guia em papel: H requisição prevista · A custo real das matérias-primas requisitadas (todas as faturas) · B matérias-primas complementares · C = A + B custo total de produção · D receita do serviço · E receita do bar · F transferido para outros eventos · G = D + E + F - C resultado · O valor de oferta (informativo) · custo por refeição servida."),
     ("9. Cenários", "Antes de decidir o aproveitamento dos excedentes: compara sopa, feijoada, as duas, ou oferta. Basta mudar as células amarelas."),
     ("10. Inventário Economato", "Contagem mensal de todos os produtos e quantidades, feita pela pessoa do apoio à cozinha (pode ser em aula técnica). Assinala o que está a acabar o prazo."),
@@ -147,8 +147,8 @@ eq.column_dimensions["E"].width = 34; eq.column_dimensions["F"].width = 14; eq.c
 eq["E9"] = "Avaliação do resultado final (G + P)"; eq["F9"] = "Valor"
 for c in (eq["E9"], eq["F9"]):
     fmt_cell(c, bold=True, color=WHITE, fill=TEAL, align="center", wrap=True); c.border = BOX
-for i, (t, v, n) in enumerate((("Margem normal da restauração: a partir daqui é Positivo forte", 0.65, "Margem = (G + P) ÷ receitas (D + E + F + P). Na restauração, o custo das matérias-primas ronda 30 a 35% do preço de venda, ou seja, margem de 65 a 70%."),
-                               ("Cobertura mínima dos custos: até aqui é Negativo próximo do custo", 0.70, "Cobertura = receitas (D + E + F + P) ÷ custo total (C). Abaixo deste valor, o resultado é Muito negativo.")), start=10):
+for i, (t, v, n) in enumerate((("Food cost de referência da restauração: até aqui é Positivo forte", 0.35, "Food cost = custo das matérias-primas (C) ÷ receitas (D + E + F + P). Na restauração, o food cost normal ronda 28 a 35%."),
+                               ("Food cost limite: acima de 100% e até aqui é Negativo próximo do custo", 1.40, "Entre 35% e 100%: Positivo fraco. Entre 100% e este valor: Negativo próximo do custo. Acima: Muito negativo.")), start=10):
     a_, b_ = eq.cell(row=i, column=5, value=t), eq.cell(row=i, column=6, value=v)
     fmt_cell(a_, wrap=True); fmt_cell(b_, fill=INPUT, num='0%'); a_.border = BOX; b_.border = BOX; b_.comment = Comment(n, "ECL")
     eq.row_dimensions[i].height = 28
@@ -422,7 +422,7 @@ R0 = 4  # primeira linha de dados
 GT = "'Guia Transferência'!$"
 def gcol(k): return GT + G[k] + ":$" + G[k]
 RC = ["atv", "notas", "tipo", "p_prev", "p_pres", "p_pag", "faltam", "est", "real", "dif_req", "apoio", "receb_ev", "custo", "custo_pp", "doses", "prev_bar",
-      "realiz", "entregue", "cedido", "oferta", "rejeit", "receita", "resultado", "compart", "res_comp", "receitas", "margem", "aval", "guias", "pag"]
+      "realiz", "entregue", "cedido", "oferta", "rejeit", "receita", "resultado", "compart", "res_comp", "receitas", "fc", "margem", "aval", "guias", "pag"]
 Rz = {k: L(i + 1) for i, k in enumerate(RC)}
 def rg(expr): return expr.replace("{r}", "\x00").replace("{a}", "\x01").format(**Rz).replace("\x00", "{r}").replace("\x01", "{a}")
 def atc(k): return "Atividades!" + A_[k] + "{a}"
@@ -454,8 +454,9 @@ res_cols = [
     ("P · Comparticipação da escola (€)", 12, EUR, '=IF(A{r}="","",N(' + atc("compart") + '))'),
     ("G + P · Resultado com comparticipação da escola (€)", 13, EUR, rg('=IF(A{r}="","",{resultado}{r}+{compart}{r})')),
     ("Receitas totais D + E + F + P (€)", 12, EUR, rg('=IF(A{r}="","",{receita}{r}+{realiz}{r}+{cedido}{r}+{compart}{r})')),
+    ("Food cost = C ÷ receitas", 10, PCT, rg('=IF(OR(A{r}="",{receitas}{r}=0),"",{custo}{r}/{receitas}{r})')),
     ("Margem = (G + P) ÷ receitas", 10, PCT, rg('=IF(OR(A{r}="",{receitas}{r}=0),"",{res_comp}{r}/{receitas}{r})')),
-    ("Avaliação do resultado", 22, None, rg("=IF(OR(A{r}=\"\",AND({custo}{r}=0,{receitas}{r}=0)),\"\",IF({res_comp}{r}>=0,IF(N({margem}{r})>='Equivalências Bar'!$F$10,\"Positivo forte\",\"Positivo fraco\"),IF({receitas}{r}/{custo}{r}>='Equivalências Bar'!$F$11,\"Negativo próximo do custo\",\"Muito negativo\")))")),
+    ("Avaliação do resultado (pelo food cost)", 22, None, rg("=IF(OR(A{r}=\"\",AND({custo}{r}=0,{receitas}{r}=0)),\"\",IF({receitas}{r}=0,\"Muito negativo\",IF({fc}{r}<='Equivalências Bar'!$F$10,\"Positivo forte\",IF({fc}{r}<=1,\"Positivo fraco\",IF({fc}{r}<='Equivalências Bar'!$F$11,\"Negativo próximo do custo\",\"Muito negativo\")))))")),
     ("Guias por fechar", 8, INT, '=IF(A{r}="","",COUNTIFS(' + gcol("orig") + ',A{r},' + gcol("fecho") + ',"<>Sim"))'),
     ("Pagamentos (Catarina)", 13, None, '=IF(A{r}="","",IF(' + atc("pag_ok") + '="Sim","Confirmado",IF(N(' + atc("receita") + ')=0,"","Por confirmar")))'),
 ]

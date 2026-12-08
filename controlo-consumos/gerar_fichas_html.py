@@ -137,12 +137,12 @@ verso = f'''<div class="page">
           <tr class="tot g"><td class="L">G</td><td><b>Resultado = D + E + F − C</b></td><td class="src">positivo: excedente · negativo: custo formativo</td><td data-k="cG"></td></tr>
           <tr><td class="L">P</td><td>Comparticipação da escola</td><td class="src">bloco 8: 7 € por aluno, 3 € por professor ou familiar</td><td data-k="cP"></td></tr>
           <tr class="tot g"><td class="L">G + P</td><td><b>Resultado com a comparticipação da escola</b></td><td class="src">valor real do serviço, ao preço de referência</td><td data-k="cGP"></td></tr>
-          <tr class="sub2"><td class="L">M</td><td>Margem = (G + P) ÷ (D + E + F + P)</td><td class="src">cobertura dos custos = (D + E + F + P) ÷ C</td><td data-k="cM"></td></tr>
+          <tr class="sub2"><td class="L">FC</td><td>Food cost = C ÷ (D + E + F + P)</td><td class="src">custo das matérias-primas ÷ receitas</td><td data-k="cM"></td></tr>
           <tr class="sub2"><td class="L">O</td><td>Valor de oferta (informativo, não entra no resultado)</td><td class="src">frente: doses × preço de tabela</td><td data-k="cO"></td></tr>
           <tr class="sub2"><td class="L">C ÷ R</td><td>Custo por refeição servida</td><td class="src">C ÷ refeições servidas (bloco 8)</td><td data-k="cPP"></td></tr>
         </table>
         <div class="conc" data-k="concl"><b>Avaliação de G + P:</b> {box("cc0", "Positivo forte")} {box("cc1", "Positivo fraco")} {box("cc2", "Negativo próximo do custo")} {box("cc3", "Muito negativo")}
-          <div class="rule">Positivo: <b>forte</b> se a margem M for 65% ou mais (margem normal da restauração), <b>fraco</b> se for menor. Negativo: <b>próximo do custo</b> se as receitas cobrirem 70% ou mais de C, <b>muito negativo</b> se cobrirem menos.</div>
+          <div class="rule">Pelo food cost (FC): <b>positivo forte</b> até 35% (o normal na restauração) · <b>positivo fraco</b> de 35% a 100% · <b>negativo próximo do custo</b> de 100% a 140% · <b>muito negativo</b> acima de 140%.</div>
           <div class="obs" data-k="cobs">Observações:</div></div>
         <div class="two-sign"><div><span class="lbl">Coordenação de cozinha</span>{signl("sg8")}</div><div><span class="lbl">Catarina: verificado</span>{signl("sg9")}</div></div>
       </div>

@@ -13,7 +13,7 @@ A ideia é seguir sempre o mesmo caminho, com quatro documentos:
 1. Requisição: o professor pede o que precisa e fica com o custo previsto.
 2. Registo de Receção: a Raquel Ratado recebe as matérias-primas e confere as faturas com a requisição. Quando são várias faturas (talho, frutaria, mercearia), cada uma fica identificada. O que sobra das embalagens fica no economato e não conta para a atividade. A Florinda arquiva as faturas com o registo.
 3. Guia de Transferência Interna: sempre que há produção para o bar ou aproveitamento de excedentes. Regista-se o produto, o método de conservação e a data (fundamental para não vendermos nada que tenha estado exposto em buffet), as doses e o valor previsto. Quem recebe confirma o que chegou, o que vendeu e a que preço.
-4. Contas finais, no verso da guia: o custo de tudo, o que se recebeu do almoço, o que rendeu no bar e a comparticipação da escola. No fim, o resultado fica avaliado como positivo forte, positivo fraco, negativo próximo do custo ou muito negativo.
+4. Contas finais, no verso da guia: o custo de tudo, o que se recebeu do almoço, o que rendeu no bar e a comparticipação da escola. No fim, o resultado é avaliado pelo food cost, o peso das matérias-primas nas receitas: positivo forte até 35%, que é o normal na restauração, positivo fraco até 100%, negativo próximo do custo até 140% e muito negativo acima disso.
 
 Cada parte tem um responsável, e isso fica escrito na própria guia:
 
@@ -23,7 +23,7 @@ Cada parte tem um responsável, e isso fica escrito na própria guia:
 4. Florinda: confirma a receita do bar com os produtos dessa guia.
 5. Tu: confirmas os pagamentos e as contas finais.
 
-Para testar, fiz o exemplo do cozido à portuguesa que fiz com o 3.º ACP a 4 de dezembro, para 20 pessoas: 10 externos, 8 professores ou familiares e 2 alunos. Recebemos 238,00 € e faltam pagar 2 professores. Com os excedentes fez-se uma sopa, que foi congelada e depois vendida no bar por 33,60 €. Somando a comparticipação da escola (38,00 €) e tirando todos os custos (78,22 €), o resultado foi 231,38 €, com uma margem de 75%. Hoje nada disto aparece em lado nenhum.
+Para testar, fiz o exemplo do cozido à portuguesa que fiz com o 3.º ACP a 4 de dezembro, para 20 pessoas: 10 externos, 8 professores ou familiares e 2 alunos. Recebemos 238,00 € e faltam pagar 2 professores. Com os excedentes fez-se uma sopa, que foi congelada e depois vendida no bar por 33,60 €. Somando a comparticipação da escola (38,00 €) e tirando todos os custos (78,22 €), o resultado foi 231,38 €, com um food cost de 25%: positivo forte. Hoje nada disto aparece em lado nenhum.
 
 Junto as fichas, os casos de estudo já preenchidos e o Excel, que faz as contas sozinho. Ainda vou trabalhar isto com os colegas, por isso tudo o que achares que se deve mudar é bem-vindo.
 
