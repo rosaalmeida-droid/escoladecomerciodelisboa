@@ -79,7 +79,7 @@ rows = [
     ("Cabeçalho escuro", "Coluna a preencher. Cabeçalho cinzento-azulado: coluna automática."),
     (None, None),
     ("Circuito", None),
-    ("1. Atividades", "Registar a atividade antes de tudo, com um nome que não se repita (ex.: Almoço Cozido 04/12). Almoços pedagógicos: inscritos e pagamentos por tipo de pessoa, com quatro preços: alunos 8 €, professores e familiares de alunos ou professores 12 €, externos à escola 15 €, takeaway 10 €. O preço de referência é 15 €: a diferença é a margem que a escola oferece (7 € por aluno, 3 € por professor ou familiar, 5 € por takeaway; alterável na folha Equivalências Bar). Nas contas finais, G é o resultado de caixa (o dinheiro que entrou de facto), P é a margem oferecida pela escola e G + P é o resultado se tudo fosse cobrado a 15 €. A folha calcula quem falta pagar, o valor recebido e o valor por receber. Coffee breaks: valor e n.º da fatura. Os pagamentos são registados pelo responsável pelo serviço de restaurante e confirmados pela Catarina."),
+    ("1. Atividades", "Registar a atividade antes de tudo, com um nome que não se repita (ex.: Almoço Cozido 04/12). Almoços pedagógicos: inscritos e pagamentos por tipo de pessoa, com quatro preços: alunos 8 €, professores e familiares de alunos ou professores 12 €, externos à escola 15 €, takeaway 10 €. O preço de referência é 15 €: a diferença é a margem que a escola oferece (7 € por aluno, 3 € por professor ou familiar, o takeaway tem referência de 10 €, porque não inclui bebidas, e não tem margem; alterável na folha Equivalências Bar). Nas contas finais, G é o resultado de caixa (o dinheiro que entrou de facto), P é a margem oferecida pela escola e G + P é o resultado se tudo fosse cobrado ao preço de referência. A folha calcula quem falta pagar, o valor recebido e o valor por receber. Coffee breaks: valor e n.º da fatura. Os pagamentos são registados pelo responsável pelo serviço de restaurante e confirmados pela Catarina."),
     ("2. Produtos", "Catálogo com embalagem, conteúdo e preço. O custo por kg, L ou unidade é calculado. Atualizar o preço sempre que chega uma fatura nova."),
     ("3. Requisições", "O professor pede em kg, L ou un. A folha mostra as embalagens necessárias e o custo previsto (H). As compras indicam o N.º de encomenda."),
     ("4. Receção", "Quem recebe confere cada fatura com a requisição (pode haver várias faturas: talho, frutaria, mercearia…). Situação: Conforme, Falta, Excesso para economato, Não requisitado. O custo real (A) volta sozinho para a atividade. O remanescente das embalagens fica no economato e não é imputado à atividade."),
@@ -140,7 +140,7 @@ for c in (eq["E3"], eq["F3"], eq["G3"], eq["H3"]):
     fmt_cell(c, bold=True, color=WHITE, fill="2E7D32", align="center", wrap=True); c.border = BOX
 for i, (t, v) in enumerate((("Alunos", 8.0), ("Professores e familiares de alunos ou professores", 12.0), ("Externos à escola", 15.0), ("Takeaway", 10.0)), start=4):
     a_, b_, c_ = eq.cell(row=i, column=5, value=t), eq.cell(row=i, column=6, value=v), eq.cell(row=i, column=7, value=f"=MAX(0,H{i}-F{i})")
-    d_ = eq.cell(row=i, column=8, value=15.0)
+    d_ = eq.cell(row=i, column=8, value=10.0 if t == "Takeaway" else 15.0)
     fmt_cell(a_, wrap=True); fmt_cell(b_, fill=INPUT, num=EUR); fmt_cell(c_, num=EUR); fmt_cell(d_, fill=INPUT, num=EUR)
     for x in (a_, b_, c_, d_): x.border = BOX
 eq.column_dimensions["E"].width = 34; eq.column_dimensions["F"].width = 14; eq.column_dimensions["G"].width = 15; eq.column_dimensions["H"].width = 13; eq.row_dimensions[3].height = 30;
@@ -186,7 +186,7 @@ at = sheet("Atividades", [
     ("Valor previsto (inscritos) (€)", 11, "calc", EUR, ag('=IF({p_prev}{r}="","",' + soma4("i_al", "i_pf", "i_ex", "i_tk") + ')'), "Inscritos de cada tipo × preço."),
     ("Valor recebido (€)", 11, "calc", EUR, ag('=IF({p_pag}{r}="","",' + soma4("pag_al", "pag_pf", "pag_ex", "pag_tk") + ')'), "Pagaram de cada tipo × preço."),
     ("Valor por receber (€)", 11, "calc", EUR, ag('=IF({v_prev}{r}="","",MAX(0,{v_prev}{r}-N({recebido}{r})))'), "Valor previsto - valor recebido."),
-    ("Margem oferecida pela escola (€)", 12, "calc", EUR, ag('=IF({p_prev}{r}="","",N({i_al}{r})*' + CA + '+N({i_pf}{r})*' + CP + '+N({i_ex}{r})*' + CE + '+N({i_tk}{r})*' + CK + ')'), "Margem que a escola oferece: diferença entre o preço de referência (15 €) e o preço pago. Alunos 7 €, professores e familiares 3 €, takeaway 5 € (folha Equivalências Bar)."),
+    ("Margem oferecida pela escola (€)", 12, "calc", EUR, ag('=IF({p_prev}{r}="","",N({i_al}{r})*' + CA + '+N({i_pf}{r})*' + CP + '+N({i_ex}{r})*' + CE + '+N({i_tk}{r})*' + CK + ')'), "Margem que a escola oferece: diferença entre o preço de referência (15 €) e o preço pago. Alunos 7 €, professores e familiares 3 €. O takeaway não tem margem (folha Equivalências Bar)."),
     ("Valor faturado (€)", 11, "in", EUR, None, "Coffee breaks e serviços por orçamento: valor da fatura. Nestes casos não se contam pessoas."),
     ("N.º fatura / orçamento", 13, "in", "@", None, None),
     ("Receita do serviço (€)", 12, "calc", EUR, ag('=IF({atv}{r}="","",IF({faturado}{r}<>"",{faturado}{r},N({recebido}{r})))'), "Valor faturado, ou valor recebido dos almoços."),
@@ -537,7 +537,7 @@ res_cols = [
     ("D · Receita do serviço (€)", 12, EUR, '=IF(A{r}="","",N(' + atc("receita") + '))'),
     ("G = D + E + F - C · Resultado de caixa (€)", 13, EUR, rg('=IF(A{r}="","",{receita}{r}+{realiz}{r}+{cedido}{r}-{custo}{r})')),
     ("P · Margem oferecida pela escola (€)", 12, EUR, '=IF(A{r}="","",N(' + atc("compart") + '))'),
-    ("G + P · Resultado ao preço de referência, 15 € (€)", 13, EUR, rg('=IF(A{r}="","",{resultado}{r}+{compart}{r})')),
+    ("G + P · Resultado ao preço de referência (€)", 13, EUR, rg('=IF(A{r}="","",{resultado}{r}+{compart}{r})')),
     ("Receitas totais D + E + F + P (€)", 12, EUR, rg('=IF(A{r}="","",{receita}{r}+{realiz}{r}+{cedido}{r}+{compart}{r})')),
     ("Food cost = C ÷ receitas", 10, PCT, rg('=IF(OR(A{r}="",{receitas}{r}=0),"",{custo}{r}/{receitas}{r})')),
     ("Margem = (G + P) ÷ receitas", 10, PCT, rg('=IF(OR(A{r}="",{receitas}{r}=0),"",{res_comp}{r}/{receitas}{r})')),
