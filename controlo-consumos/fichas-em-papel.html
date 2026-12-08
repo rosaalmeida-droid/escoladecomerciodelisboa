@@ -73,6 +73,16 @@ td.eq { font-size: 6.8pt; }
 .logo { height: 15mm; width: auto; }
 .eq3 .grp { color: #1F4E5F; font-weight: bold; }
 .eq3 .sep { color: #9aaab0; margin: 0 2px; }
+.serv { display: flex; align-items: center; gap: 10px; border: 1px solid #b9c9ce; border-radius: 6px; padding: 3px 10px; margin: -2px 0 6px; font-size: 8pt; flex-wrap: nowrap; }
+.serv b { color: #1F4E5F; letter-spacing: .5px; font-size: 8.5pt; }
+.serv .fld { margin-left: 6px; color: #1F4E5F; }
+.serv .fld i { display: inline-block; width: 34px; border-bottom: 1px solid #8fa5ab; height: 12px; }
+.serv small { color: #8a9a9f; font-size: 6.8pt; margin-left: auto; }
+.s.pay { border-color: #6b3fa0; flex: 1.05; }
+.s.pay h3 { color: #6b3fa0; }
+.payl { display: flex; gap: 6px; white-space: nowrap; font-size: 7.2pt; color: #4a3a5f; margin: 2px 0 3px; }
+.payl i { display: inline-block; width: 26px; border-bottom: 1px solid #a99bc0; height: 11px; }
+.payl i.w { width: 80px; }
 </style></head><body>
 
 <!-- ============ GUIA DE TRANSFERÊNCIA INTERNA ============ -->
@@ -92,6 +102,10 @@ td.eq { font-size: 6.8pt; }
     <div class="f w2"><b>Professor / responsável</b></div>
   </div>
   <div class="dest"><b>DESTINO</b><span><span class="box"></span> Bar</span><span><span class="box"></span> Outro evento</span><span class="ln">Nome do evento:</span></div>
+  <div class="serv"><b>SERVIÇO DE ORIGEM</b>
+    <span><span class="box"></span> Aula</span><span><span class="box"></span> Almoço pedagógico</span><span><span class="box"></span> Jantar</span><span><span class="box"></span> Coffee break</span><span><span class="box"></span> Outro</span>
+    <span class="fld">Pessoas previstas <i></i></span><span class="fld">Pessoas que estiveram <i></i></span>
+    <small>Coffee break: não se contam pessoas.</small></div>
 
   <div class="step"><i>1</i><strong>Produtos que vão para o bar</strong><small>a cozinha preenche ao entregar; quem recebe completa as colunas laranja no fecho</small></div>
   <table>
@@ -115,15 +129,13 @@ td.eq { font-size: 6.8pt; }
       <th class="bar" style="width:6%">Rejeitadas<small>doses e motivo</small></th>
       <th class="bar" style="width:5.5%">Valor realizado<small>vendidas × preço · só bar</small></th>
     </tr>
-    <tr class="ex"><td>Ex.: Bacalhau com natas</td><td>Prato quente reaquecido</td><td class="eq"><span><span class="box" style="background:#8a9a9f"></span>Congelado</span></td>
-      <td class="eq"><span><span class="box" style="background:#8a9a9f"></span>Refeição de bar</span></td><td>3,2</td><td>320</td><td class="calc">10</td><td class="calc">3,50 €</td><td class="calc">35,00 €</td><td>19/12 15h</td><td class="bar">10</td><td class="bar">8</td><td class="bar">3,50 €</td><td class="bar">0</td><td class="bar">2 prazo</td><td class="bar">28,00 €</td></tr>
     <tr><td></td><td></td><td class="eq"><span><span class="box"></span>Fresco</span><br><span><span class="box"></span>Confecionado</span><br><span><span class="box"></span>Congelado</span></td><td class="eqg"><span><span class="box"></span>Refeição</span><span><span class="box"></span>Prato</span><span><span class="box"></span>Sopa</span><span><span class="box"></span>Sandes/Salg.</span><span><span class="box"></span>Sobremesa</span><span><span class="box"></span>Bolo/Fatia</span><span><span class="box"></span>Snack</span><span><span class="box"></span>Bebida</span></td><td></td><td></td><td class="calc"></td><td class="calc"></td><td class="calc"></td><td></td><td class="bar"></td><td class="bar"></td><td class="bar"></td><td class="bar"></td><td class="bar"></td><td class="bar"></td></tr>
     <tr><td></td><td></td><td class="eq"><span><span class="box"></span>Fresco</span><br><span><span class="box"></span>Confecionado</span><br><span><span class="box"></span>Congelado</span></td><td class="eqg"><span><span class="box"></span>Refeição</span><span><span class="box"></span>Prato</span><span><span class="box"></span>Sopa</span><span><span class="box"></span>Sandes/Salg.</span><span><span class="box"></span>Sobremesa</span><span><span class="box"></span>Bolo/Fatia</span><span><span class="box"></span>Snack</span><span><span class="box"></span>Bebida</span></td><td></td><td></td><td class="calc"></td><td class="calc"></td><td class="calc"></td><td></td><td class="bar"></td><td class="bar"></td><td class="bar"></td><td class="bar"></td><td class="bar"></td><td class="bar"></td></tr>
     <tr><td></td><td></td><td class="eq"><span><span class="box"></span>Fresco</span><br><span><span class="box"></span>Confecionado</span><br><span><span class="box"></span>Congelado</span></td><td class="eqg"><span><span class="box"></span>Refeição</span><span><span class="box"></span>Prato</span><span><span class="box"></span>Sopa</span><span><span class="box"></span>Sandes/Salg.</span><span><span class="box"></span>Sobremesa</span><span><span class="box"></span>Bolo/Fatia</span><span><span class="box"></span>Snack</span><span><span class="box"></span>Bebida</span></td><td></td><td></td><td class="calc"></td><td class="calc"></td><td class="calc"></td><td></td><td class="bar"></td><td class="bar"></td><td class="bar"></td><td class="bar"></td><td class="bar"></td><td class="bar"></td></tr>
   </table>
 
   <div class="step"><i>2</i><strong>Matérias-primas de apoio</strong><small>só em aulas práticas que produzem para o bar: o que se tirou da cozinha (economato ou arca) ou do bar, <b>fora da requisição</b></small></div>
-  <div class="aprow"><table class="ap"><tr><th style="width:44%">Matéria-prima</th><th style="width:12%">Quantidade</th><th style="width:9%">Unid.</th><th style="width:35%">Origem<small>cozinha (economato ou arca) ou bar</small></th></tr><tr class="ex"><td>Ex.: Ovos M</td><td>24</td><td>un</td><td class="eq3"><span class="grp">Cozinha:</span> <span class="box" style="background:#8a9a9f"></span>Econ.</td></tr><tr><td></td><td></td><td></td><td class="eq3"><span class="grp">Cozinha:</span> <span class="box"></span>Econ. <span class="box"></span>Arca <span class="sep">|</span> <span class="box"></span>Bar</td></tr><tr><td></td><td></td><td></td><td class="eq3"><span class="grp">Cozinha:</span> <span class="box"></span>Econ. <span class="box"></span>Arca <span class="sep">|</span> <span class="box"></span>Bar</td></tr></table><table class="ap"><tr><th style="width:44%">Matéria-prima</th><th style="width:12%">Quantidade</th><th style="width:9%">Unid.</th><th style="width:35%">Origem<small>cozinha (economato ou arca) ou bar</small></th></tr><tr><td></td><td></td><td></td><td class="eq3"><span class="grp">Cozinha:</span> <span class="box"></span>Econ. <span class="box"></span>Arca <span class="sep">|</span> <span class="box"></span>Bar</td></tr><tr><td></td><td></td><td></td><td class="eq3"><span class="grp">Cozinha:</span> <span class="box"></span>Econ. <span class="box"></span>Arca <span class="sep">|</span> <span class="box"></span>Bar</td></tr><tr><td></td><td></td><td></td><td class="eq3"><span class="grp">Cozinha:</span> <span class="box"></span>Econ. <span class="box"></span>Arca <span class="sep">|</span> <span class="box"></span>Bar</td></tr></table></div>
+  <div class="aprow"><table class="ap"><tr><th style="width:44%">Matéria-prima</th><th style="width:12%">Quantidade</th><th style="width:9%">Unid.</th><th style="width:35%">Origem<small>cozinha (economato ou arca) ou bar</small></th></tr><tr><td></td><td></td><td></td><td class="eq3"><span class="grp">Cozinha:</span> <span class="box"></span>Econ. <span class="box"></span>Arca <span class="sep">|</span> <span class="box"></span>Bar</td></tr><tr><td></td><td></td><td></td><td class="eq3"><span class="grp">Cozinha:</span> <span class="box"></span>Econ. <span class="box"></span>Arca <span class="sep">|</span> <span class="box"></span>Bar</td></tr><tr><td></td><td></td><td></td><td class="eq3"><span class="grp">Cozinha:</span> <span class="box"></span>Econ. <span class="box"></span>Arca <span class="sep">|</span> <span class="box"></span>Bar</td></tr></table><table class="ap"><tr><th style="width:44%">Matéria-prima</th><th style="width:12%">Quantidade</th><th style="width:9%">Unid.</th><th style="width:35%">Origem<small>cozinha (economato ou arca) ou bar</small></th></tr><tr><td></td><td></td><td></td><td class="eq3"><span class="grp">Cozinha:</span> <span class="box"></span>Econ. <span class="box"></span>Arca <span class="sep">|</span> <span class="box"></span>Bar</td></tr><tr><td></td><td></td><td></td><td class="eq3"><span class="grp">Cozinha:</span> <span class="box"></span>Econ. <span class="box"></span>Arca <span class="sep">|</span> <span class="box"></span>Bar</td></tr><tr><td></td><td></td><td></td><td class="eq3"><span class="grp">Cozinha:</span> <span class="box"></span>Econ. <span class="box"></span>Arca <span class="sep">|</span> <span class="box"></span>Bar</td></tr></table></div>
 
   <div class="totals">
     <div class="t">Total de doses previstas <span></span></div>
@@ -146,6 +158,13 @@ td.eq { font-size: 6.8pt; }
     <div class="s bar">
       <h3>5 · Destino: fecho da guia</h3>
       <p>Confirmo as doses que recebi e as que foram vendidas ou usadas e, no bar, o preço a que foram vendidas. Se houver diferença face ao previsto, indico o motivo.</p>
+      <div class="line"><div>Nome</div><div>Assinatura</div><div class="sm">Data</div></div>
+    </div>
+    <div class="s pay">
+      <h3>6 · Pagamentos (Catarina)</h3>
+      <div class="payl"><span>Pessoas que pagaram <i></i> × <i></i> € = <i></i> €</span></div>
+      <div class="payl"><span>Coffee break: fatura n.º <i class="w"></i></span></div>
+      <div class="payl"><span>Valor entregue pelo bar <i></i> €</span></div>
       <div class="line"><div>Nome</div><div>Assinatura</div><div class="sm">Data</div></div>
     </div>
   </div>
