@@ -106,12 +106,13 @@ verso = f'''<div class="page">
         <table class="alt">
           <tr><th style="width:24%">Tipo de pessoa</th><th style="width:9%">Preço pago</th><th class="cph" style="width:11%">Margem oferecida pela escola<small>referência − preço pago</small></th><th style="width:9%">Inscritos</th><th style="width:9%">Pagaram</th><th style="width:9%">Faltam pagar</th><th style="width:14%">Valor recebido €<small>pagaram × preço</small></th><th class="cph" style="width:15%">Margem da escola €<small>inscritos × margem</small></th></tr>
           <tr><td class="tl">Alunos</td><td class="pr">8,00 €</td><td class="cp">7,00 €</td><td data-k="al_a_i"></td><td data-k="al_a_p"></td><td data-k="al_a_f"></td><td data-k="al_a_v"></td><td class="cpv" data-k="al_a_c"></td></tr><tr><td class="tl">Internos, convidados e familiares <small>professores, colaboradores, familiares</small></td><td class="pr">12,00 €</td><td class="cp">3,00 €</td><td data-k="al_p_i"></td><td data-k="al_p_p"></td><td data-k="al_p_f"></td><td data-k="al_p_v"></td><td class="cpv" data-k="al_p_c"></td></tr><tr><td class="tl">Externos à escola</td><td class="pr">15,00 €</td><td class="cp">0,00 €</td><td data-k="al_e_i"></td><td data-k="al_e_p"></td><td data-k="al_e_f"></td><td data-k="al_e_v"></td><td class="cpv" data-k="al_e_c"></td></tr><tr><td class="tl">Takeaway <small>+ 0,20 € por caixa</small></td><td class="pr">8,00 €</td><td class="cp">0,00 €</td><td data-k="al_k_i"></td><td data-k="al_k_p"></td><td data-k="al_k_f"></td><td data-k="al_k_v"></td><td class="cpv" data-k="al_k_c"></td></tr>
-          <tr class="tt"><td class="tl">Total</td><td></td><td></td><td data-k="al_t_i"></td><td data-k="al_t_p"></td><td data-k="al_t_f"></td><td data-k="al_t_v"><b>D</b> </td><td class="cpv" data-k="al_t_c"><b class="p">P</b> </td></tr>
+          <tr class="tt"><td class="tl">Total</td><td></td><td></td><td data-k="al_t_i"></td><td data-k="al_t_p"></td><td data-k="al_t_f"></td><td data-k="al_t_v"></td><td class="cpv" data-k="al_t_c"><b class="p">P</b> </td></tr>
         </table>
         <div class="refp">Preço de referência: 15 € por refeição. A diferença para o preço pago é a margem que a escola oferece: 7 € por aluno e 3 € por interno, convidado ou familiar. O takeaway não tem margem (não inclui bebidas). Quem reservou e não veio não conta.</div>
         <div class="grid2">
           {row("Refeições servidas", "al_est")}{row("Valor por receber € <small>(faltam × preço)</small>", "al_rec", "w")}
           {row("Caixas de takeaway e extras €", "al_ext")}{row("Coffee break: fatura n.º / valor €", "cb_fat", "w")}
+          {row("<b class=\"dl\">D</b> Total com os pagamentos todos efetuados € <small>(recebido + por receber)</small>", "al_D", "w")}
         </div>
         <div class="two-sign"><div><span class="lbl g">Dinheiro recebido (Rosário)</span>{signl("sg6")}</div><div><span class="lbl g">Valores confirmados (Rosa Bule)</span>{signl("sg6c")}</div></div></div>
       <div class="s bar dn" data-k="b7"><h3>9 · Receita do bar: produção e aproveitamentos <small>produtos desta guia · confirma a Florinda</small></h3>
@@ -131,10 +132,11 @@ verso = f'''<div class="page">
           <tr class="sub2"><td class="L">A − H</td><td>Desvio orçamental</td><td class="src">positivo: acima do previsto</td><td data-k="cAH"></td></tr>
           <tr><td class="L">B</td><td>Matérias-primas complementares</td><td class="src">frente, total B (+ transferências recebidas de outros eventos)</td><td data-k="cB"></td></tr>
           <tr class="tot"><td class="L">C</td><td><b>Custo total de produção = A + B</b></td><td class="src"></td><td data-k="cC"></td></tr>
-          <tr><td class="L">D</td><td>Receita do serviço</td><td class="src">bloco 8: valor recebido ou fatura</td><td data-k="cD"></td></tr>
+          <tr><td class="L">D</td><td>Receita do serviço, com os pagamentos todos efetuados</td><td class="src">bloco 8: recebido + por receber, ou fatura</td><td data-k="cD"></td></tr>
+          <tr class="sub2"><td class="L">R</td><td>Dos quais por receber (informativo, já incluído em D)</td><td class="src">bloco 8: quem ainda não pagou</td><td data-k="cR"></td></tr>
           <tr><td class="L">E</td><td>Receita do bar</td><td class="src">bloco 9: valor realizado</td><td data-k="cE"></td></tr>
           <tr><td class="L">F</td><td>Valor transferido para outro evento</td><td class="src">doses utilizadas × custo por dose</td><td data-k="cF"></td></tr>
-          <tr class="tot g"><td class="L">G</td><td><b>Resultado de caixa = D + E + F − C</b></td><td class="src">o dinheiro que entrou de facto, menos os custos</td><td data-k="cG"></td></tr>
+          <tr class="tot g"><td class="L">G</td><td><b>Resultado = D + E + F − C</b></td><td class="src">com os pagamentos todos efetuados</td><td data-k="cG"></td></tr>
           <tr><td class="L">P</td><td>Margem oferecida pela escola</td><td class="src">bloco 8: referência − preço pago, por pessoa</td><td data-k="cP"></td></tr>
           <tr class="tot g"><td class="L">G + P</td><td><b>Resultado ao preço de referência</b></td><td class="src">se todos pagassem o preço de referência</td><td data-k="cGP"></td></tr>
           <tr class="sub2"><td class="L">FC</td><td>Food cost = C ÷ (D + E + F + P)</td><td class="src">custo das matérias-primas ÷ receitas</td><td data-k="cM"></td></tr>

@@ -79,7 +79,7 @@ rows = [
     ("Cabeçalho escuro", "Coluna a preencher. Cabeçalho cinzento-azulado: coluna automática."),
     (None, None),
     ("Circuito", None),
-    ("1. Atividades", "Registar a atividade antes de tudo, com um nome que não se repita (ex.: Almoço Cozido 04/12). Almoços pedagógicos: inscritos e pagamentos por tipo de pessoa, com quatro preços: alunos 8 €, internos (professores e colaboradores), convidados e familiares 12 €, externos à escola 15 €, takeaway 8 € (mais 0,20 € por caixa, registado em «Outros valores recebidos»). O preço de referência é 15 €: a diferença é a margem que a escola oferece (7 € por aluno, 3 € por interno, convidado ou familiar; o takeaway não tem margem, porque não inclui bebidas; alterável na folha Equivalências Bar). Quem reservou e não veio não entra nos inscritos: fica nas notas. Nas contas finais, G é o resultado de caixa (o dinheiro que entrou de facto), P é a margem oferecida pela escola e G + P é o resultado se tudo fosse cobrado ao preço de referência. A folha calcula quem falta pagar, o valor recebido e o valor por receber. Coffee breaks: valor e n.º da fatura. O dinheiro é recebido pela Rosário e os valores são confirmados pela Rosa Bule, responsável pelo serviço de restaurante."),
+    ("1. Atividades", "Registar a atividade antes de tudo, com um nome que não se repita (ex.: Almoço Cozido 04/12). Almoços pedagógicos: inscritos e pagamentos por tipo de pessoa, com quatro preços: alunos 8 €, internos (professores e colaboradores), convidados e familiares 12 €, externos à escola 15 €, takeaway 8 € (mais 0,20 € por caixa, registado em «Outros valores recebidos»). O preço de referência é 15 €: a diferença é a margem que a escola oferece (7 € por aluno, 3 € por interno, convidado ou familiar; o takeaway não tem margem, porque não inclui bebidas; alterável na folha Equivalências Bar). Quem reservou e não veio não entra nos inscritos: fica nas notas. Quem ainda não pagou fica registado aqui (pessoas e valor por receber), mas nas contas finais considera-se que os pagamentos são todos efetuados: G é o resultado com os pagamentos todos efetuados, P é a margem oferecida pela escola e G + P é o resultado se tudo fosse cobrado ao preço de referência. A folha calcula quem falta pagar, o valor recebido e o valor por receber. Coffee breaks: valor e n.º da fatura. O dinheiro é recebido pela Rosário e os valores são confirmados pela Rosa Bule, responsável pelo serviço de restaurante."),
     ("2. Produtos", "Catálogo com embalagem, conteúdo e preço. O custo por kg, L ou unidade é calculado. Atualizar o preço sempre que chega uma fatura nova."),
     ("3. Requisições", "O professor pede em kg, L ou un. A folha mostra as embalagens necessárias e o custo previsto (H). As compras indicam o N.º de encomenda."),
     ("4. Receção", "Quem recebe confere cada fatura com a requisição (pode haver várias faturas: talho, frutaria, mercearia…). Situação: Conforme, Falta, Excesso para economato, Não requisitado. O custo real (A) volta sozinho para a atividade. O remanescente das embalagens fica no economato e não é imputado à atividade."),
@@ -155,7 +155,7 @@ for i, (t, v, n) in enumerate((("Food cost de referência da restauração: até
 eq.row_dimensions[5].height = 28
 
 # ---------------- Atividades ----------------
-AC = ["atv", "notas", "tipo", "turma", "prof", "resp_serv", "data", "i_al", "i_pf", "i_ex", "i_tk", "p_prev", "p_pres", "pag_al", "pag_pf", "pag_ex", "pag_tk", "extras", "p_pag", "faltam",
+AC = ["atv", "notas", "tipo", "turma", "prof", "resp_serv", "data", "i_al", "i_pf", "i_ex", "i_tk", "p_prev", "p_pres", "pag_al", "pag_pf", "pag_ex", "pag_tk", "extras", "extras_rec", "p_pag", "faltam",
       "v_prev", "recebido", "por_receber", "compart", "faturado", "fatura", "receita", "dif_p", "pag_ok"]
 A_ = {k: L(i + 1) for i, k in enumerate(AC)}
 def ag(expr): return expr.replace("{r}", "\x00").format(**A_).replace("\x00", "{r}")
@@ -181,16 +181,17 @@ at = sheet("Atividades", [
     ("Pagaram: internos, convidados e familiares", 11, "in", INT, None, "Recebido pela Rosário, confirmado pela Rosa Bule."),
     ("Pagaram: externos", 9, "in", INT, None, "Recebido pela Rosário, confirmado pela Rosa Bule."),
     ("Pagaram: takeaway", 9, "in", INT, None, "Recebido pela Rosário, confirmado pela Rosa Bule."),
-    ("Outros valores recebidos (€)", 11, "in", EUR, None, "Caixas de takeaway (0,20 € cada), sobremesas extra, etc."),
+    ("Outros valores: total (€)", 11, "in", EUR, None, "Caixas de takeaway (0,20 € cada), sobremesas extra, etc. Total, incluindo o que ainda não foi pago."),
+    ("Outros valores: já recebidos (€)", 11, "in", EUR, None, "Parte dos outros valores que já foi paga."),
     ("Pessoas que pagaram (total)", 9, "calc", INT, ag('=IF(COUNT({pag_al}{r}:{pag_tk}{r})=0,"",SUM({pag_al}{r}:{pag_tk}{r}))'), None),
     ("Pessoas que faltam pagar", 9, "calc", INT, ag('=IF(OR({atv}{r}="",{p_prev}{r}=""),"",MAX(0,{p_prev}{r}-N({p_pag}{r})))'), "Inscritas - pagaram."),
-    ("Valor previsto (inscritos) (€)", 11, "calc", EUR, ag('=IF({p_prev}{r}="","",' + soma4("i_al", "i_pf", "i_ex", "i_tk") + '+N({extras}{r}))'), "Inscritos de cada tipo × preço, mais outros valores recebidos."),
-    ("Valor recebido (€)", 11, "calc", EUR, ag('=IF({p_pag}{r}="","",' + soma4("pag_al", "pag_pf", "pag_ex", "pag_tk") + '+N({extras}{r}))'), "Pagaram de cada tipo × preço, mais outros valores recebidos."),
+    ("Valor previsto (inscritos) (€)", 11, "calc", EUR, ag('=IF({p_prev}{r}="","",' + soma4("i_al", "i_pf", "i_ex", "i_tk") + '+N({extras}{r}))'), "Inscritos de cada tipo × preço, mais outros valores. É o valor com os pagamentos todos efetuados."),
+    ("Valor recebido (€)", 11, "calc", EUR, ag('=IF({p_pag}{r}="","",' + soma4("pag_al", "pag_pf", "pag_ex", "pag_tk") + '+N({extras_rec}{r}))'), "Pagaram de cada tipo × preço, mais outros valores já recebidos."),
     ("Valor por receber (€)", 11, "calc", EUR, ag('=IF({v_prev}{r}="","",MAX(0,{v_prev}{r}-N({recebido}{r})))'), "Valor previsto - valor recebido."),
     ("Margem oferecida pela escola (€)", 12, "calc", EUR, ag('=IF({p_prev}{r}="","",N({i_al}{r})*' + CA + '+N({i_pf}{r})*' + CP + '+N({i_ex}{r})*' + CE + '+N({i_tk}{r})*' + CK + ')'), "Margem que a escola oferece: diferença entre o preço de referência (15 €) e o preço pago. Alunos 7 €, professores e familiares 3 €. O takeaway não tem margem (folha Equivalências Bar)."),
     ("Valor faturado (€)", 11, "in", EUR, None, "Coffee breaks e serviços por orçamento: valor da fatura. Nestes casos não se contam pessoas."),
     ("N.º fatura / orçamento", 13, "in", "@", None, None),
-    ("Receita do serviço (€)", 12, "calc", EUR, ag('=IF({atv}{r}="","",IF({faturado}{r}<>"",{faturado}{r},N({recebido}{r})))'), "Valor faturado, ou valor recebido dos almoços."),
+    ("Receita do serviço, com os pagamentos todos efetuados (€)", 12, "calc", EUR, ag('=IF({atv}{r}="","",IF({faturado}{r}<>"",{faturado}{r},N({v_prev}{r})))'), "Valor faturado, ou valor dos almoços considerando que todos pagam (recebido + por receber)."),
     ("Diferença (servidas - inscritas)", 12, "calc", INT, ag('=IF(OR({p_prev}{r}="",{p_pres}{r}=""),"",{p_pres}{r}-{p_prev}{r})'), "Quando se servem menos refeições do que as previstas, há mais excedentes de produção para aproveitar."),
     ("Valores confirmados (Rosa Bule)", 13, "in", None, None, None),
 ])
@@ -198,7 +199,7 @@ dv_list(at, '"Aula prática,Aula prática para o bar,Almoço pedagógico,Jantar,
 dv_list(at, '"Sim,Não"', A_["pag_ok"])
 import datetime
 ex_at = [
-    dict(atv="Almoço Cozido à Portuguesa (exemplo)", notas="Almoço pedagógico: buffet de cozido à portuguesa. Reservas para 25; 2 não compareceram (Ana Chainho); 6 em takeaway", tipo="Almoço pedagógico", turma="3.º ACP", prof="Rosa Almeida", resp_serv="Rosa Bule", data=datetime.date(2026, 12, 4), i_al=3, i_pf=14, i_ex=0, i_tk=6, p_pres=23, pag_al=3, pag_pf=14, pag_ex=0, pag_tk=6, extras=5.60, pag_ok="Sim"),
+    dict(atv="Almoço Cozido à Portuguesa (exemplo)", notas="Almoço pedagógico: buffet de cozido à portuguesa. Reservas para 25; 2 não compareceram (Ana Chainho); 6 em takeaway", tipo="Almoço pedagógico", turma="3.º ACP", prof="Rosa Almeida", resp_serv="Rosa Bule", data=datetime.date(2026, 12, 4), i_al=3, i_pf=14, i_ex=0, i_tk=6, p_pres=23, pag_al=3, pag_pf=8, pag_ex=0, pag_tk=5, extras=5.60, extras_rec=5.20, pag_ok="Sim"),
     dict(atv="Pastelaria para o bar (exemplo)", notas="Aula prática com produção para o bar", tipo="Aula prática para o bar", turma="2.º ACP", prof="Mateus Freire", data=datetime.date(2026, 12, 9)),
     dict(atv="Jantar de Gala (exemplo)", notas="Jantar de Gala", tipo="Jantar", turma="2.º ACP", prof="Mateus Freire", data=datetime.date(2026, 12, 20), i_pf=10, i_ex=30),
     dict(atv="Coffee Break (exemplo)", notas="Coffee break para uma entidade externa", tipo="Coffee break", turma="2.º ACP", prof="Mateus Freire", data=datetime.date(2026, 12, 15), faturado=180.00, fatura="FT 2026/315", pag_ok="Não"),
@@ -507,7 +508,7 @@ R0 = 4  # primeira linha de dados
 GT = "'Guia Transferência'!$"
 def gcol(k): return GT + G[k] + ":$" + G[k]
 RC = ["atv", "notas", "tipo", "p_prev", "p_pres", "p_pag", "faltam", "est", "real", "dif_req", "apoio", "receb_ev", "custo", "custo_pp", "doses", "prev_bar",
-      "realiz", "entregue", "ganho_ap", "cedido", "oferta", "rejeit", "receita", "resultado", "compart", "res_comp", "receitas", "fc", "margem", "aval", "guias", "pag"]
+      "realiz", "entregue", "ganho_ap", "cedido", "oferta", "rejeit", "receita", "por_rec", "resultado", "compart", "res_comp", "receitas", "fc", "margem", "aval", "guias", "pag"]
 Rz = {k: L(i + 1) for i, k in enumerate(RC)}
 def rg(expr): return expr.replace("{r}", "\x00").replace("{a}", "\x01").format(**Rz).replace("\x00", "{r}").replace("\x01", "{a}")
 def atc(k): return "Atividades!" + A_[k] + "{a}"
@@ -535,8 +536,9 @@ res_cols = [
     ("F · Transferido para outros eventos (€)", 12, EUR, '=IF(A{r}="","",SUMIFS(' + gcol("cedido") + ',' + gcol("orig") + ',A{r}))'),
     ("O · Valor de oferta (informativo) (€)", 12, EUR, '=IF(A{r}="","",SUMIFS(' + gcol("oferta_valor") + ',' + gcol("orig") + ',A{r}))'),
     ("Doses rejeitadas", 9, INT, '=IF(A{r}="","",SUMIFS(' + gcol("rejeit") + ',' + gcol("orig") + ',A{r}))'),
-    ("D · Receita do serviço (€)", 12, EUR, '=IF(A{r}="","",N(' + atc("receita") + '))'),
-    ("G = D + E + F - C · Resultado de caixa (€)", 13, EUR, rg('=IF(A{r}="","",{receita}{r}+{realiz}{r}+{cedido}{r}-{custo}{r})')),
+    ("D · Receita do serviço, com os pagamentos todos efetuados (€)", 12, EUR, '=IF(A{r}="","",N(' + atc("receita") + '))'),
+    ("Dos quais por receber (€)", 11, EUR, '=IF(A{r}="","",N(' + atc("por_receber") + '))'),
+    ("G = D + E + F - C · Resultado, com os pagamentos todos efetuados (€)", 13, EUR, rg('=IF(A{r}="","",{receita}{r}+{realiz}{r}+{cedido}{r}-{custo}{r})')),
     ("P · Margem oferecida pela escola (€)", 12, EUR, '=IF(A{r}="","",N(' + atc("compart") + '))'),
     ("G + P · Resultado ao preço de referência (€)", 13, EUR, rg('=IF(A{r}="","",{resultado}{r}+{compart}{r})')),
     ("Receitas totais D + E + F + P (€)", 12, EUR, rg('=IF(A{r}="","",{receita}{r}+{realiz}{r}+{cedido}{r}+{compart}{r})')),
@@ -559,7 +561,7 @@ for j, (h, w, num, f) in enumerate(res_cols, start=1):
         t = rs.cell(row=R0 + N, column=j, value=f"=SUM({L(j)}{R0}:{L(j)}{last})"); fmt_cell(t, bold=True, num=num, fill=TEAL2); t.border = BOX
 # total ao topo, mais visível
 rs["G2"] = "Total geral:"; fmt_cell(rs["G2"], bold=True, align="right")
-for j in [RC.index(k) + 1 for k in ("est", "real", "dif_req", "apoio", "receb_ev", "custo", "realiz", "entregue", "ganho_ap", "cedido", "oferta", "receita", "resultado", "compart", "res_comp")]:
+for j in [RC.index(k) + 1 for k in ("est", "real", "dif_req", "apoio", "receb_ev", "custo", "realiz", "entregue", "ganho_ap", "cedido", "oferta", "receita", "por_rec", "resultado", "compart", "res_comp")]:
     c = rs.cell(row=2, column=j, value=f"=SUM({L(j)}{R0}:{L(j)}{R0+N-1})"); fmt_cell(c, bold=True, num=EUR, fill=TEAL2); c.border = BOX
 rs.cell(row=R0 + N, column=1, value="TOTAL"); fmt_cell(rs.cell(row=R0 + N, column=1), bold=True, fill=TEAL2)
 rs.row_dimensions[3].height = 45; rs.freeze_panes = "B4"

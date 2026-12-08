@@ -10,7 +10,7 @@ const row = (i, vals, cons) => Object.fromEntries([...vals.slice(0, 3), cons || 
 const ap = (i, nome, q, un, custo) => ({ [`a${i}c0`]: nome, [`a${i}c1`]: q, [`a${i}c2`]: un, [`a${i}c4`]: custo });
 const rc = (i, f, vals) => Object.fromEntries([vals[0], f, ...vals.slice(1)].map((v, j) => [`r${i}c${j}`, v]).filter(([, v]) => v !== null && v !== ''));
 
-const COZ_STORY = 'No dia <b>4 de dezembro de 2026</b>, o <b>3.º ACP</b>, com a formadora <b>Rosa Almeida</b>, serviu o <b>almoço pedagógico de cozido à portuguesa</b> a <b>23 pessoas</b> (havia 25 reservas, mas 2 não vieram): 3 alunos (8 €), 14 internos, convidados ou familiares (12 €) e 6 em takeaway (8 € mais 0,20 € por caixa). Pagaram todos.';
+const COZ_STORY = 'No dia <b>4 de dezembro de 2026</b>, o <b>3.º ACP</b>, com a formadora <b>Rosa Almeida</b>, serviu o <b>almoço pedagógico de cozido à portuguesa</b> a <b>23 pessoas</b> (havia 25 reservas, mas 2 não vieram): 3 alunos (8 €), 14 internos, convidados ou familiares (12 €) e 6 em takeaway (8 € mais 0,20 € por caixa). À data, ainda <b>faltavam pagar 7 pessoas (80,40 €)</b>: ficam registadas no bloco 8, mas nas contas finais considera-se tudo pago.';
 
 const PAGES = [
 { // ---------- COZIDO 1: receção ----------
@@ -87,23 +87,23 @@ const PAGES = [
   who: 'Rosário recebe o dinheiro e Rosa Bule (serviço de restaurante) confirma os valores: bloco 8 · Florinda: bloco 9 · coordenação de cozinha e Catarina: bloco 10',
   fill: {
     num2: 'G-031',
-    al_a_i: '3', al_a_p: '3', al_a_f: '0', al_a_v: '24,00', al_a_c: '21,00', al_p_i: '14', al_p_p: '14', al_p_f: '0', al_p_v: '168,00', al_p_c: '42,00', al_e_i: '0', al_e_p: '0', al_e_f: '0', al_e_v: '0,00', al_e_c: '0,00', al_k_i: '6', al_k_p: '6', al_k_f: '0', al_k_v: '48,00', al_k_c: '0,00', al_ext: '5,60',
-    al_t_i: '23', al_t_p: '23', al_t_f: '0', al_t_v: '245,60', al_t_c: '63,00', al_est: '23', al_rec: '0,00', cb_fat: '–',
+    al_a_i: '3', al_a_p: '3', al_a_f: '0', al_a_v: '24,00', al_a_c: '21,00', al_p_i: '14', al_p_p: '8', al_p_f: '6', al_p_v: '96,00', al_p_c: '42,00', al_e_i: '0', al_e_p: '0', al_e_f: '0', al_e_v: '0,00', al_e_c: '0,00', al_k_i: '6', al_k_p: '5', al_k_f: '1', al_k_v: '40,00', al_k_c: '0,00', al_ext: '5,60', al_D: '245,60',
+    al_t_i: '23', al_t_p: '16', al_t_f: '7', al_t_v: '165,20', al_t_c: '63,00', al_est: '23', al_rec: '80,40', cb_fat: '–',
     sb_real: '33,60', sb_ent: '33,60', sb_dif: '0,00', sb_mot: '–',
-    cH: '147,87', cA: '148,69', cAH: '+0,82', cB: '4,32', cC: '153,01', cD: '245,60', cE: '33,60', cF: '0,00', cG: '126,19', cP: '63,00', cGP: '189,19', cM: '45%', cO: '–', cPP: '6,65',
+    cH: '147,87', cA: '148,69', cAH: '+0,82', cB: '4,32', cC: '153,01', cD: '245,60', cR: '80,40', cE: '33,60', cF: '0,00', cG: '126,19', cP: '63,00', cGP: '189,19', cM: '45%', cO: '–', cPP: '6,65',
     cobs: 'excedentes aproveitados e vendidos; pagamentos todos recebidos',
     ...sg('sg6', 'Rosário', 'Rosário', '04/12'), ...sg('sg6c', 'Rosa Bule', 'RBule', '05/12'), ...sg('sg7', 'Florinda', 'Florinda', '11/12'),
     ...sg('sg8', 'R. Almeida', 'RAlmeida', '14/12'), ...sg('sg9', 'Catarina', 'Catarina', '14/12'),
   },
   ticks: ['cc1'],
   legend: [
-    ['b6', '8 · Almoços pedagógicos', '<b>Cor diferente</b>. A <b>Rosário</b> recebe o dinheiro e a <b>Rosa Bule</b>, responsável pelo serviço de restaurante, confirma os valores. Quatro preços: alunos 8 €, internos e familiares 12 €, externos 15 €, takeaway 8 €. Recebido: 3 × 8 + 14 × 12 + 6 × 8 + 5,60 € de caixas e extras = <b>D = 245,60 €</b>. Pagaram todos: nada por receber. Quem reservou e não veio não conta. <b>Margem oferecida pela escola</b> (15 € − preço pago): 3 × 7 + 14 × 3 = <b>P = 63,00 €</b>. O takeaway não tem margem: não inclui bebidas.'],
+    ['b6', '8 · Almoços pedagógicos', '<b>Cor diferente</b>. A <b>Rosário</b> recebe o dinheiro e a <b>Rosa Bule</b>, responsável pelo serviço de restaurante, confirma os valores. Quatro preços: alunos 8 €, internos e familiares 12 €, externos 15 €, takeaway 8 €. Já recebido: <b>165,20 €</b>. Faltam pagar <b>7 pessoas</b> (6 internos e familiares e 1 takeaway): <b>80,40 € por receber</b>. Com os pagamentos todos efetuados: 3 × 8 + 14 × 12 + 6 × 8 + 5,60 € de caixas e extras = <b>D = 245,60 €</b>. Quem reservou e não veio não conta. <b>Margem oferecida pela escola</b> (15 € − preço pago): 3 × 7 + 14 × 3 = <b>P = 63,00 €</b>. O takeaway não tem margem: não inclui bebidas.'],
     ['b7', '9 · Receita do bar', '<b>Só a receita dos produtos desta guia</b>, não as restantes vendas do bar. A Florinda confirma a entrada dos 33,60 €: diferença 0.'],
     ['cA', 'A, H e A − H', 'Da receção (três faturas): 148,69 € para 147,87 € previstos, desvio de <b>+0,82 €</b>.'],
     ['cC', 'C = A + B', '148,69 + 4,32 = <b>153,01 €</b>: custo total de produção do almoço e da sopa.'],
-    ['cE', 'D, E e F', 'Receitas: serviço 245,60 €, bar 33,60 €, nada transferido para outro evento.'],
-    ['cG', 'G · Resultado de caixa', 'O dinheiro que entrou de facto: 245,60 + 33,60 + 0 − 153,01 = <b>126,19 €</b>. Sem a guia, os 33,60 € da sopa e os 4,32 € da compra não apareciam em lado nenhum.'],
-    ['cGP', 'G + P · ao preço de referência', 'Se tudo fosse cobrado ao preço de referência: 126,19 + 63,00 = <b>189,19 €</b>. A diferença para o resultado de caixa é a margem que a escola oferece.'],
+    ['cE', 'D, E e F', 'Receitas: serviço 245,60 € com os pagamentos todos efetuados (dos quais <b>R = 80,40 €</b> ainda por receber), bar 33,60 €, nada transferido para outro evento.'],
+    ['cG', 'G · Resultado', 'Com os pagamentos todos efetuados: 245,60 + 33,60 + 0 − 153,01 = <b>126,19 €</b>. Sem a guia, os 33,60 € da sopa e os 4,32 € da compra não apareciam em lado nenhum.'],
+    ['cGP', 'G + P · ao preço de referência', 'Se tudo fosse cobrado ao preço de referência: 126,19 + 63,00 = <b>189,19 €</b>. A diferença para G é a margem que a escola oferece.'],
     ['cPP', 'Custo por refeição servida', '153,01 ÷ 23 refeições = <b>6,65 €</b>. A requisição foi feita para 25 pessoas.'],
     ['cM', 'FC · Food cost', '153,01 ÷ (245,60 + 33,60 + 63,00) = <b>45%</b>, acima dos 35% de referência da restauração.'],
     ['b8', 'Avaliação e verificação', 'Com food cost de 45%, entre 35% e 100%, assinala-se <b>Positivo fraco</b>. O Excel faz esta avaliação sozinho. A coordenação de cozinha assina e a Catarina confirma.'],

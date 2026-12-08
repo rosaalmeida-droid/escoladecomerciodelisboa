@@ -202,3 +202,4 @@ table.alt td.pr, table.alt td.cp { white-space: nowrap; font-size: 8pt; } table.
 
 .lbl.g { color: #2e7d32; }
 .s.alm .two-sign { margin-top: 4px; }
+.payl b.dl { background: #2e7d32; color: #fff; border-radius: 3px; padding: 0 4px; margin-right: 3px; }
