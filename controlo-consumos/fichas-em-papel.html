@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8"><title>Fichas em papel</title><style>
+@page { size: A4 landscape; margin: 9mm 10mm; }
+* { box-sizing: border-box; }
+body { font-family: Arial, Helvetica, sans-serif; color: #1d2a30; margin: 0; font-size: 9pt; }
+.page { page-break-after: always; height: 191mm; display: flex; flex-direction: column; }
+.page:last-child { page-break-after: auto; }
+.top { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #1F4E5F; padding-bottom: 5px; margin-bottom: 7px; }
+.school { font-size: 8pt; color: #5b7f8a; letter-spacing: .5px; text-transform: uppercase; }
+h1 { margin: 2px 0 0; font-size: 18pt; color: #1F4E5F; }
+.sub { font-size: 9pt; color: #5b7f8a; }
+.num { border: 2px solid #1F4E5F; border-radius: 6px; padding: 4px 10px; text-align: center; min-width: 120px; }
+.num b { display: block; font-size: 7.5pt; color: #5b7f8a; text-transform: uppercase; }
+.num span { display: block; height: 18px; }
+.meta { display: flex; gap: 8px; margin-bottom: 7px; }
+.f { flex: 1; border: 1px solid #b9c9ce; border-radius: 5px; padding: 3px 7px; min-height: 30px; }
+.f b { display: block; font-size: 7pt; color: #5b7f8a; text-transform: uppercase; letter-spacing: .3px; }
+.f.w2 { flex: 2; }
+.step { display: flex; align-items: center; gap: 7px; margin: 5px 0 4px; }
+.step i { font-style: normal; background: #1F4E5F; color: #fff; border-radius: 50%; width: 19px; height: 19px; display: inline-flex; align-items: center; justify-content: center; font-weight: bold; font-size: 9pt; }
+.step.bar i { background: #b5651d; }
+.step strong { font-size: 10pt; color: #1F4E5F; }
+.step.bar strong { color: #b5651d; }
+.step small { color: #6b7b80; }
+table { width: 100%; border-collapse: collapse; }
+th { background: #1F4E5F; color: #fff; font-size: 7.3pt; font-weight: bold; padding: 4px 3px; border: 1px solid #1F4E5F; line-height: 1.15; }
+th small { display: block; font-weight: normal; opacity: .85; font-size: 6.5pt; }
+th.calc { background: #5b7f8a; border-color: #5b7f8a; }
+th.bar { background: #b5651d; border-color: #b5651d; }
+td { border: 1px solid #b9c9ce; height: 27px; padding: 2px 4px; }
+td.calc { background: #f3f6f7; }
+td.bar { background: #fbf3ea; }
+tr.ex td { color: #8a9a9f; font-style: italic; font-size: 7.8pt; }
+.eq { font-size: 7pt; line-height: 1.45; padding: 3px 4px; }
+.eq span { white-space: nowrap; margin-right: 4px; }
+.box { display: inline-block; width: 8px; height: 8px; border: 1px solid #1d2a30; margin-right: 2px; vertical-align: -1px; }
+.sign { display: flex; gap: 8px; margin-top: 6px; }
+.s { flex: 1; border: 1.5px solid #1F4E5F; border-radius: 6px; padding: 5px 8px; }
+.s.bar { border-color: #b5651d; }
+.s h3 { margin: 0 0 2px; font-size: 8.5pt; color: #1F4E5F; }
+.s.bar h3 { color: #b5651d; }
+.s p { margin: 0 0 4px; font-size: 7pt; color: #4a5a5f; line-height: 1.25; }
+.line { display: flex; gap: 8px; font-size: 7.5pt; color: #5b7f8a; }
+.line div { flex: 1; border-bottom: 1px solid #8fa5ab; height: 20px; padding-top: 9px; }
+.line div.sm { flex: .55; }
+.totals { display: flex; gap: 8px; margin-top: 5px; }
+.t { flex: 1; border-radius: 5px; padding: 4px 8px; background: #e6eef0; font-size: 7.5pt; color: #1F4E5F; font-weight: bold; display: flex; justify-content: space-between; align-items: center; min-height: 26px; }
+.t.bar { background: #f6e6d6; color: #8a4a12; }
+.t span { display: inline-block; min-width: 70px; border-bottom: 1px solid currentColor; height: 14px; }
+.foot { margin-top: auto; font-size: 6.8pt; color: #7a8a8f; display: flex; justify-content: space-between; padding-top: 4px; }
+.how { font-size: 7.2pt; color: #4a5a5f; background: #f3f6f7; border-left: 3px solid #1F4E5F; padding: 4px 8px; margin-bottom: 6px; }
+.aprow { display: flex; gap: 10px; align-items: flex-start; }
+.aprow table td { height: 19px; }
+.eq3 { font-size: 7pt; white-space: nowrap; }
+.step small b { color: #1F4E5F; }
+.eqg { font-size: 6.6pt; padding: 2px 3px; }
+.eqg { display: table-cell; }
+.eqg span { display: inline-block; width: 49%; white-space: nowrap; line-height: 1.4; }
+.eqg span span { display: inline-block; width: 7px; height: 7px; }
+td.eq { font-size: 6.8pt; }
+.dest { display: flex; align-items: center; gap: 18px; border: 2px solid #b5651d; border-radius: 6px; padding: 4px 10px; margin: -2px 0 6px; font-size: 9pt; }
+.dest b { color: #b5651d; letter-spacing: .5px; }
+.dest .box { width: 11px; height: 11px; vertical-align: -2px; }
+.dest .ln { flex: 1; color: #8a4a12; font-size: 7.5pt; border-bottom: 1px solid #c9a27f; padding-bottom: 2px; }
+.f.w4 { flex: 4; }
+.hint { font-size: 6.5pt; color: #9aaab0; margin-left: 6px; }
+.f .hint { position: absolute; }
+.f { position: relative; }
+.f .hint { top: 4px; right: 8px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo { height: 15mm; width: auto; }
+.eq3 .grp { color: #1F4E5F; font-weight: bold; }
+.eq3 .sep { color: #9aaab0; margin: 0 2px; }
+.serv { display: flex; align-items: center; gap: 10px; border: 1px solid #b9c9ce; border-radius: 6px; padding: 3px 10px; margin: -2px 0 6px; font-size: 8pt; flex-wrap: nowrap; }
+.serv b { color: #1F4E5F; letter-spacing: .5px; font-size: 8.5pt; }
+.serv .fld { margin-left: 6px; color: #1F4E5F; }
+.serv .fld i { display: inline-block; width: 34px; border-bottom: 1px solid #8fa5ab; height: 12px; }
+.serv small { color: #8a9a9f; font-size: 6.8pt; margin-left: auto; }
+.s.pay { border-color: #6b3fa0; flex: 1.05; }
+.s.pay h3 { color: #6b3fa0; }
+.payl { display: flex; gap: 6px; white-space: nowrap; font-size: 7.2pt; color: #4a3a5f; margin: 2px 0 3px; }
+.payl i { display: inline-block; width: 26px; border-bottom: 1px solid #a99bc0; height: 11px; }
+.payl i.w { width: 80px; }
+
+.ck { white-space: nowrap; margin-right: 6px; }
+.dest { gap: 10px; flex-wrap: nowrap; }
+.dest .ln.sm { flex: 1.3; }
+.dest .sep2 { width: 1px; align-self: stretch; background: #c9a27f; margin: 0 4px; }
+.order { font-size: 7.6pt; color: #1F4E5F; background: #e6eef0; border-radius: 5px; padding: 4px 9px; margin: -2px 0 6px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.order span { background: #fff; border-radius: 10px; padding: 1px 7px; }
+.order span.v { background: #1F4E5F; color: #fff; }
+.order em { color: #b5651d; font-style: normal; font-weight: bold; }
+th.grp1 { background:#e6eef0; color:#1F4E5F; text-align:left; padding:3px 6px; font-size:7.5pt; }
+th.grp2 { text-align:left; padding:3px 6px; font-size:7.5pt; }
+.step.two { border: 1.5px dashed #b5651d; border-radius: 6px; padding: 3px 6px; background: #fffaf3; }
+.step.two strong { color: #b5651d; }
+.step.two i { background: #b5651d; }
+.step.two small b { color: #b5651d; }
+.nao { margin-left: auto; font-size: 8pt; font-weight: bold; color: #b5651d; white-space: nowrap; }
+.nao .box { width: 11px; height: 11px; vertical-align: -2px; }
+.t.lt { background: #fbf3ea; color: #8a4a12; }
+.t em, .totr em, td.L { font-style: normal; font-weight: bold; }
+.t em { background: #8a4a12; color: #fff; border-radius: 3px; padding: 0 4px; margin-right: 4px; }
+.sign .s { min-height: 0; }
+/* verso */
+.vcols { display: flex; gap: 10px; flex: 1; }
+.vleft { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+.vright { flex: 1.15; display: flex; }
+.vcols .s { padding: 8px 10px; }
+.s h3 small { font-weight: normal; font-size: 7.5pt; color: inherit; opacity: .8; margin-left: 4px; }
+.s.alm { border: 2.5px solid #2e7d32; background: #eef7ee; flex: 1; }
+.s.alm h3 { color: #2e7d32; font-size: 11pt; }
+.s.dn { background: #fdf6ee; flex: 1; }
+.s.dn h3 { font-size: 11pt; }
+.s.dn p { font-size: 8pt; }
+.s.ct { flex: 1; display: flex; flex-direction: column; }
+.s.ct h3 { font-size: 11pt; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; margin: 8px 0 10px; }
+.vcols .payl { font-size: 8.5pt; white-space: normal; align-items: flex-end; color: #2a3a3f; }
+.vcols .payl i { flex: 1; min-width: 40px; width: auto; height: 16px; }
+.vcols .payl small { color: #6b7b80; font-size: 7pt; }
+.vcols .line { font-size: 8pt; }
+.contas td { height: 25px; font-size: 8.5pt; }
+.contas td.L { text-align: center; color: #fff; background: #1F4E5F; font-size: 9.5pt; }
+.contas td.src { font-size: 7.2pt; color: #6b7b80; }
+.contas tr.tot td { background: #e6eef0; }
+.contas tr.tot.g td { background: #d9ecd9; font-size: 9.5pt; }
+.contas tr.tot td.L { background: #1F4E5F; }
+.contas tr.sub2 td { height: 21px; font-size: 7.8pt; color: #4a5a5f; }
+.contas tr.sub2 td.L { background: #8fa5ab; font-size: 8pt; }
+.two-sign { display: flex; gap: 14px; margin-top: auto; padding-top: 8px; }
+.two-sign > div { flex: 1; }
+.lbl { font-size: 8pt; font-weight: bold; color: #1F4E5F; }
+/* receção e outras */
+.ck.big .box { width: 13px; height: 13px; vertical-align: -3px; }
+.rec td { height: 25px; }
+td.ckc { text-align: center; }
+.totr td { background: #e6eef0; font-weight: bold; font-size: 8pt; }
+.totr em { background: #1F4E5F; color: #fff; border-radius: 3px; padding: 0 4px; margin-right: 4px; }
+.sd td { height: 26px; font-size: 7.5pt; }
+.iv td { height: 23px; }
+.iv { flex: 1; }
+.aprow > table.iv { width: 50%; }
+.cg td { height: 28px; font-size: 7pt; }
+.badge-anchor { position: relative; }
+
+.order { flex-wrap: nowrap; white-space: nowrap; font-size: 7.3pt; padding: 3px 9px; }
+.prod td { height: 24px; }
+td.eq, td.eqg { line-height: 1.25; }
+.vcols .payl b, .contas b.k { background: #1F4E5F; color: #fff; border-radius: 3px; padding: 0 4px; }
+.s.alm .payl b { background: #2e7d32; }
+.s.dn .payl b { background: #b5651d; }
+.contas td { height: 31px; }
+.contas tr.sub2 td { height: 26px; }
+.grid2 { gap: 14px 16px; margin: 12px 0 18px; }
+.vcols .payl { font-size: 9pt; }
+.vcols .payl i { height: 20px; }
+.contas td { height: 37px; }
+.contas tr.sub2 td { height: 30px; }
+
+td.cons { font-size: 6.4pt; }
+.desde { color: #5b7f8a; }
+.conc { margin-top: 8px; font-size: 8pt; color: #1F4E5F; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.conc .obs { flex-basis: 100%; border-bottom: 1px solid #8fa5ab; height: 18px; color: #5b7f8a; font-size: 7.5pt; }
+.fats { display: flex; gap: 12px; align-items: center; border: 1px solid #b9c9ce; border-radius: 6px; padding: 4px 10px; margin: -2px 0 6px; font-size: 8pt; color: #5b7f8a; }
+.fats b { color: #1F4E5F; }
+.fx { flex: 1; display: flex; align-items: flex-end; gap: 4px; white-space: nowrap; }
+.fx em { font-style: normal; font-weight: bold; color: #fff; background: #1F4E5F; border-radius: 3px; padding: 0 4px; }
+.fx i { flex: 1; border-bottom: 1px solid #8fa5ab; height: 14px; }
+.fx i.nn { flex: .6; }
+.contas td { height: 33px; }
+.contas tr.sub2 td { height: 27px; }
+.eqg { font-size: 6.2pt; } .eqg span .ck { width: auto; height: auto; margin: 0; }
+
+.t i.n { font-style: normal; background: #1F4E5F; color: #fff; border-radius: 50%; width: 17px; height: 17px; display: inline-flex; align-items: center; justify-content: center; font-size: 8.5pt; margin-right: 5px; flex: none; }
+.t { justify-content: flex-start; gap: 4px; }
+.t span { margin-left: auto; }
+.t small { font-weight: normal; font-size: 6.8pt; }
+.s h3 small { font-weight: normal; font-size: 7.5pt; color: #5b7f8a; margin-left: 4px; }
+
+table.alt { margin-top: 6px; }
+table.alt th { background: #2e7d32; border-color: #2e7d32; font-size: 7.5pt; }
+table.alt td { height: 24px; background: #fff; font-size: 8.5pt; text-align: center; }
+table.alt td.tl { text-align: left; font-size: 8pt; color: #1d2a30; }
+table.alt td.tl small { color: #6b7b80; font-size: 6.5pt; }
+table.alt td.pr { color: #2e7d32; font-weight: bold; }
+table.alt tr.tt td { background: #d9ecd9; font-weight: bold; }
+table.alt td b { background: #2e7d32; color: #fff; border-radius: 3px; padding: 0 4px; float: left; }
+.s.alm .grid2 { margin: 8px 0 8px; gap: 8px 16px; }
+
+table.alt th.cph { background: #5f9e62; border-color: #5f9e62; }
+table.alt td.cp { color: #3d7a40; }
+table.alt td.cpv { background: #f1f8f1; }
+table.alt td b.p { background: #5f9e62; }
+.refp { font-size: 7.3pt; color: #2e7d32; margin-top: 4px; }
+.contas td { height: 29px; }
+.contas tr.sub2 td { height: 24px; }
+table.alt td.pr, table.alt td.cp { white-space: nowrap; font-size: 8pt; } table.alt th { font-size: 6.8pt; padding: 3px 2px; } table.alt td.tl { font-size: 7.6pt; }
+
+.conc .rule { flex-basis: 100%; font-size: 6.8pt; color: #5b7f8a; line-height: 1.3; }
+.contas td { height: 27px; }
+.contas tr.sub2 td { height: 22px; }
+
+.lbl.g { color: #2e7d32; }
+.s.alm .two-sign { margin-top: 4px; }
+.payl b.dl { background: #2e7d32; color: #fff; border-radius: 3px; padding: 0 4px; margin-right: 3px; }
+/* Contas finais: o mesmo tamanho de letra em todas as linhas; só a cor distingue os totais e as linhas informativas */
+.contas td, .contas tr.tot.g td, .contas tr.sub2 td { font-size: 8.5pt; color: #1d2a30; }
+.contas td.src, .contas tr.sub2 td.src, .contas tr.tot.g td.src { font-size: 8pt; color: #5b6b70; }
+.contas td.L, .contas tr.sub2 td.L, .contas tr.tot.g td.L { font-size: 9pt; color: #fff; }
+.contas tr.sub2 td { font-style: normal; }
+.contas td, .contas tr.sub2 td { height: 23px; padding-top: 1px; padding-bottom: 1px; }
+/* Contas finais: bloco ao preço de referência, a cor de laranja, no fim */
+.contas tr.refh td { background: #b5651d; color: #fff; font-weight: bold; font-size: 8.5pt; height: 22px; text-align: left; }
+.contas tr.ref td { background: #fbeee0; }
+.contas tr.ref.tot td { background: #f6d9b8; }
+.contas tr.ref td.L { background: #b5651d; color: #fff; }
+/* Verso: o bloco 10 tem de caber na página A4 */
+.contas td, .contas tr.sub2 td { height: 17px; padding-top: 0; padding-bottom: 0; line-height: 1.12; font-size: 7.8pt; }
+.contas td.src, .contas tr.sub2 td.src, .contas tr.tot.g td.src { font-size: 7.2pt; }
+.contas td.L, .contas tr.sub2 td.L, .contas tr.tot.g td.L { font-size: 8pt; }
+.contas tr.refh td { height: 17px; font-size: 8pt; }
+.s.ct .conc { margin-top: 4px; }
+.s.ct .two-sign { padding-top: 4px; }
+.vleft .grid2, .s.alm .grid2 { gap: 5px 16px; margin: 5px 0 6px; }
+.vleft table.alt td { height: 19px; }
+.vleft .s h3 small { display: block; margin-left: 0; }
+.vleft .s.bar h3 small { display: inline; }
+.vleft .s .two-sign { padding-top: 4px; }
+.vleft .s.bar > p { margin: 2px 0; line-height: 1.25; }
+.vleft .s .refp { margin-top: 2px; }
+</style></head><body>
+<div class="page">
+  <div class="top">
+    <div class="brand"><img class="logo" src="logo-ecl.png" alt="" onerror="this.remove()"><div><div class="school">Escola de Comércio de Lisboa · Restaurante Pedagógico</div>
+      <h1>Guia de Transferência Interna</h1><div class="sub">Produção para o bar e aproveitamento de excedentes de produção · cozinha → bar, outro evento ou oferta · FRENTE</div></div></div>
+    <div class="num" data-k="num"><b>N.º da guia</b><span></span></div>
+  </div>
+  <div class="order"><b>Preencher por ordem:</b> <span>1 Produtos</span>→<span>2 Complementares <em>(se aplicável)</em></span>→<span>3 Doses</span>→<span>4 Valor previsto</span>→<span>5 Cozinha assina</span>→<span>6 Destino recebe</span>→<span>7 Fecho</span>→<span class="v">verso: 8 Almoços · 9 Bar · 10 Contas</span></div>
+  <div class="meta">
+    <div class="f " data-k="data"><b>Data</b></div><div class="f " data-k="hora"><b>Hora</b></div>
+    <div class="f w4" data-k="atv"><b>Atividade de origem</b><small class="hint">aula, evento ou almoço de origem</small></div>
+    <div class="f " data-k="turma"><b>Turma</b></div><div class="f w2" data-k="prof"><b>Professor / responsável</b></div>
+  </div>
+  <div class="dest" data-k="dest"><b>DESTINO</b><span class="ck"><span class="box" data-k="d_bar"></span>Bar</span><span class="ck"><span class="box" data-k="d_ev"></span>Outro evento</span><span class="ln" data-k="d_evn">Nome do evento:</span>
+    <span class="sep2"></span><span class="ck"><span class="box" data-k="d_of"></span>Oferta</span><span class="ln" data-k="of_quem">Para quem:</span><span class="ln sm" data-k="of_val">Valor da oferta (doses × preço tabela): €</span></div>
+  <div class="serv" data-k="serv"><b>SERVIÇO DE ORIGEM</b>
+    <span class="ck"><span class="box" data-k="s0"></span>Aula</span><span class="ck"><span class="box" data-k="s1"></span>Almoço pedagógico</span><span class="ck"><span class="box" data-k="s2"></span>Jantar</span><span class="ck"><span class="box" data-k="s3"></span>Coffee break</span><span class="ck"><span class="box" data-k="s4"></span>Bar</span><span class="ck"><span class="box" data-k="s5"></span>Outro</span>
+    <small>Almoços, jantares e coffee breaks: preencher também o bloco 8 no verso.</small></div>
+
+  <div class="step"><i>1</i><strong>Produtos transferidos</strong><small>a cozinha preenche ao entregar; quem recebe completa as colunas laranja no fecho</small></div>
+  <table class="prod">
+    <tr><th colspan="11" class="grp1">COZINHA · preenche ao entregar</th><th colspan="6" class="bar grp2">DESTINO (bar ou evento) · preenche no fecho (7)</th></tr>
+    <tr>
+      <th style="width:10%">Produto / preparação</th><th style="width:7%">Forma de consumo<small>como vai ser servido</small></th>
+      <th style="width:6.5%">Estado<small>assinalar um</small></th><th style="width:8.5%">Método de conservação<small>assinalar e datar</small></th><th style="width:12%">Equivalência<small>assinalar uma</small></th>
+      <th style="width:4.5%">Peso total<small>kg</small></th><th style="width:4.5%">Capitação<small>g/dose</small></th>
+      <th class="calc" style="width:4.5%">Doses previstas<small>peso ÷ capitação</small></th><th class="calc" style="width:5%">Preço tabela<small>€/dose</small></th>
+      <th class="calc" style="width:5%">Valor previsto<small>doses × preço</small></th><th style="width:5%">Consumir até<small>dia e hora</small></th>
+      <th class="bar" style="width:4.5%">Doses recebidas</th><th class="bar" style="width:4.5%">Vendidas / usadas</th>
+      <th class="bar" style="width:5%">Preço praticado<small>€/dose · só bar</small></th><th class="bar" style="width:4%">Pessoal<small>doses</small></th>
+      <th class="bar" style="width:5%">Rejeitadas<small>doses e motivo</small></th><th class="bar" style="width:5.5%">Valor realizado<small>vendidas × preço</small></th>
+    </tr>
+    <tr><td class="" data-k="p0c0"></td><td class="" data-k="p0c1"></td><td class="eq" data-k="p0c2"><span class="ck"><span class="box" data-k="p0e0"></span>Fresco</span><br><span class="ck"><span class="box" data-k="p0e1"></span>Confecionado</span></td><td class="eq cons" data-k="p0c3"><span class="ck"><span class="box" data-k="p0k0"></span>Refrigerado 0–5 °C</span><br><span class="ck"><span class="box" data-k="p0k1"></span>Congelado ≤ −18 °C</span><br><span class="ck"><span class="box" data-k="p0k2"></span>Temp. ambiente</span><br><span class="desde">desde:</span></td><td class="eqg" data-k="p0c4"><span><span class="ck"><span class="box" data-k="p0q0"></span>Menu</span></span><span><span class="ck"><span class="box" data-k="p0q1"></span>Prato</span></span><span><span class="ck"><span class="box" data-k="p0q2"></span>Sopa</span></span><span><span class="ck"><span class="box" data-k="p0q3"></span>Sandes/Salg.</span></span><span><span class="ck"><span class="box" data-k="p0q4"></span>Sobremesa</span></span><span><span class="ck"><span class="box" data-k="p0q5"></span>Bolo/Fatia</span></span><span><span class="ck"><span class="box" data-k="p0q6"></span>Snack</span></span><span><span class="ck"><span class="box" data-k="p0q7"></span>Bebida</span></span></td><td class="" data-k="p0c5"></td><td class="" data-k="p0c6"></td><td class="calc" data-k="p0c7"></td><td class="calc" data-k="p0c8"></td><td class="calc" data-k="p0c9"></td><td class="" data-k="p0c10"></td><td class="bar" data-k="p0c11"></td><td class="bar" data-k="p0c12"></td><td class="bar" data-k="p0c13"></td><td class="bar" data-k="p0c14"></td><td class="bar" data-k="p0c15"></td><td class="bar" data-k="p0c16"></td></tr><tr><td class="" data-k="p1c0"></td><td class="" data-k="p1c1"></td><td class="eq" data-k="p1c2"><span class="ck"><span class="box" data-k="p1e0"></span>Fresco</span><br><span class="ck"><span class="box" data-k="p1e1"></span>Confecionado</span></td><td class="eq cons" data-k="p1c3"><span class="ck"><span class="box" data-k="p1k0"></span>Refrigerado 0–5 °C</span><br><span class="ck"><span class="box" data-k="p1k1"></span>Congelado ≤ −18 °C</span><br><span class="ck"><span class="box" data-k="p1k2"></span>Temp. ambiente</span><br><span class="desde">desde:</span></td><td class="eqg" data-k="p1c4"><span><span class="ck"><span class="box" data-k="p1q0"></span>Menu</span></span><span><span class="ck"><span class="box" data-k="p1q1"></span>Prato</span></span><span><span class="ck"><span class="box" data-k="p1q2"></span>Sopa</span></span><span><span class="ck"><span class="box" data-k="p1q3"></span>Sandes/Salg.</span></span><span><span class="ck"><span class="box" data-k="p1q4"></span>Sobremesa</span></span><span><span class="ck"><span class="box" data-k="p1q5"></span>Bolo/Fatia</span></span><span><span class="ck"><span class="box" data-k="p1q6"></span>Snack</span></span><span><span class="ck"><span class="box" data-k="p1q7"></span>Bebida</span></span></td><td class="" data-k="p1c5"></td><td class="" data-k="p1c6"></td><td class="calc" data-k="p1c7"></td><td class="calc" data-k="p1c8"></td><td class="calc" data-k="p1c9"></td><td class="" data-k="p1c10"></td><td class="bar" data-k="p1c11"></td><td class="bar" data-k="p1c12"></td><td class="bar" data-k="p1c13"></td><td class="bar" data-k="p1c14"></td><td class="bar" data-k="p1c15"></td><td class="bar" data-k="p1c16"></td></tr><tr><td class="" data-k="p2c0"></td><td class="" data-k="p2c1"></td><td class="eq" data-k="p2c2"><span class="ck"><span class="box" data-k="p2e0"></span>Fresco</span><br><span class="ck"><span class="box" data-k="p2e1"></span>Confecionado</span></td><td class="eq cons" data-k="p2c3"><span class="ck"><span class="box" data-k="p2k0"></span>Refrigerado 0–5 °C</span><br><span class="ck"><span class="box" data-k="p2k1"></span>Congelado ≤ −18 °C</span><br><span class="ck"><span class="box" data-k="p2k2"></span>Temp. ambiente</span><br><span class="desde">desde:</span></td><td class="eqg" data-k="p2c4"><span><span class="ck"><span class="box" data-k="p2q0"></span>Menu</span></span><span><span class="ck"><span class="box" data-k="p2q1"></span>Prato</span></span><span><span class="ck"><span class="box" data-k="p2q2"></span>Sopa</span></span><span><span class="ck"><span class="box" data-k="p2q3"></span>Sandes/Salg.</span></span><span><span class="ck"><span class="box" data-k="p2q4"></span>Sobremesa</span></span><span><span class="ck"><span class="box" data-k="p2q5"></span>Bolo/Fatia</span></span><span><span class="ck"><span class="box" data-k="p2q6"></span>Snack</span></span><span><span class="ck"><span class="box" data-k="p2q7"></span>Bebida</span></span></td><td class="" data-k="p2c5"></td><td class="" data-k="p2c6"></td><td class="calc" data-k="p2c7"></td><td class="calc" data-k="p2c8"></td><td class="calc" data-k="p2c9"></td><td class="" data-k="p2c10"></td><td class="bar" data-k="p2c11"></td><td class="bar" data-k="p2c12"></td><td class="bar" data-k="p2c13"></td><td class="bar" data-k="p2c14"></td><td class="bar" data-k="p2c15"></td><td class="bar" data-k="p2c16"></td></tr>
+  </table>
+
+  <div class="step two" data-k="ap"><i>2</i><strong>Matérias-primas complementares (não incluídas na requisição)</strong><small><b>Só se aplicável.</b> Matérias-primas utilizadas na regeneração, transformação ou finalização das preparações aproveitadas: do economato ou da arca da cozinha, do bar, ou de compra específica.</small>
+    <span class="nao"><span class="ck"><span class="box" data-k="a_nao"></span>Não aplicável: passar ao 3</span></span></div>
+  <div class="aprow"><table class="ap"><tr><th style="width:33%">Matéria-prima</th><th style="width:10%">Quantidade</th><th style="width:7%">Unid.</th><th style="width:36%">Origem<small>de onde veio</small></th><th style="width:14%">Custo previsto<small>€</small></th></tr><tr><td data-k="a0c0"></td><td data-k="a0c1"></td><td data-k="a0c2"></td><td class="eq3" data-k="a0c3"><span class="grp">Cozinha:</span> <span class="ck"><span class="box" data-k="a0o0"></span>Econ.</span> <span class="ck"><span class="box" data-k="a0o1"></span>Arca</span> <span class="sep">|</span> <span class="ck"><span class="box" data-k="a0o2"></span>Bar</span> <span class="sep">|</span> <span class="ck"><span class="box" data-k="a0o3"></span>Compra</span></td><td data-k="a0c4"></td></tr><tr><td data-k="a1c0"></td><td data-k="a1c1"></td><td data-k="a1c2"></td><td class="eq3" data-k="a1c3"><span class="grp">Cozinha:</span> <span class="ck"><span class="box" data-k="a1o0"></span>Econ.</span> <span class="ck"><span class="box" data-k="a1o1"></span>Arca</span> <span class="sep">|</span> <span class="ck"><span class="box" data-k="a1o2"></span>Bar</span> <span class="sep">|</span> <span class="ck"><span class="box" data-k="a1o3"></span>Compra</span></td><td data-k="a1c4"></td></tr><tr><td data-k="a2c0"></td><td data-k="a2c1"></td><td data-k="a2c2"></td><td class="eq3" data-k="a2c3"><span class="grp">Cozinha:</span> <span class="ck"><span class="box" data-k="a2o0"></span>Econ.</span> <span class="ck"><span class="box" data-k="a2o1"></span>Arca</span> <span class="sep">|</span> <span class="ck"><span class="box" data-k="a2o2"></span>Bar</span> <span class="sep">|</span> <span class="ck"><span class="box" data-k="a2o3"></span>Compra</span></td><td data-k="a2c4"></td></tr></table><table class="ap"><tr><th style="width:33%">Matéria-prima</th><th style="width:10%">Quantidade</th><th style="width:7%">Unid.</th><th style="width:36%">Origem<small>de onde veio</small></th><th style="width:14%">Custo previsto<small>€</small></th></tr><tr><td data-k="a3c0"></td><td data-k="a3c1"></td><td data-k="a3c2"></td><td class="eq3" data-k="a3c3"><span class="grp">Cozinha:</span> <span class="ck"><span class="box" data-k="a3o0"></span>Econ.</span> <span class="ck"><span class="box" data-k="a3o1"></span>Arca</span> <span class="sep">|</span> <span class="ck"><span class="box" data-k="a3o2"></span>Bar</span> <span class="sep">|</span> <span class="ck"><span class="box" data-k="a3o3"></span>Compra</span></td><td data-k="a3c4"></td></tr><tr><td data-k="a4c0"></td><td data-k="a4c1"></td><td data-k="a4c2"></td><td class="eq3" data-k="a4c3"><span class="grp">Cozinha:</span> <span class="ck"><span class="box" data-k="a4o0"></span>Econ.</span> <span class="ck"><span class="box" data-k="a4o1"></span>Arca</span> <span class="sep">|</span> <span class="ck"><span class="box" data-k="a4o2"></span>Bar</span> <span class="sep">|</span> <span class="ck"><span class="box" data-k="a4o3"></span>Compra</span></td><td data-k="a4c4"></td></tr><tr><td data-k="a5c0"></td><td data-k="a5c1"></td><td data-k="a5c2"></td><td class="eq3" data-k="a5c3"><span class="grp">Cozinha:</span> <span class="ck"><span class="box" data-k="a5o0"></span>Econ.</span> <span class="ck"><span class="box" data-k="a5o1"></span>Arca</span> <span class="sep">|</span> <span class="ck"><span class="box" data-k="a5o2"></span>Bar</span> <span class="sep">|</span> <span class="ck"><span class="box" data-k="a5o3"></span>Compra</span></td><td data-k="a5c4"></td></tr></table></div>
+
+  <div class="totals">
+    <div class="t" data-k="t_doses"><i class="n">3</i> Total de doses previstas <span></span></div>
+    <div class="t" data-k="t_prev"><i class="n">4</i> Valor previsto total <span></span></div>
+    <div class="t lt" data-k="t_B"><em>B</em> Total de matérias-primas complementares <span></span></div>
+    <div class="t bar" data-k="t_real">Total realizado no bar <small>(fecho 7)</small> <span></span></div>
+  </div>
+
+  <div class="sign">
+    <div class="s" data-k="sg3"><h3>5 · Cozinha: autoriza a saída</h3>
+      <p>Produtos mantidos sob controlo na cozinha, no método de conservação indicado, aptos até à data indicada.</p><div class="line"><div data-k="sg3n">Nome</div><div data-k="sg3a">Assinatura</div><div class="sm" data-k="sg3d">Data</div></div></div>
+    <div class="s bar" data-k="sg4"><h3>6 · Destino: confirma a receção</h3>
+      <p>Recebi os produtos, etiquetados com a data de consumo.</p><div class="line"><div data-k="sg4n">Nome</div><div data-k="sg4a">Assinatura</div><div class="sm" data-k="sg4d">Data</div></div></div>
+    <div class="s bar" data-k="sg5"><h3>7 · Destino: fecho</h3>
+      <p>Recebidas = vendidas + pessoal + rejeitadas.</p><div class="line"><div data-k="sg5n">Nome</div><div data-k="sg5a">Assinatura</div><div class="sm" data-k="sg5d">Data</div></div></div>
+  </div>
+  <div class="foot"><span>Só se aproveitam excedentes de produção que nunca saíram da cozinha; produtos expostos em buffet ou em serviço de sala não são aproveitados. O bar usa esta mesma guia.</span><span>Continua no verso →</span></div>
+</div>
+<div class="page">
+  <div class="top">
+    <div class="brand"><img class="logo" src="logo-ecl.png" alt="" onerror="this.remove()"><div><div class="school">Escola de Comércio de Lisboa · Restaurante Pedagógico</div>
+      <h1>Guia de Transferência Interna</h1><div class="sub">Receitas, pagamentos e contas finais · VERSO</div></div></div>
+    <div class="num" data-k="num2"><b>N.º da guia</b><span></span></div>
+  </div>
+  <div class="vcols">
+    <div class="vleft">
+      <div class="s alm" data-k="b6"><h3>8 · Almoços pedagógicos <small>e jantares · a Rosário recebe o dinheiro · a Rosa Bule (serviço de restaurante) confirma os valores</small></h3>
+        <table class="alt">
+          <tr><th style="width:24%">Tipo de pessoa</th><th style="width:9%">Preço pago</th><th class="cph" style="width:11%">Margem oferecida pela escola<small>referência − preço pago</small></th><th style="width:9%">Inscritos</th><th style="width:9%">Pagaram</th><th style="width:9%">Faltam pagar</th><th style="width:14%">Valor recebido €<small>pagaram × preço</small></th><th class="cph" style="width:15%">Margem da escola €<small>inscritos × margem</small></th></tr>
+          <tr><td class="tl">Alunos</td><td class="pr">8,00 €</td><td class="cp">7,00 €</td><td data-k="al_a_i"></td><td data-k="al_a_p"></td><td data-k="al_a_f"></td><td data-k="al_a_v"></td><td class="cpv" data-k="al_a_c"></td></tr><tr><td class="tl">Internos, convidados e familiares <small>professores, colaboradores, familiares</small></td><td class="pr">12,00 €</td><td class="cp">3,00 €</td><td data-k="al_p_i"></td><td data-k="al_p_p"></td><td data-k="al_p_f"></td><td data-k="al_p_v"></td><td class="cpv" data-k="al_p_c"></td></tr><tr><td class="tl">Externos à escola</td><td class="pr">15,00 €</td><td class="cp">0,00 €</td><td data-k="al_e_i"></td><td data-k="al_e_p"></td><td data-k="al_e_f"></td><td data-k="al_e_v"></td><td class="cpv" data-k="al_e_c"></td></tr><tr><td class="tl">Takeaway <small>+ 0,20 € por caixa</small></td><td class="pr">8,00 €</td><td class="cp">3,00 €</td><td data-k="al_k_i"></td><td data-k="al_k_p"></td><td data-k="al_k_f"></td><td data-k="al_k_v"></td><td class="cpv" data-k="al_k_c"></td></tr>
+          <tr class="tt"><td class="tl">Total</td><td></td><td></td><td data-k="al_t_i"></td><td data-k="al_t_p"></td><td data-k="al_t_f"></td><td data-k="al_t_v"></td><td class="cpv" data-k="al_t_c"><b class="p">P</b> </td></tr>
+        </table>
+        <div class="refp">Preço de referência: 15 € por refeição. A diferença para o preço pago é a margem que a escola oferece: 7 € por aluno, 3 € por interno, convidado ou familiar, e 3 € por takeaway (referência 11 €, sem bebidas). Quem reservou e não veio não conta.</div>
+        <div class="grid2">
+          <div class="payl">Refeições servidas <i data-k="al_est" class=""></i></div><div class="payl">Valor por receber € <small>(faltam × preço)</small> <i data-k="al_rec" class="w"></i></div>
+          <div class="payl">Caixas de takeaway e extras € <i data-k="al_ext" class=""></i></div><div class="payl">Coffee break: fatura n.º / valor € <i data-k="cb_fat" class="w"></i></div>
+          <div class="payl"><b class="dl">D</b> Total com os pagamentos todos efetuados € <small>(recebido + por receber)</small> <i data-k="al_D" class="w"></i></div>
+        </div>
+        <div class="two-sign"><div><span class="lbl g">Dinheiro recebido (Rosário)</span><div class="line"><div data-k="sg6n">Nome</div><div data-k="sg6a">Assinatura</div><div class="sm" data-k="sg6d">Data</div></div></div><div><span class="lbl g">Valores confirmados (Rosa Bule)</span><div class="line"><div data-k="sg6cn">Nome</div><div data-k="sg6ca">Assinatura</div><div class="sm" data-k="sg6cd">Data</div></div></div></div></div>
+      <div class="s bar dn" data-k="b7"><h3>9 · Receita do bar <small>produção e aproveitamentos desta guia · confirma a Florinda</small></h3>
+        <p>Refere-se <b>apenas aos produtos desta guia</b> (produção para o bar e aproveitamento de excedentes), e não às restantes vendas do bar. A Florinda é responsável pela gestão desta receita.</p>
+        <div class="grid2">
+          <div class="payl"><b>E</b> Valor realizado € <small>(total da frente)</small> <i data-k="sb_real" class="w"></i></div><div class="payl">Valor entregue pelo bar € <i data-k="sb_ent" class="w"></i></div>
+          <div class="payl">Diferença € <small>(entregue − realizado)</small> <i data-k="sb_dif" class="w"></i></div><div class="payl">Motivo, se houver diferença <i data-k="sb_mot" class="w2"></i></div>
+        </div>
+        <div class="line"><div data-k="sg7n">Nome</div><div data-k="sg7a">Assinatura</div><div class="sm" data-k="sg7d">Data</div></div></div>
+    </div>
+    <div class="vright">
+      <div class="s ct" data-k="b8"><h3>10 · Contas finais <small>preço de referência: 15 € por refeição · como no Excel, mas à mão · confirma a coordenação</small></h3>
+        <table class="contas">
+          <tr><th style="width:8%">Linha</th><th style="width:38%">Descrição</th><th style="width:36%">Origem do valor</th><th style="width:18%">Valor €</th></tr>
+          <tr><td class="L">H</td><td>Requisição prevista</td><td class="src">requisição (custo estimado)</td><td data-k="cH"></td></tr>
+          <tr><td class="L">A</td><td>Custo real das matérias-primas requisitadas</td><td class="src">Registo de Receção, total A (todas as faturas)</td><td data-k="cA"></td></tr>
+          <tr class="sub2"><td class="L">A − H</td><td>Desvio orçamental</td><td class="src">positivo: acima do previsto</td><td data-k="cAH"></td></tr>
+          <tr><td class="L">B</td><td>Matérias-primas complementares</td><td class="src">frente, total B (+ transferências recebidas de outros eventos)</td><td data-k="cB"></td></tr>
+          <tr class="tot"><td class="L">C</td><td><b>Custo total de produção = A + B</b></td><td class="src"></td><td data-k="cC"></td></tr>
+          <tr><td class="L">D</td><td>Receita do serviço, com os pagamentos todos efetuados</td><td class="src">bloco 8: recebido + por receber, ou fatura</td><td data-k="cD"></td></tr>
+          <tr class="sub2"><td class="L">R</td><td>Dos quais por receber (informativo, já incluído em D)</td><td class="src">bloco 8: quem ainda não pagou</td><td data-k="cR"></td></tr>
+          <tr><td class="L">E</td><td>Receita do bar</td><td class="src">bloco 9: valor realizado</td><td data-k="cE"></td></tr>
+          <tr><td class="L">F</td><td>Valor transferido para outro evento</td><td class="src">doses utilizadas × custo por dose</td><td data-k="cF"></td></tr>
+          <tr class="tot g"><td class="L">G</td><td><b>Resultado real = D + E + F − C</b></td><td class="src">o que a escola recebe, com os pagamentos todos efetuados</td><td data-k="cG"></td></tr>
+          <tr class="tot g"><td class="L">ME</td><td><b>Margem de excedente real = G ÷ (D + E + F)</b></td><td class="src">% que sobra das receitas, depois dos custos</td><td data-k="cME"></td></tr>
+          <tr class="sub2"><td class="L">O</td><td>Valor de oferta (informativo, não entra no resultado)</td><td class="src">frente: doses × preço de tabela</td><td data-k="cO"></td></tr>
+          <tr class="sub2"><td class="L">C ÷ N</td><td>Custo por refeição servida</td><td class="src">C ÷ N.º de refeições servidas (bloco 8)</td><td data-k="cPP"></td></tr>
+          <tr class="refh"><td colspan="4">Ao preço de referência (15 €): o valor do nosso trabalho</td></tr>
+          <tr class="ref"><td class="L">P</td><td>Margem oferecida pela escola</td><td class="src">bloco 8: referência − preço pago, por pessoa</td><td data-k="cP"></td></tr>
+          <tr class="ref tot"><td class="L">G + P</td><td><b>Excedente ao preço de referência = G + P</b></td><td class="src">o que sobraria depois dos custos, a 15 € por refeição</td><td data-k="cGP"></td></tr>
+          <tr class="ref tot"><td class="L">MR</td><td><b>Margem de excedente = (G + P) ÷ (D + E + F + P)</b></td><td class="src">% que sobraria a 15 € por refeição</td><td data-k="cMR"></td></tr>
+          <tr class="ref"><td class="L">FC</td><td>Food cost = C ÷ (D + E + F + P)</td><td class="src">custo das matérias-primas ÷ receitas</td><td data-k="cM"></td></tr>
+        </table>
+        <div class="conc" data-k="concl"><b>Avaliação ao preço de referência (pelo food cost):</b> <span class="ck"><span class="box" data-k="cc0"></span>Positivo forte</span> <span class="ck"><span class="box" data-k="cc1"></span>Positivo</span> <span class="ck"><span class="box" data-k="cc2"></span>Positivo fraco</span> <span class="ck"><span class="box" data-k="cc3"></span>Negativo próximo do custo</span> <span class="ck"><span class="box" data-k="cc4"></span>Muito negativo</span>
+          <div class="rule">Pelo food cost (FC): <b>positivo forte</b> até 35% (o normal na restauração) · <b>positivo</b> de 35% a 50% · <b>positivo fraco</b> de 50% a 100% · <b>negativo próximo do custo</b> de 100% a 140% · <b>muito negativo</b> acima de 140%.</div>
+          <div class="obs" data-k="cobs">Observações:</div></div>
+        <div class="two-sign"><div><span class="lbl">Coordenação de cozinha</span><div class="line"><div data-k="sg8n">Nome</div><div data-k="sg8a">Assinatura</div><div class="sm" data-k="sg8d">Data</div></div></div><div><span class="lbl">Catarina: verificado</span><div class="line"><div data-k="sg9n">Nome</div><div data-k="sg9a">Assinatura</div><div class="sm" data-k="sg9d">Data</div></div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Juntar a esta guia o Registo de Receção e as faturas da mesma atividade: é a origem das matérias-primas aproveitadas.</span><span>No Excel as letras são as mesmas (folha "Resumo por Atividade"): a conta faz-se sozinha.</span></div>
+</div>
+<div class="page">
+  <div class="top">
+    <div class="brand"><img class="logo" src="logo-ecl.png" alt="" onerror="this.remove()"><div><div class="school">Escola de Comércio de Lisboa · Restaurante Pedagógico</div>
+      <h1>Registo de Receção de Mercadorias</h1><div class="sub">Vai agrafado à guia da mesma atividade · confere a fatura com a requisição</div></div></div>
+    <div class="num" data-k="enc"><b>N.º encomenda</b><span></span></div>
+  </div>
+  <div class="meta">
+    <div class="f " data-k="r_data"><b>Data</b></div><div class="f w4" data-k="r_atv"><b>Atividade</b></div><div class="f " data-k="r_req"><b>N.º requisição</b></div><div class="f w2" data-k="r_guia"><b>N.º guia de transferência</b></div>
+  </div>
+  <div class="fats"><b>FATURAS</b><span class="fx"><em>F1</em> Fornecedor <i data-k="f1f"></i> N.º <i data-k="f1n" class="nn"></i></span><span class="fx"><em>F2</em> Fornecedor <i data-k="f2f"></i> N.º <i data-k="f2n" class="nn"></i></span><span class="fx"><em>F3</em> Fornecedor <i data-k="f3f"></i> N.º <i data-k="f3n" class="nn"></i></span></div>
+  <div class="how" data-k="r_how"><span class="ck big"><span class="ck"><span class="box" data-k="r_anexa"></span></span></span><b>Faturas anexadas</b> (uma por fornecedor, identificadas F1, F2, F3). Cada fatura pode servir de lista: em vez de copiar os produtos, basta assinalar ✓ em cada linha que bate com a requisição e escrever aqui <b>só as diferenças</b> (falta, troca, preço diferente, o que fica no economato).</div>
+  <table class="rec">
+    <tr><th style="width:17%">Produto<small>ou "ver fatura"</small></th><th style="width:5%">Fatura<small>F1, F2…</small></th><th style="width:8%">Qtd requisitada</th><th style="width:9%">Qtd recebida</th>
+      <th style="width:10%">Valor previsto<small>€ · requisição</small></th><th style="width:10%">Valor faturado<small>€ sem IVA</small></th>
+      <th class="calc" style="width:9%">Diferença<small>faturado − previsto</small></th><th style="width:12%">Fica no economato<small>qtd e €</small></th>
+      <th style="width:13%">Observações</th><th style="width:6%">Bate com a requisição ✓</th></tr>
+    <tr><td data-k="r0c0"></td><td data-k="r0c1" class=""></td><td data-k="r0c2" class=""></td><td data-k="r0c3" class=""></td><td data-k="r0c4" class=""></td><td data-k="r0c5" class=""></td><td data-k="r0c6" class="calc"></td><td data-k="r0c7" class=""></td><td data-k="r0c8" class=""></td><td class="ckc"><span class="ck"><span class="box" data-k="r0ok"></span></span></td></tr><tr><td data-k="r1c0"></td><td data-k="r1c1" class=""></td><td data-k="r1c2" class=""></td><td data-k="r1c3" class=""></td><td data-k="r1c4" class=""></td><td data-k="r1c5" class=""></td><td data-k="r1c6" class="calc"></td><td data-k="r1c7" class=""></td><td data-k="r1c8" class=""></td><td class="ckc"><span class="ck"><span class="box" data-k="r1ok"></span></span></td></tr><tr><td data-k="r2c0"></td><td data-k="r2c1" class=""></td><td data-k="r2c2" class=""></td><td data-k="r2c3" class=""></td><td data-k="r2c4" class=""></td><td data-k="r2c5" class=""></td><td data-k="r2c6" class="calc"></td><td data-k="r2c7" class=""></td><td data-k="r2c8" class=""></td><td class="ckc"><span class="ck"><span class="box" data-k="r2ok"></span></span></td></tr><tr><td data-k="r3c0"></td><td data-k="r3c1" class=""></td><td data-k="r3c2" class=""></td><td data-k="r3c3" class=""></td><td data-k="r3c4" class=""></td><td data-k="r3c5" class=""></td><td data-k="r3c6" class="calc"></td><td data-k="r3c7" class=""></td><td data-k="r3c8" class=""></td><td class="ckc"><span class="ck"><span class="box" data-k="r3ok"></span></span></td></tr><tr><td data-k="r4c0"></td><td data-k="r4c1" class=""></td><td data-k="r4c2" class=""></td><td data-k="r4c3" class=""></td><td data-k="r4c4" class=""></td><td data-k="r4c5" class=""></td><td data-k="r4c6" class="calc"></td><td data-k="r4c7" class=""></td><td data-k="r4c8" class=""></td><td class="ckc"><span class="ck"><span class="box" data-k="r4ok"></span></span></td></tr><tr><td data-k="r5c0"></td><td data-k="r5c1" class=""></td><td data-k="r5c2" class=""></td><td data-k="r5c3" class=""></td><td data-k="r5c4" class=""></td><td data-k="r5c5" class=""></td><td data-k="r5c6" class="calc"></td><td data-k="r5c7" class=""></td><td data-k="r5c8" class=""></td><td class="ckc"><span class="ck"><span class="box" data-k="r5ok"></span></span></td></tr><tr><td data-k="r6c0"></td><td data-k="r6c1" class=""></td><td data-k="r6c2" class=""></td><td data-k="r6c3" class=""></td><td data-k="r6c4" class=""></td><td data-k="r6c5" class=""></td><td data-k="r6c6" class="calc"></td><td data-k="r6c7" class=""></td><td data-k="r6c8" class=""></td><td class="ckc"><span class="ck"><span class="box" data-k="r6ok"></span></span></td></tr><tr><td data-k="r7c0"></td><td data-k="r7c1" class=""></td><td data-k="r7c2" class=""></td><td data-k="r7c3" class=""></td><td data-k="r7c4" class=""></td><td data-k="r7c5" class=""></td><td data-k="r7c6" class="calc"></td><td data-k="r7c7" class=""></td><td data-k="r7c8" class=""></td><td class="ckc"><span class="ck"><span class="box" data-k="r7ok"></span></span></td></tr><tr><td data-k="r8c0"></td><td data-k="r8c1" class=""></td><td data-k="r8c2" class=""></td><td data-k="r8c3" class=""></td><td data-k="r8c4" class=""></td><td data-k="r8c5" class=""></td><td data-k="r8c6" class="calc"></td><td data-k="r8c7" class=""></td><td data-k="r8c8" class=""></td><td class="ckc"><span class="ck"><span class="box" data-k="r8ok"></span></span></td></tr><tr><td data-k="r9c0"></td><td data-k="r9c1" class=""></td><td data-k="r9c2" class=""></td><td data-k="r9c3" class=""></td><td data-k="r9c4" class=""></td><td data-k="r9c5" class=""></td><td data-k="r9c6" class="calc"></td><td data-k="r9c7" class=""></td><td data-k="r9c8" class=""></td><td class="ckc"><span class="ck"><span class="box" data-k="r9ok"></span></span></td></tr><tr><td data-k="r10c0"></td><td data-k="r10c1" class=""></td><td data-k="r10c2" class=""></td><td data-k="r10c3" class=""></td><td data-k="r10c4" class=""></td><td data-k="r10c5" class=""></td><td data-k="r10c6" class="calc"></td><td data-k="r10c7" class=""></td><td data-k="r10c8" class=""></td><td class="ckc"><span class="ck"><span class="box" data-k="r10ok"></span></span></td></tr><tr><td data-k="r11c0"></td><td data-k="r11c1" class=""></td><td data-k="r11c2" class=""></td><td data-k="r11c3" class=""></td><td data-k="r11c4" class=""></td><td data-k="r11c5" class=""></td><td data-k="r11c6" class="calc"></td><td data-k="r11c7" class=""></td><td data-k="r11c8" class=""></td><td class="ckc"><span class="ck"><span class="box" data-k="r11ok"></span></span></td></tr><tr><td data-k="r12c0"></td><td data-k="r12c1" class=""></td><td data-k="r12c2" class=""></td><td data-k="r12c3" class=""></td><td data-k="r12c4" class=""></td><td data-k="r12c5" class=""></td><td data-k="r12c6" class="calc"></td><td data-k="r12c7" class=""></td><td data-k="r12c8" class=""></td><td class="ckc"><span class="ck"><span class="box" data-k="r12ok"></span></span></td></tr>
+    <tr class="totr"><td>Totais</td><td></td><td></td><td></td><td data-k="rt_H"><em>H</em></td><td data-k="rt_fat"></td><td data-k="rt_dif" class="calc"></td><td data-k="rt_eco"></td><td colspan="2" data-k="rt_A"><em>A</em> = faturado − economato: </td></tr>
+  </table>
+  <div class="sign">
+    <div class="s" data-k="sgr1"><h3>Receção das matérias-primas <small>Raquel Ratado</small></h3><p>Contei as quantidades e conferi com a requisição e as faturas.</p><div class="line"><div data-k="sgr1n">Nome</div><div data-k="sgr1a">Assinatura</div><div class="sm" data-k="sgr1d">Data</div></div></div>
+    <div class="s" data-k="sgr2"><h3>Responsável pelas compras</h3><p>Verificado contra a nota de encomenda.</p><div class="line"><div data-k="sgr2n">Nome</div><div data-k="sgr2a">Assinatura</div><div class="sm" data-k="sgr2d">Data</div></div></div>
+    <div class="s" data-k="sgr3"><h3>Arquivo das faturas <small>Florinda</small></h3><p>Faturas recebidas e arquivadas com este registo.</p><div class="line"><div data-k="sgr3n">Nome</div><div data-k="sgr3a">Assinatura</div><div class="sm" data-k="sgr3d">Data</div></div></div>
+  </div>
+  <div class="foot"><span>O total A passa para a linha A das Contas finais da guia. Não substitui o registo HACCP de receção.</span><span>Registar na folha "Receção" com o mesmo n.º de encomenda.</span></div>
+</div>
+<div class="page">
+  <div class="top">
+    <div class="brand"><img class="logo" src="logo-ecl.png" alt="" onerror="this.remove()"><div><div class="school">Escola de Comércio de Lisboa · Restaurante Pedagógico</div>
+      <h1>Registo de Saídas do Economato</h1><div class="sub">Tudo o que sai do economato sem requisição · cozinha e bar</div></div></div>
+    <div class="num" data-k="se_mes"><b>Mês</b><span></span></div>
+  </div>
+  <div class="how">O <b>bar também regista</b> aqui o que leva do economato, mesmo quando é para um pedido da cozinha. Se a saída já está na parte 2 de uma guia, não repetir.</div>
+  <table class="sd"><tr><th style="width:7%">Data</th><th style="width:13%">Quem levou</th><th style="width:11%">Serviço</th><th style="width:22%">Para quê / atividade</th><th style="width:19%">Produto</th><th style="width:6%">Qtd</th><th style="width:5%">Unid.</th><th style="width:8%">N.º guia ou pedido</th><th style="width:9%">Assinatura</th></tr><tr><td></td><td></td><td><span class="ck"><span class="box" ></span>Cozinha</span> <span class="ck"><span class="box" ></span>Bar</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td><span class="ck"><span class="box" ></span>Cozinha</span> <span class="ck"><span class="box" ></span>Bar</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td><span class="ck"><span class="box" ></span>Cozinha</span> <span class="ck"><span class="box" ></span>Bar</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td><span class="ck"><span class="box" ></span>Cozinha</span> <span class="ck"><span class="box" ></span>Bar</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td><span class="ck"><span class="box" ></span>Cozinha</span> <span class="ck"><span class="box" ></span>Bar</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td><span class="ck"><span class="box" ></span>Cozinha</span> <span class="ck"><span class="box" ></span>Bar</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td><span class="ck"><span class="box" ></span>Cozinha</span> <span class="ck"><span class="box" ></span>Bar</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td><span class="ck"><span class="box" ></span>Cozinha</span> <span class="ck"><span class="box" ></span>Bar</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td><span class="ck"><span class="box" ></span>Cozinha</span> <span class="ck"><span class="box" ></span>Bar</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td><span class="ck"><span class="box" ></span>Cozinha</span> <span class="ck"><span class="box" ></span>Bar</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td><span class="ck"><span class="box" ></span>Cozinha</span> <span class="ck"><span class="box" ></span>Bar</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td><span class="ck"><span class="box" ></span>Cozinha</span> <span class="ck"><span class="box" ></span>Bar</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td><span class="ck"><span class="box" ></span>Cozinha</span> <span class="ck"><span class="box" ></span>Bar</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td><span class="ck"><span class="box" ></span>Cozinha</span> <span class="ck"><span class="box" ></span>Bar</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td><span class="ck"><span class="box" ></span>Cozinha</span> <span class="ck"><span class="box" ></span>Bar</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td><span class="ck"><span class="box" ></span>Cozinha</span> <span class="ck"><span class="box" ></span>Bar</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td><span class="ck"><span class="box" ></span>Cozinha</span> <span class="ck"><span class="box" ></span>Bar</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td><span class="ck"><span class="box" ></span>Cozinha</span> <span class="ck"><span class="box" ></span>Bar</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td><span class="ck"><span class="box" ></span>Cozinha</span> <span class="ck"><span class="box" ></span>Bar</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td><span class="ck"><span class="box" ></span>Cozinha</span> <span class="ck"><span class="box" ></span>Bar</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+  <div class="foot"><span>Fica no economato. A pessoa do apoio à cozinha passa para a folha "Saídas Economato" no fim de cada semana.</span><span></span></div>
+</div>
+<div class="page">
+  <div class="top">
+    <div class="brand"><img class="logo" src="logo-ecl.png" alt="" onerror="this.remove()"><div><div class="school">Escola de Comércio de Lisboa · Restaurante Pedagógico</div>
+      <h1>Inventário Mensal do Economato</h1><div class="sub">Contagem de todos os produtos e quantidades, uma vez por mês</div></div></div>
+    <div class="num" data-k="iv_mes"><b>Mês</b><span></span></div>
+  </div>
+  <div class="meta"><div class="f " data-k="iv_data"><b>Data da contagem</b></div><div class="f w2" data-k="iv_local"><b>Local (economato, arca, câmara, bar)</b></div><div class="f w2" data-k="iv_quem"><b>Contado por (apoio à cozinha / aula técnica)</b></div></div>
+  <div class="aprow"><table class="iv"><tr><th style="width:40%">Produto</th><th style="width:10%">Unid.</th><th style="width:15%">Qtd contada</th><th style="width:18%">Validade mais próxima</th><th style="width:17%">Obs.</th></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></table><table class="iv"><tr><th style="width:40%">Produto</th><th style="width:10%">Unid.</th><th style="width:15%">Qtd contada</th><th style="width:18%">Validade mais próxima</th><th style="width:17%">Obs.</th></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></table></div>
+  <div class="foot"><span>Assinalar com * o que acaba o prazo este mês: entra na lista do que usar primeiro.</span><span>Passar para a folha "Inventário Economato".</span></div>
+</div>
+<div class="page">
+  <div class="top">
+    <div class="brand"><img class="logo" src="logo-ecl.png" alt="" onerror="this.remove()"><div><div class="school">Escola de Comércio de Lisboa · Restaurante Pedagógico</div>
+      <h1>Levantamento de Congelados</h1><div class="sub">O que há na arca e o que se decide fazer com cada produto</div></div></div>
+    <div class="num" data-k="cg_data"><b>Data</b><span></span></div>
+  </div>
+  <div class="how"><b>Prioridades:</b> 1. o que tem de ser consumido rapidamente (consumir já ou escoar no bar até à data) · 2. o que fica reservado para eventos (<b>produção antecipada</b>) · 3. aulas e manutenção. O que já não serve, rejeitar e registar o motivo.</div>
+  <table class="cg"><tr><th style="width:18%">Produto / preparação</th><th style="width:15%">Atividade de origem</th><th style="width:6%">Qtd kg</th><th style="width:5%">Doses</th><th style="width:8%">Congelado em</th><th style="width:8%">Consumir até</th><th style="width:28%">Decisão</th><th style="width:12%">Para que evento ou aula</th></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="ck"><span class="box" ></span>Consumir já</span> <span class="ck"><span class="box" ></span>Escoar no bar até</span> <span class="ck"><span class="box" ></span>Reserva p/ evento</span> <span class="ck"><span class="box" ></span>Aulas</span> <span class="ck"><span class="box" ></span>Rejeitar</span></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="ck"><span class="box" ></span>Consumir já</span> <span class="ck"><span class="box" ></span>Escoar no bar até</span> <span class="ck"><span class="box" ></span>Reserva p/ evento</span> <span class="ck"><span class="box" ></span>Aulas</span> <span class="ck"><span class="box" ></span>Rejeitar</span></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="ck"><span class="box" ></span>Consumir já</span> <span class="ck"><span class="box" ></span>Escoar no bar até</span> <span class="ck"><span class="box" ></span>Reserva p/ evento</span> <span class="ck"><span class="box" ></span>Aulas</span> <span class="ck"><span class="box" ></span>Rejeitar</span></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="ck"><span class="box" ></span>Consumir já</span> <span class="ck"><span class="box" ></span>Escoar no bar até</span> <span class="ck"><span class="box" ></span>Reserva p/ evento</span> <span class="ck"><span class="box" ></span>Aulas</span> <span class="ck"><span class="box" ></span>Rejeitar</span></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="ck"><span class="box" ></span>Consumir já</span> <span class="ck"><span class="box" ></span>Escoar no bar até</span> <span class="ck"><span class="box" ></span>Reserva p/ evento</span> <span class="ck"><span class="box" ></span>Aulas</span> <span class="ck"><span class="box" ></span>Rejeitar</span></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="ck"><span class="box" ></span>Consumir já</span> <span class="ck"><span class="box" ></span>Escoar no bar até</span> <span class="ck"><span class="box" ></span>Reserva p/ evento</span> <span class="ck"><span class="box" ></span>Aulas</span> <span class="ck"><span class="box" ></span>Rejeitar</span></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="ck"><span class="box" ></span>Consumir já</span> <span class="ck"><span class="box" ></span>Escoar no bar até</span> <span class="ck"><span class="box" ></span>Reserva p/ evento</span> <span class="ck"><span class="box" ></span>Aulas</span> <span class="ck"><span class="box" ></span>Rejeitar</span></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="ck"><span class="box" ></span>Consumir já</span> <span class="ck"><span class="box" ></span>Escoar no bar até</span> <span class="ck"><span class="box" ></span>Reserva p/ evento</span> <span class="ck"><span class="box" ></span>Aulas</span> <span class="ck"><span class="box" ></span>Rejeitar</span></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="ck"><span class="box" ></span>Consumir já</span> <span class="ck"><span class="box" ></span>Escoar no bar até</span> <span class="ck"><span class="box" ></span>Reserva p/ evento</span> <span class="ck"><span class="box" ></span>Aulas</span> <span class="ck"><span class="box" ></span>Rejeitar</span></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="ck"><span class="box" ></span>Consumir já</span> <span class="ck"><span class="box" ></span>Escoar no bar até</span> <span class="ck"><span class="box" ></span>Reserva p/ evento</span> <span class="ck"><span class="box" ></span>Aulas</span> <span class="ck"><span class="box" ></span>Rejeitar</span></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="ck"><span class="box" ></span>Consumir já</span> <span class="ck"><span class="box" ></span>Escoar no bar até</span> <span class="ck"><span class="box" ></span>Reserva p/ evento</span> <span class="ck"><span class="box" ></span>Aulas</span> <span class="ck"><span class="box" ></span>Rejeitar</span></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="ck"><span class="box" ></span>Consumir já</span> <span class="ck"><span class="box" ></span>Escoar no bar até</span> <span class="ck"><span class="box" ></span>Reserva p/ evento</span> <span class="ck"><span class="box" ></span>Aulas</span> <span class="ck"><span class="box" ></span>Rejeitar</span></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="ck"><span class="box" ></span>Consumir já</span> <span class="ck"><span class="box" ></span>Escoar no bar até</span> <span class="ck"><span class="box" ></span>Reserva p/ evento</span> <span class="ck"><span class="box" ></span>Aulas</span> <span class="ck"><span class="box" ></span>Rejeitar</span></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="ck"><span class="box" ></span>Consumir já</span> <span class="ck"><span class="box" ></span>Escoar no bar até</span> <span class="ck"><span class="box" ></span>Reserva p/ evento</span> <span class="ck"><span class="box" ></span>Aulas</span> <span class="ck"><span class="box" ></span>Rejeitar</span></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="ck"><span class="box" ></span>Consumir já</span> <span class="ck"><span class="box" ></span>Escoar no bar até</span> <span class="ck"><span class="box" ></span>Reserva p/ evento</span> <span class="ck"><span class="box" ></span>Aulas</span> <span class="ck"><span class="box" ></span>Rejeitar</span></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="ck"><span class="box" ></span>Consumir já</span> <span class="ck"><span class="box" ></span>Escoar no bar até</span> <span class="ck"><span class="box" ></span>Reserva p/ evento</span> <span class="ck"><span class="box" ></span>Aulas</span> <span class="ck"><span class="box" ></span>Rejeitar</span></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="ck"><span class="box" ></span>Consumir já</span> <span class="ck"><span class="box" ></span>Escoar no bar até</span> <span class="ck"><span class="box" ></span>Reserva p/ evento</span> <span class="ck"><span class="box" ></span>Aulas</span> <span class="ck"><span class="box" ></span>Rejeitar</span></td><td></td></tr></table>
+  <div class="foot"><span>Responsável: ____________________ · Revisto em: ____/____</span><span>Passar para a folha "Congelados".</span></div>
+</div>
+</body></html>
