@@ -104,10 +104,11 @@ verso = f'''<div class="page">
     <div class="vleft">
       <div class="s alm" data-k="b6"><h3>8 · Almoços pedagógicos <small>e jantares · confirma a Catarina</small></h3>
         <table class="alt">
-          <tr><th style="width:31%">Tipo de pessoa</th><th style="width:11%">Preço</th><th style="width:13%">Inscritos</th><th style="width:13%">Pagaram</th><th style="width:13%">Faltam pagar</th><th style="width:19%">Valor recebido €<small>pagaram × preço</small></th></tr>
-          <tr><td class="tl">Alunos</td><td class="pr">8,00 €</td><td data-k="al_a_i"></td><td data-k="al_a_p"></td><td data-k="al_a_f"></td><td data-k="al_a_v"></td></tr><tr><td class="tl">Professores e familiares <small>de alunos ou professores</small></td><td class="pr">12,00 €</td><td data-k="al_p_i"></td><td data-k="al_p_p"></td><td data-k="al_p_f"></td><td data-k="al_p_v"></td></tr><tr><td class="tl">Externos à escola</td><td class="pr">15,00 €</td><td data-k="al_e_i"></td><td data-k="al_e_p"></td><td data-k="al_e_f"></td><td data-k="al_e_v"></td></tr>
-          <tr class="tt"><td class="tl">Total</td><td></td><td data-k="al_t_i"></td><td data-k="al_t_p"></td><td data-k="al_t_f"></td><td data-k="al_t_v"><b>D</b> </td></tr>
+          <tr><th style="width:24%">Tipo de pessoa</th><th style="width:9%">Preço pago</th><th class="cph" style="width:11%">Comparticipação da escola<small>por pessoa</small></th><th style="width:9%">Inscritos</th><th style="width:9%">Pagaram</th><th style="width:9%">Faltam pagar</th><th style="width:14%">Valor recebido €<small>pagaram × preço</small></th><th class="cph" style="width:15%">Comparticipação €<small>inscritos × comparticipação</small></th></tr>
+          <tr><td class="tl">Alunos</td><td class="pr">8,00 €</td><td class="cp">7,00 €</td><td data-k="al_a_i"></td><td data-k="al_a_p"></td><td data-k="al_a_f"></td><td data-k="al_a_v"></td><td class="cpv" data-k="al_a_c"></td></tr><tr><td class="tl">Professores e familiares <small>de alunos ou professores</small></td><td class="pr">12,00 €</td><td class="cp">3,00 €</td><td data-k="al_p_i"></td><td data-k="al_p_p"></td><td data-k="al_p_f"></td><td data-k="al_p_v"></td><td class="cpv" data-k="al_p_c"></td></tr><tr><td class="tl">Externos à escola</td><td class="pr">15,00 €</td><td class="cp">0,00 €</td><td data-k="al_e_i"></td><td data-k="al_e_p"></td><td data-k="al_e_f"></td><td data-k="al_e_v"></td><td class="cpv" data-k="al_e_c"></td></tr>
+          <tr class="tt"><td class="tl">Total</td><td></td><td></td><td data-k="al_t_i"></td><td data-k="al_t_p"></td><td data-k="al_t_f"></td><td data-k="al_t_v"><b>D</b> </td><td class="cpv" data-k="al_t_c"><b class="p">P</b> </td></tr>
         </table>
+        <div class="refp">Preço de referência: 15 € por refeição. A escola comparticipa a diferença: 7 € por aluno e 3 € por professor ou familiar.</div>
         <div class="grid2">
           {row("Refeições servidas", "al_est")}{row("Valor por receber € <small>(faltam × preço)</small>", "al_rec", "w")}
           {row("Coffee break: fatura n.º / valor €", "cb_fat", "w")}
@@ -134,6 +135,8 @@ verso = f'''<div class="page">
           <tr><td class="L">E</td><td>Receita do bar</td><td class="src">bloco 9: valor realizado</td><td data-k="cE"></td></tr>
           <tr><td class="L">F</td><td>Valor transferido para outro evento</td><td class="src">doses utilizadas × custo por dose</td><td data-k="cF"></td></tr>
           <tr class="tot g"><td class="L">G</td><td><b>Resultado = D + E + F − C</b></td><td class="src">positivo: excedente · negativo: custo formativo</td><td data-k="cG"></td></tr>
+          <tr><td class="L">P</td><td>Comparticipação da escola</td><td class="src">bloco 8: 7 € por aluno, 3 € por professor ou familiar</td><td data-k="cP"></td></tr>
+          <tr class="tot g"><td class="L">G + P</td><td><b>Resultado com a comparticipação da escola</b></td><td class="src">valor real do serviço, ao preço de referência</td><td data-k="cGP"></td></tr>
           <tr class="sub2"><td class="L">O</td><td>Valor de oferta (informativo, não entra no resultado)</td><td class="src">frente: doses × preço de tabela</td><td data-k="cO"></td></tr>
           <tr class="sub2"><td class="L">C ÷ R</td><td>Custo por refeição servida</td><td class="src">C ÷ refeições servidas (bloco 8)</td><td data-k="cPP"></td></tr>
         </table>

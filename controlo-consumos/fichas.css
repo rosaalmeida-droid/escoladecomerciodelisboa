@@ -186,3 +186,12 @@ table.alt td.pr { color: #2e7d32; font-weight: bold; }
 table.alt tr.tt td { background: #d9ecd9; font-weight: bold; }
 table.alt td b { background: #2e7d32; color: #fff; border-radius: 3px; padding: 0 4px; float: left; }
 .s.alm .grid2 { margin: 8px 0 8px; gap: 8px 16px; }
+
+table.alt th.cph { background: #5f9e62; border-color: #5f9e62; }
+table.alt td.cp { color: #3d7a40; }
+table.alt td.cpv { background: #f1f8f1; }
+table.alt td b.p { background: #5f9e62; }
+.refp { font-size: 7.3pt; color: #2e7d32; margin-top: 4px; }
+.contas td { height: 29px; }
+.contas tr.sub2 td { height: 24px; }
+table.alt td.pr, table.alt td.cp { white-space: nowrap; font-size: 8pt; } table.alt th { font-size: 6.8pt; padding: 3px 2px; } table.alt td.tl { font-size: 7.6pt; }

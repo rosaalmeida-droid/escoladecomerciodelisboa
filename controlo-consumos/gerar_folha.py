@@ -79,7 +79,7 @@ rows = [
     ("Cabeçalho escuro", "Coluna a preencher. Cabeçalho cinzento-azulado: coluna automática."),
     (None, None),
     ("Circuito", None),
-    ("1. Atividades", "Registar a atividade antes de tudo, com um nome que não se repita (ex.: Almoço Cozido 04/12). Almoços pedagógicos: inscritos e pagamentos por tipo de pessoa, com três preços: alunos 8 €, professores e familiares de alunos ou professores 12 €, externos à escola 15 € (alteráveis na folha Equivalências Bar). A folha calcula quem falta pagar, o valor recebido e o valor por receber. Coffee breaks: valor e n.º da fatura. A Catarina confirma os pagamentos."),
+    ("1. Atividades", "Registar a atividade antes de tudo, com um nome que não se repita (ex.: Almoço Cozido 04/12). Almoços pedagógicos: inscritos e pagamentos por tipo de pessoa, com três preços: alunos 8 €, professores e familiares de alunos ou professores 12 €, externos à escola 15 €. A escola comparticipa a diferença para o preço de referência de 15 €: 7 € por aluno e 3 € por professor ou familiar (valores alteráveis na folha Equivalências Bar). A comparticipação entra nas contas finais (linha P). A folha calcula quem falta pagar, o valor recebido e o valor por receber. Coffee breaks: valor e n.º da fatura. A Catarina confirma os pagamentos."),
     ("2. Produtos", "Catálogo com embalagem, conteúdo e preço. O custo por kg, L ou unidade é calculado. Atualizar o preço sempre que chega uma fatura nova."),
     ("3. Requisições", "O professor pede em kg, L ou un. A folha mostra as embalagens necessárias e o custo previsto (H). As compras indicam o N.º de encomenda."),
     ("4. Receção", "Quem recebe confere cada fatura com a requisição (pode haver várias faturas: talho, frutaria, mercearia…). Situação: Conforme, Falta, Excesso para economato, Não requisitado. O custo real (A) volta sozinho para a atividade. O remanescente das embalagens fica no economato e não é imputado à atividade."),
@@ -134,20 +134,23 @@ eq["B1"].comment = Comment("Preços propostos, a aprovar pela direção. Alterar
 eq.column_dimensions["A"].width = 22; eq.column_dimensions["B"].width = 16; eq.column_dimensions["C"].width = 48
 eq.row_dimensions[1].height = 32; eq.freeze_panes = "A2"
 eq["E1"] = "Preços propostos, a aprovar pela direção."; fmt_cell(eq["E1"], color="C00000", bold=True)
-eq["E3"] = "Almoços pedagógicos"; eq["F3"] = "Preço por pessoa (€)"
-for c in (eq["E3"], eq["F3"]):
+eq["E3"] = "Almoços pedagógicos"; eq["F3"] = "Preço pago por pessoa (€)"; eq["G3"] = "Comparticipação da escola (€)"; eq["H3"] = "Preço de referência (€)"
+for c in (eq["E3"], eq["F3"], eq["G3"], eq["H3"]):
     fmt_cell(c, bold=True, color=WHITE, fill="2E7D32", align="center", wrap=True); c.border = BOX
-for i, (t, v) in enumerate((("Alunos", 8.0), ("Professores e familiares de alunos ou professores", 12.0), ("Externos à escola", 15.0)), start=4):
-    a_, b_ = eq.cell(row=i, column=5, value=t), eq.cell(row=i, column=6, value=v)
-    fmt_cell(a_, wrap=True); fmt_cell(b_, fill=INPUT, num=EUR); a_.border = BOX; b_.border = BOX
-eq.column_dimensions["E"].width = 34; eq.column_dimensions["F"].width = 14; eq.row_dimensions[5].height = 28
+for i, (t, v, cp) in enumerate((("Alunos", 8.0, 7.0), ("Professores e familiares de alunos ou professores", 12.0, 3.0), ("Externos à escola", 15.0, 0.0)), start=4):
+    a_, b_, c_ = eq.cell(row=i, column=5, value=t), eq.cell(row=i, column=6, value=v), eq.cell(row=i, column=7, value=cp)
+    d_ = eq.cell(row=i, column=8, value=f"=F{i}+G{i}")
+    fmt_cell(a_, wrap=True); fmt_cell(b_, fill=INPUT, num=EUR); fmt_cell(c_, fill=INPUT, num=EUR); fmt_cell(d_, num=EUR)
+    for x in (a_, b_, c_, d_): x.border = BOX
+eq.column_dimensions["E"].width = 34; eq.column_dimensions["F"].width = 14; eq.column_dimensions["G"].width = 15; eq.column_dimensions["H"].width = 13; eq.row_dimensions[3].height = 30; eq.row_dimensions[5].height = 28
 
 # ---------------- Atividades ----------------
 AC = ["atv", "notas", "tipo", "turma", "prof", "data", "i_al", "i_pf", "i_ex", "p_prev", "p_pres", "pag_al", "pag_pf", "pag_ex", "p_pag", "faltam",
-      "v_prev", "recebido", "por_receber", "faturado", "fatura", "receita", "dif_p", "pag_ok"]
+      "v_prev", "recebido", "por_receber", "compart", "faturado", "fatura", "receita", "dif_p", "pag_ok"]
 A_ = {k: L(i + 1) for i, k in enumerate(AC)}
 def ag(expr): return expr.replace("{r}", "\x00").format(**A_).replace("\x00", "{r}")
 PA, PP, PE = "'Equivalências Bar'!$F$4", "'Equivalências Bar'!$F$5", "'Equivalências Bar'!$F$6"  # preços dos almoços
+CA, CP, CE = "'Equivalências Bar'!$G$4", "'Equivalências Bar'!$G$5", "'Equivalências Bar'!$G$6"  # comparticipação da escola
 def soma3(a, b, c): return "N({" + a + "}{r})*" + PA + "+N({" + b + "}{r})*" + PP + "+N({" + c + "}{r})*" + PE
 at = sheet("Atividades", [
     ("Atividade", 32, "in", "@", None, "Nome da aula, evento ou almoço. Não pode repetir-se: juntar a data se for preciso (ex.: Almoço Cozido 18/12)."),
@@ -169,6 +172,7 @@ at = sheet("Atividades", [
     ("Valor previsto (inscritos) (€)", 11, "calc", EUR, ag('=IF({p_prev}{r}="","",' + soma3("i_al", "i_pf", "i_ex") + ')'), "Inscritos de cada tipo × preço."),
     ("Valor recebido (€)", 11, "calc", EUR, ag('=IF({p_pag}{r}="","",' + soma3("pag_al", "pag_pf", "pag_ex") + ')'), "Pagaram de cada tipo × preço."),
     ("Valor por receber (€)", 11, "calc", EUR, ag('=IF({v_prev}{r}="","",MAX(0,{v_prev}{r}-N({recebido}{r})))'), "Valor previsto - valor recebido."),
+    ("Comparticipação da escola (€)", 12, "calc", EUR, ag('=IF({p_prev}{r}="","",N({i_al}{r})*' + CA + '+N({i_pf}{r})*' + CP + '+N({i_ex}{r})*' + CE + ')'), "Parte do preço de referência suportada pela escola: alunos 7 €, professores e familiares 3 € por refeição (folha Equivalências Bar)."),
     ("Valor faturado (€)", 11, "in", EUR, None, "Coffee breaks e serviços por orçamento: valor da fatura. Nestes casos não se contam pessoas."),
     ("N.º fatura / orçamento", 13, "in", "@", None, None),
     ("Receita do serviço (€)", 12, "calc", EUR, ag('=IF({atv}{r}="","",IF({faturado}{r}<>"",{faturado}{r},N({recebido}{r})))'), "Valor faturado, ou valor recebido dos almoços."),
@@ -407,7 +411,7 @@ R0 = 4  # primeira linha de dados
 GT = "'Guia Transferência'!$"
 def gcol(k): return GT + G[k] + ":$" + G[k]
 RC = ["atv", "notas", "tipo", "p_prev", "p_pres", "p_pag", "faltam", "est", "real", "dif_req", "apoio", "receb_ev", "custo", "custo_pp", "doses", "prev_bar",
-      "realiz", "entregue", "cedido", "oferta", "rejeit", "receita", "resultado", "guias", "pag"]
+      "realiz", "entregue", "cedido", "oferta", "rejeit", "receita", "resultado", "compart", "res_comp", "guias", "pag"]
 Rz = {k: L(i + 1) for i, k in enumerate(RC)}
 def rg(expr): return expr.replace("{r}", "\x00").replace("{a}", "\x01").format(**Rz).replace("\x00", "{r}").replace("\x01", "{a}")
 def atc(k): return "Atividades!" + A_[k] + "{a}"
@@ -436,6 +440,8 @@ res_cols = [
     ("Doses rejeitadas", 9, INT, '=IF(A{r}="","",SUMIFS(' + gcol("rejeit") + ',' + gcol("orig") + ',A{r}))'),
     ("D · Receita do serviço (€)", 12, EUR, '=IF(A{r}="","",N(' + atc("receita") + '))'),
     ("G = D + E + F - C · Resultado (€)", 13, EUR, rg('=IF(A{r}="","",{receita}{r}+{realiz}{r}+{cedido}{r}-{custo}{r})')),
+    ("P · Comparticipação da escola (€)", 12, EUR, '=IF(A{r}="","",N(' + atc("compart") + '))'),
+    ("G + P · Resultado com comparticipação da escola (€)", 13, EUR, rg('=IF(A{r}="","",{resultado}{r}+{compart}{r})')),
     ("Guias por fechar", 8, INT, '=IF(A{r}="","",COUNTIFS(' + gcol("orig") + ',A{r},' + gcol("fecho") + ',"<>Sim"))'),
     ("Pagamentos (Catarina)", 13, None, '=IF(A{r}="","",IF(' + atc("pag_ok") + '="Sim","Confirmado",IF(N(' + atc("receita") + ')=0,"","Por confirmar")))'),
 ]
@@ -452,7 +458,7 @@ for j, (h, w, num, f) in enumerate(res_cols, start=1):
         t = rs.cell(row=R0 + N, column=j, value=f"=SUM({L(j)}{R0}:{L(j)}{last})"); fmt_cell(t, bold=True, num=num, fill=TEAL2); t.border = BOX
 # total ao topo, mais visível
 rs["G2"] = "Total geral:"; fmt_cell(rs["G2"], bold=True, align="right")
-for j in [RC.index(k) + 1 for k in ("est", "real", "dif_req", "apoio", "receb_ev", "custo", "realiz", "entregue", "cedido", "oferta", "receita", "resultado")]:
+for j in [RC.index(k) + 1 for k in ("est", "real", "dif_req", "apoio", "receb_ev", "custo", "realiz", "entregue", "cedido", "oferta", "receita", "resultado", "compart", "res_comp")]:
     c = rs.cell(row=2, column=j, value=f"=SUM({L(j)}{R0}:{L(j)}{R0+N-1})"); fmt_cell(c, bold=True, num=EUR, fill=TEAL2); c.border = BOX
 rs.cell(row=R0 + N, column=1, value="TOTAL"); fmt_cell(rs.cell(row=R0 + N, column=1), bold=True, fill=TEAL2)
 rs.row_dimensions[3].height = 45; rs.freeze_panes = "B4"
