@@ -83,8 +83,8 @@ rows = [
     ("2. Produtos", "Catálogo com embalagem, conteúdo e preço da embalagem. O custo por kg, L ou unidade é calculado. Atualizar o preço sempre que chega uma fatura nova."),
     ("3. Requisições", "O professor pede em unidades de utilização (kg, L, un). A folha mostra as embalagens necessárias e o custo estimado. As compras indicam o N.º de encomenda em que a linha entrou."),
     ("4. Receção", "Quem recebe regista embalagens e valor faturado por produto e N.º de encomenda. A folha cruza com as requisições: Conforme, Falta, Excesso para economato, Não requisitado. O custo real volta sozinho para cada requisição."),
-    ("5. Consumos de Apoio", "Matérias-primas da cozinha usadas em aulas práticas cuja produção vai para o bar. Uma linha por produto usado."),
-    ("6. Guia Transferência", "Tudo o que passa da cozinha para o bar: estado do produto (fresco, confecionado ou congelado), peso, capitação, doses, preço por dose (pela tabela de equivalências) e valor previsto de venda. No fecho, o bar regista doses vendidas, consumidas pelo pessoal e rejeitadas, e confirma o fecho. A guia em papel, assinada, fica arquivada com o mesmo número."),
+        ("5. Guia Transferência", "Uma só guia para tudo o que passa da cozinha para o bar: estado do produto (fresco, confecionado ou congelado), peso, capitação, doses, preço por dose (pela tabela de equivalências) e valor previsto de venda. No fecho, o bar regista doses vendidas, consumidas pelo pessoal e rejeitadas, e confirma o fecho. A guia em papel, assinada, fica arquivada com o mesmo número."),
+    ("6. Guia - Apoio", "A segunda parte da mesma guia: matérias-primas de apoio tiradas da cozinha, economato ou arca fora da requisição (aulas práticas que produzem para o bar). Basta o N.º da guia: data, atividade e turma vêm sozinhas."),
     ("7. Equivalências Bar", "Tabela de preços por tipo de dose. Os valores são uma proposta e têm de ser aprovados pela direção."),
     ("8. Resumo por Atividade", "Mapa de custos para a direção: custo estimado, custo real, consumos de apoio, valor previsto e realizado no bar, doses rejeitadas e custo líquido."),
     (None, None),
@@ -233,25 +233,25 @@ for i, (d, f, g, e, p, emb, v) in enumerate(ex_rc, start=2):
     for col, val in ((1, d), (2, f), (3, g), (4, e), (5, p), (6, emb), (10, v), (18, "Conforme"), (19, "Exemplo")):
         rc.cell(row=i, column=col, value=val)
 
-# ---------------- Consumos de Apoio ----------------
-ca = sheet("Consumos de Apoio", [
-    ("N.º ficha", 10, "in", "@", None, "Número da Ficha de Consumos de Apoio em papel."),
-    ("Data", 11, "in", DATE, None, None),
-    ("Código da atividade", 18, "in", None, None, None),
+# ---------------- Guia - Apoio (matérias-primas de apoio da guia) ----------------
+GA = "'Guia Transferência'!$A$2:$A$501"
+ca = sheet("Guia - Apoio", [
+    ("N.º guia", 10, "in", "@", None, "O mesmo número da Guia de Transferência Interna. Data, atividade e turma vêm da guia."),
+    ("Data", 11, "calc", DATE, '=IF(A{r}="","",IFERROR(INDEX(\'Guia Transferência\'!$B$2:$B$501,MATCH(A{r},' + GA + ',0)),""))', None),
+    ("Código da atividade", 18, "calc", None, '=IF(A{r}="","",IFERROR(INDEX(\'Guia Transferência\'!$C$2:$C$501,MATCH(A{r},' + GA + ',0)),""))', None),
     ("Turma", 9, "calc", None, '=IF(C{r}="","",IFERROR(INDEX(Atividades!$D$2:$D$501,MATCH(C{r},Atividades!$A$2:$A$501,0)),""))', None),
-    ("Preparação", 26, "in", None, None, "O que foi confecionado (ex.: Bolo de chocolate)."),
-    ("Produto (matéria-prima da cozinha)", 24, "in", None, None, None),
+    ("Preparação", 26, "in", None, None, "Para que preparação da guia foi usada (ex.: Bolo de chocolate)."),
+    ("Matéria-prima de apoio", 24, "in", None, None, "Só o que foi tirado da cozinha, economato ou arca fora da requisição."),
     ("Unidade", 8, "calc", None, "=" + lk("E", "F"), None),
     ("Qtd utilizada", 10, "in", QTY, None, None),
     ("Custo unitário (€)", 11, "calc", EUR4, "=" + lk("G", "F"), "Último preço do catálogo."),
     ("Custo (€)", 11, "calc", EUR, '=IF(OR(H{r}="",I{r}=""),"",H{r}*I{r})', None),
-    ("Destino", 12, "in", None, None, None),
-    ("Responsável", 18, "in", None, None, None),
+    ("Origem", 12, "in", None, None, None),
 ])
-dv_list(ca, "Atividades!$A$2:$A$501", "C"); dv_list(ca, LP, "F"); dv_list(ca, '"Bar,Evento,Outro"', "K")
-ex_ca = [("EX-F01", "Bolo de chocolate", "Ovos M", 24), ("EX-F01", "Bolo de chocolate", "Manteiga sem sal", 1), ("EX-F01", "Bolo de chocolate", "Açúcar branco", 1.5)]
-for i, (n, prep, p, q) in enumerate(ex_ca, start=2):
-    for col, val in ((1, n), (2, datetime.date(2026, 12, 9)), (3, "EX-BAR-10CP"), (5, prep), (6, p), (8, q), (11, "Bar"), (12, "Prof. responsável")):
+dv_list(ca, GA, "A"); dv_list(ca, LP, "F"); dv_list(ca, '"Cozinha,Economato,Arca"', "K")
+ex_ca = [("Ovos M", 24), ("Manteiga sem sal", 1), ("Açúcar branco", 1.5)]
+for i, (p_, q) in enumerate(ex_ca, start=2):
+    for col, val in ((1, "EX-G01"), (5, "Bolo de chocolate"), (6, p_), (8, q), (11, "Economato")):
         ca.cell(row=i, column=col, value=val)
 
 # ---------------- Guia Transferência ----------------
@@ -267,7 +267,7 @@ gt = sheet("Guia Transferência", [
     ("Peso total (kg)", 9, "in", QTY, None, None),
     ("Capitação (g por dose)", 10, "in", INT, None, None),
     ("Doses previstas", 9, "calc", INT, '=IF(OR(H{r}="",I{r}="",I{r}=0),"",ROUNDDOWN(H{r}*1000/I{r},0))', "Peso total ÷ capitação, arredondado para baixo."),
-    ("Custo da preparação (€)", 11, "in", EUR, None, "Da ficha técnica ou da folha Consumos de Apoio. Opcional."),
+    ("Custo da preparação (€)", 11, "in", EUR, None, "Da ficha técnica. Opcional. As matérias-primas de apoio registam-se na folha Guia - Apoio."),
     ("Custo por dose (€)", 10, "calc", EUR, '=IF(OR(K{r}="",J{r}="",J{r}=0),"",K{r}/J{r})', None),
     ("Preço de venda por dose (€)", 10, "calc", EUR, "=IF(G{r}=\"\",\"\",IFERROR(INDEX('Equivalências Bar'!$B$2:$B$21,MATCH(G{r}," + LE + ",0)),\"\"))", "Vem da tabela de equivalências."),
     ("Valor previsto de venda (€)", 11, "calc", EUR, '=IF(OR(J{r}="",M{r}=""),"",J{r}*M{r})', None),
@@ -303,7 +303,7 @@ res_cols = [
     ("Tipo", 18, None, '=IF(A{r}="","",Atividades!C{a})'),
     ("Custo estimado (requisições)", 13, EUR, '=IF(A{r}="","",SUMIFS(Requisições!$K:$K,Requisições!$C:$C,A{r}))'),
     ("Custo real (requisições)", 13, EUR, '=IF(A{r}="","",SUMIFS(Requisições!$R:$R,Requisições!$C:$C,A{r}))'),
-    ("Consumos de apoio", 12, EUR, '=IF(A{r}="","",SUMIFS(\'Consumos de Apoio\'!$J:$J,\'Consumos de Apoio\'!$C:$C,A{r}))'),
+    ("Matérias-primas de apoio", 12, EUR, '=IF(A{r}="","",SUMIFS(\'Guia - Apoio\'!$J:$J,\'Guia - Apoio\'!$C:$C,A{r}))'),
     ("Custo total", 12, EUR, '=IF(A{r}="","",E{r}+F{r})'),
     ("Doses transferidas para o bar", 11, INT, '=IF(A{r}="","",SUMIFS(\'Guia Transferência\'!$J:$J,\'Guia Transferência\'!$C:$C,A{r}))'),
     ("Valor previsto de venda no bar", 12, EUR, '=IF(A{r}="","",SUMIFS(\'Guia Transferência\'!$N:$N,\'Guia Transferência\'!$C:$C,A{r}))'),
@@ -346,7 +346,7 @@ cf(gt, f"Z2:Z{N+1}", 'Z2="Sim"', green); cf(gt, f"Z2:Z{N+1}", 'Z2="Não"', amber
 cf(gt, f"X2:X{N+1}", 'AND(ISNUMBER(X2),X2<0)', red)
 
 # ordem das folhas
-order = ["Como usar", "Atividades", "Requisições", "Receção", "Consumos de Apoio", "Guia Transferência", "Resumo por Atividade", "Produtos", "Equivalências Bar"]
+order = ["Como usar", "Atividades", "Requisições", "Receção", "Guia Transferência", "Guia - Apoio", "Resumo por Atividade", "Produtos", "Equivalências Bar"]
 wb._sheets = [wb[n] for n in order]
 wb.save(OUT)
 print("ok")

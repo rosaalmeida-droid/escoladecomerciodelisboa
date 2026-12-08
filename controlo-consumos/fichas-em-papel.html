@@ -5,7 +5,7 @@
 @page { size: A4 landscape; margin: 9mm 10mm; }
 * { box-sizing: border-box; }
 body { font-family: Arial, Helvetica, sans-serif; color: #1d2a30; margin: 0; font-size: 9pt; }
-.page { page-break-after: always; height: 190mm; display: flex; flex-direction: column; }
+.page { page-break-after: always; height: 191mm; display: flex; flex-direction: column; }
 .page:last-child { page-break-after: auto; }
 .top { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #1F4E5F; padding-bottom: 5px; margin-bottom: 7px; }
 .school { font-size: 8pt; color: #5b7f8a; letter-spacing: .5px; text-transform: uppercase; }
@@ -51,6 +51,10 @@ tr.ex td { color: #8a9a9f; font-style: italic; font-size: 7.8pt; }
 .t span { display: inline-block; min-width: 70px; border-bottom: 1px solid currentColor; height: 14px; }
 .foot { margin-top: auto; font-size: 6.8pt; color: #7a8a8f; display: flex; justify-content: space-between; padding-top: 4px; }
 .how { font-size: 7.2pt; color: #4a5a5f; background: #f3f6f7; border-left: 3px solid #1F4E5F; padding: 4px 8px; margin-bottom: 6px; }
+.aprow { display: flex; gap: 10px; align-items: flex-start; }
+.aprow table td { height: 19px; }
+.eq3 { font-size: 7pt; white-space: nowrap; }
+.step small b { color: #1F4E5F; }
 </style></head><body>
 
 <!-- ============ GUIA DE TRANSFERÊNCIA INTERNA ============ -->
@@ -58,7 +62,7 @@ tr.ex td { color: #8a9a9f; font-style: italic; font-size: 7.8pt; }
   <div class="top">
     <div><div class="school">Escola de Comércio de Lisboa · Restaurante Pedagógico</div>
       <h1>Guia de Transferência Interna</h1>
-      <div class="sub">Excedentes de produção · Cozinha → Bar</div></div>
+      <div class="sub">Excedentes de produção e produções de aulas práticas · Cozinha → Bar</div></div>
     <div class="num"><b>N.º da guia</b><span></span></div>
   </div>
 
@@ -68,9 +72,10 @@ tr.ex td { color: #8a9a9f; font-style: italic; font-size: 7.8pt; }
     <div class="f w2"><b>Código da atividade de origem</b></div>
     <div class="f w2"><b>Aula / evento / almoço</b></div>
     <div class="f"><b>Turma</b></div>
+    <div class="f w2"><b>Professor / responsável</b></div>
   </div>
 
-  <div class="step"><i>1</i><strong>Cozinha</strong><small>preenche ao entregar ao bar</small></div>
+  <div class="step"><i>1</i><strong>Produtos que vão para o bar</strong><small>a cozinha preenche ao entregar</small></div>
   <table>
     <tr>
       <th style="width:13%">Produto / preparação</th>
@@ -93,71 +98,36 @@ tr.ex td { color: #8a9a9f; font-style: italic; font-size: 7.8pt; }
     <tr><td></td><td></td><td class="eq"><span><span class="box"></span>Fresco</span><br><span><span class="box"></span>Confecionado</span><br><span><span class="box"></span>Congelado</span></td><td class="eq"><span><span class="box"></span>Refeição</span><span><span class="box"></span>Prato</span><span><span class="box"></span>Sopa</span><br><span><span class="box"></span>Sandes/Salgado</span><span><span class="box"></span>Sobremesa</span><br><span><span class="box"></span>Bolo/Fatia</span><span><span class="box"></span>Snack</span><span><span class="box"></span>Bebida</span></td><td></td><td></td><td class="calc"></td><td class="calc"></td><td class="calc"></td><td></td><td class="bar"></td><td class="bar"></td><td class="bar"></td></tr>
     <tr><td></td><td></td><td class="eq"><span><span class="box"></span>Fresco</span><br><span><span class="box"></span>Confecionado</span><br><span><span class="box"></span>Congelado</span></td><td class="eq"><span><span class="box"></span>Refeição</span><span><span class="box"></span>Prato</span><span><span class="box"></span>Sopa</span><br><span><span class="box"></span>Sandes/Salgado</span><span><span class="box"></span>Sobremesa</span><br><span><span class="box"></span>Bolo/Fatia</span><span><span class="box"></span>Snack</span><span><span class="box"></span>Bebida</span></td><td></td><td></td><td class="calc"></td><td class="calc"></td><td class="calc"></td><td></td><td class="bar"></td><td class="bar"></td><td class="bar"></td></tr>
     <tr><td></td><td></td><td class="eq"><span><span class="box"></span>Fresco</span><br><span><span class="box"></span>Confecionado</span><br><span><span class="box"></span>Congelado</span></td><td class="eq"><span><span class="box"></span>Refeição</span><span><span class="box"></span>Prato</span><span><span class="box"></span>Sopa</span><br><span><span class="box"></span>Sandes/Salgado</span><span><span class="box"></span>Sobremesa</span><br><span><span class="box"></span>Bolo/Fatia</span><span><span class="box"></span>Snack</span><span><span class="box"></span>Bebida</span></td><td></td><td></td><td class="calc"></td><td class="calc"></td><td class="calc"></td><td></td><td class="bar"></td><td class="bar"></td><td class="bar"></td></tr>
-    <tr><td></td><td></td><td class="eq"><span><span class="box"></span>Fresco</span><br><span><span class="box"></span>Confecionado</span><br><span><span class="box"></span>Congelado</span></td><td class="eq"><span><span class="box"></span>Refeição</span><span><span class="box"></span>Prato</span><span><span class="box"></span>Sopa</span><br><span><span class="box"></span>Sandes/Salgado</span><span><span class="box"></span>Sobremesa</span><br><span><span class="box"></span>Bolo/Fatia</span><span><span class="box"></span>Snack</span><span><span class="box"></span>Bebida</span></td><td></td><td></td><td class="calc"></td><td class="calc"></td><td class="calc"></td><td></td><td class="bar"></td><td class="bar"></td><td class="bar"></td></tr>
   </table>
+
+  <div class="step"><i>2</i><strong>Matérias-primas de apoio</strong><small>só em aulas práticas que produzem para o bar: o que se tirou da cozinha, economato ou arca <b>fora da requisição</b></small></div>
+  <div class="aprow"><table class="ap"><tr><th style="width:52%">Matéria-prima</th><th style="width:13%">Quantidade</th><th style="width:10%">Unid.</th><th style="width:25%">Origem</th></tr><tr class="ex"><td>Ex.: Ovos M</td><td>24</td><td>un</td><td class="eq3"><span class="box" style="background:#8a9a9f"></span>Econ.</td></tr><tr><td></td><td></td><td></td><td class="eq3"><span class="box"></span>Coz. <span class="box"></span>Econ. <span class="box"></span>Arca</td></tr><tr><td></td><td></td><td></td><td class="eq3"><span class="box"></span>Coz. <span class="box"></span>Econ. <span class="box"></span>Arca</td></tr><tr><td></td><td></td><td></td><td class="eq3"><span class="box"></span>Coz. <span class="box"></span>Econ. <span class="box"></span>Arca</td></tr></table><table class="ap"><tr><th style="width:52%">Matéria-prima</th><th style="width:13%">Quantidade</th><th style="width:10%">Unid.</th><th style="width:25%">Origem</th></tr><tr><td></td><td></td><td></td><td class="eq3"><span class="box"></span>Coz. <span class="box"></span>Econ. <span class="box"></span>Arca</td></tr><tr><td></td><td></td><td></td><td class="eq3"><span class="box"></span>Coz. <span class="box"></span>Econ. <span class="box"></span>Arca</td></tr><tr><td></td><td></td><td></td><td class="eq3"><span class="box"></span>Coz. <span class="box"></span>Econ. <span class="box"></span>Arca</td></tr><tr><td></td><td></td><td></td><td class="eq3"><span class="box"></span>Coz. <span class="box"></span>Econ. <span class="box"></span>Arca</td></tr></table></div>
 
   <div class="totals">
     <div class="t">Total de doses previstas <span></span></div>
     <div class="t">Valor previsto de venda <span></span></div>
+    <div class="t">Custo de apoio (calculado na folha) <span></span></div>
     <div class="t bar">Valor realizado (vendidas × preço) <span></span></div>
   </div>
 
   <div class="sign">
     <div class="s">
-      <h3><i style="font-style:normal">2</i> · Cozinha: autoriza a transferência</h3>
-      <p>Declaro que os produtos acima são excedentes de produção que estiveram sempre sob controlo na cozinha, estão aptos para consumo até à data indicada e seguem para venda no bar.</p>
+      <h3>3 · Cozinha: autoriza a transferência</h3>
+      <p>Declaro que os produtos acima estiveram sempre sob controlo na cozinha, estão aptos para consumo até à data indicada e seguem para venda no bar, e que as matérias-primas de apoio registadas saíram da cozinha.</p>
       <div class="line"><div>Nome</div><div>Assinatura</div><div class="sm">Data / hora</div></div>
     </div>
     <div class="s bar">
-      <h3>3 · Bar: confirma a receção</h3>
+      <h3>4 · Bar: confirma a receção</h3>
       <p>Recebi os produtos e as doses indicadas, etiquetados com a data de consumo.</p>
       <div class="line"><div>Nome</div><div>Assinatura</div><div class="sm">Data / hora</div></div>
     </div>
     <div class="s bar">
-      <h3>4 · Bar: fecho da guia</h3>
+      <h3>5 · Bar: fecho da guia</h3>
       <p>Confirmo que as doses registadas nas colunas laranja foram de facto aproveitadas e vendidas no bar.</p>
       <div class="line"><div>Nome</div><div>Assinatura</div><div class="sm">Data</div></div>
     </div>
   </div>
-  <div class="foot"><span>Preço por dose segundo a tabela de equivalências do bar aprovada pela direção. Só excedentes que nunca saíram da cozinha; o que foi servido em mesa ou buffet não se aproveita.</span><span>Registar depois na folha "Guia Transferência" com o mesmo n.º.</span></div>
-</div>
-
-<!-- ============ FICHA DE CONSUMOS DE APOIO ============ -->
-<div class="page">
-  <div class="top">
-    <div><div class="school">Escola de Comércio de Lisboa · Restaurante Pedagógico</div>
-      <h1>Ficha de Consumos de Apoio</h1>
-      <div class="sub">Matérias-primas da cozinha usadas em aulas práticas com produção para o bar</div></div>
-    <div class="num"><b>N.º da ficha</b><span></span></div>
-  </div>
-  <div class="meta">
-    <div class="f"><b>Data</b></div>
-    <div class="f w2"><b>Código da atividade</b></div>
-    <div class="f"><b>Turma</b></div>
-    <div class="f w2"><b>Professor responsável</b></div>
-    <div class="f w2"><b>N.º da guia de transferência associada</b></div>
-  </div>
-  <div class="how">Preencher no fim da aula, uma linha por matéria-prima tirada da cozinha ou do economato (não incluir o que veio na requisição da própria aula). O custo é calculado na folha de cálculo pelo preço do catálogo.</div>
-  <table>
-    <tr><th style="width:24%">Preparação<small>o que foi confecionado</small></th><th style="width:26%">Matéria-prima utilizada</th><th style="width:9%">Quantidade</th><th style="width:7%">Unidade<small>kg · L · un</small></th><th style="width:14%">Origem<small>cozinha · economato · arca</small></th><th class="calc" style="width:10%">Custo (€)<small>preenchido na folha</small></th><th style="width:10%">Destino<small>bar · evento · outro</small></th></tr>
-    <tr class="ex"><td>Ex.: Bolo de chocolate</td><td>Ovos M</td><td>24</td><td>un</td><td>Economato</td><td class="calc">4,32 €</td><td>Bar</td></tr>
-    <tr><td></td><td></td><td></td><td></td><td></td><td class="calc"></td><td></td></tr>
-    <tr><td></td><td></td><td></td><td></td><td></td><td class="calc"></td><td></td></tr>
-    <tr><td></td><td></td><td></td><td></td><td></td><td class="calc"></td><td></td></tr>
-    <tr><td></td><td></td><td></td><td></td><td></td><td class="calc"></td><td></td></tr>
-    <tr><td></td><td></td><td></td><td></td><td></td><td class="calc"></td><td></td></tr>
-    <tr><td></td><td></td><td></td><td></td><td></td><td class="calc"></td><td></td></tr>
-    <tr><td></td><td></td><td></td><td></td><td></td><td class="calc"></td><td></td></tr>
-    <tr><td></td><td></td><td></td><td></td><td></td><td class="calc"></td><td></td></tr>
-    <tr><td></td><td></td><td></td><td></td><td></td><td class="calc"></td><td></td></tr>
-    <tr><td></td><td></td><td></td><td></td><td></td><td class="calc"></td><td></td></tr>
-    <tr><td></td><td></td><td></td><td></td><td></td><td class="calc"></td><td></td></tr>
-  </table>
-  <div class="sign">
-    <div class="s"><h3>Professor responsável</h3><p>Confirmo as matérias-primas utilizadas nesta aula.</p><div class="line"><div>Nome</div><div>Assinatura</div><div class="sm">Data</div></div></div>
-    <div class="s"><h3>Responsável da cozinha / economato</h3><p>Confirmo a saída destes produtos da cozinha ou do economato.</p><div class="line"><div>Nome</div><div>Assinatura</div><div class="sm">Data</div></div></div>
-  </div>
-  <div class="foot"><span>O que foi produzido segue para o bar com uma Guia de Transferência Interna.</span><span>Registar depois na folha "Consumos de Apoio" com o mesmo n.º.</span></div>
+  <div class="foot"><span>Preço por dose segundo a tabela de equivalências do bar aprovada pela direção. Só excedentes que nunca saíram da cozinha; o que foi servido em mesa ou buffet não se aproveita.</span><span>Registar depois nas folhas "Guia Transferência" e "Guia - Apoio" com o mesmo n.º.</span></div>
 </div>
 
 <!-- ============ REGISTO DE RECEÇÃO ============ -->
