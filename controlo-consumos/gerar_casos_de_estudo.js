@@ -107,7 +107,7 @@ const PAGES = [
     ['cME', 'ME e MR · Margem de excedente', 'Que parte das receitas sobra depois dos custos: 126,19 ÷ (245,60 + 33,60 + 0) = <b>45,2%</b>. Ao preço de referência (15 €): 189,19 ÷ (279,20 + 63,00) = <b>55,3%</b>.'],
     ['cPP', 'Custo por refeição servida', '153,01 ÷ 23 refeições = <b>6,65 €</b>.'],
     ['cM', 'FC · Food cost', '153,01 ÷ (245,60 + 33,60 + 63,00) = <b>44,7%</b>, acima dos 35% de referência da restauração.'],
-    ['b8', 'Avaliação e verificação', 'Com food cost de 44,7%, entre 35% e 100%, assinala-se <b>Positivo fraco</b>. O Excel faz esta avaliação sozinho. A coordenação de cozinha assina e a Catarina confirma.'],
+    ['b8', 'Avaliação e verificação', 'Com food cost de 44,7%, entre 35% e 50%, assinala-se <b>Positivo</b>. O Excel faz esta avaliação sozinho. A coordenação de cozinha assina e a Catarina confirma.'],
   ],
 },
 { // ---------- COZIDO 4: cenários ----------
