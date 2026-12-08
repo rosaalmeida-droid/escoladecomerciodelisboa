@@ -2,34 +2,28 @@ Resposta ao mail da Catarina de 7/12 (usar "Responder" na própria conversa)
 
 Olá Catarina,
 
-Em resposta ao teu mail, sobre o estudo dos gastos dos almoços pedagógicos, queria explicar-te uma proposta antes de a apresentar aos colegas.
+Li o teu mail com atenção e queria partilhar contigo uma proposta antes de a levar aos colegas.
 
-Tens razão: as faturas não batem com as requisições, e hoje não temos forma de explicar a diferença. Há um percurso inteiro que não está registado. Começa quando se cria o menu de um almoço pedagógico e se faz a requisição. Passa pela receção das matérias-primas, pela produção e pelo serviço. E termina no aproveitamento dos excedentes: a congelação, a regeneração, a venda no bar, a passagem para outro evento ou uma oferta. Tecnicamente chama-se rastreabilidade: conseguir seguir cada produto do princípio ao fim.
+Tens toda a razão quanto às faturas e às requisições. Os valores não batem, e a verdade é que hoje não temos como explicar porquê. Entre o momento em que se pensa o menu de um almoço e o momento em que se vende no bar o que sobrou da produção, há um caminho inteiro que ninguém regista: as compras, a receção, a produção, o serviço, o que se congela, o que se regenera, o que segue para outro evento ou se oferece.
 
-Não é que haja perdas. O problema é que, se alguém perguntar, não conseguimos prová-lo. Os consumos estão justificados, mas não há registo, não há transparência e ninguém consegue acompanhar. Esta foi a única maneira que encontrei de resolver isto sem criar burocracia a mais.
+Não acredito que haja perdas. Mas, se alguém nos perguntar, não temos forma de o provar. Foi a pensar nisso que montei este circuito, com o cuidado de o manter simples e de não o transformar em mais papelada.
 
-A ideia é seguir sempre o mesmo caminho, com quatro documentos:
+Funciona assim:
 
-1. Requisição: o professor pede o que precisa e fica com o custo previsto.
-2. Registo de Receção: a Raquel Ratado recebe as matérias-primas e confere cada fatura com a requisição, linha a linha. A diferença entre o que se requisitou e o que se faturou fica escrita, com o motivo. Quando são várias faturas (talho, frutaria, mercearia), cada uma fica identificada. O que sobra das embalagens fica no economato e não conta para a atividade. A Florinda arquiva as faturas com o registo.
-3. Guia de Transferência Interna: sempre que há produção para o bar ou aproveitamento de excedentes. Regista-se o produto, o método de conservação e a data (fundamental para não vendermos nada que tenha estado exposto em buffet), as doses e o valor previsto. Quem recebe confirma o que chegou, o que vendeu e a que preço.
-4. Contas finais, no verso da guia: os gastos reais pelas faturas, o que entrou com o almoço, o que rendeu no bar e a comparticipação da escola. No fim, o resultado é avaliado pelo food cost, o peso das matérias-primas nas receitas: positivo forte até 35%, que é o normal na restauração, positivo fraco até 100%, negativo próximo do custo até 140% e muito negativo acima disso.
+1. O professor faz a requisição, como sempre, e fica logo com o custo previsto.
+2. A Raquel recebe as matérias-primas e confere cada fatura com a requisição. Se houver diferenças, fica escrito quais e porquê. Cada fatura (talho, frutaria, mercearia) fica identificada, e o que sobra das embalagens vai para o economato, sem pesar no almoço. Depois, a Florinda arquiva as faturas.
+3. Sempre que se produz para o bar ou se aproveitam excedentes, preenche-se uma guia de transferência: o que é, como foi conservado e desde quando, quantas doses e quanto vale. Assim temos também a certeza de que nada do que esteve exposto num buffet volta a ser vendido. Quem recebe confirma o que chegou e o que vendeu.
+4. No verso da guia fazem-se as contas: o que se gastou de facto, o que entrou com o almoço, o que se fez no bar e a parte que a escola comparticipa. No fim, olha-se para o food cost, que é o peso das matérias-primas nas receitas. Até 35% é o que se considera normal na restauração.
 
-Cada parte tem um responsável, e isso fica escrito na própria guia:
+Cada pessoa fica com a sua parte e assina-a: o professor, pela saída da cozinha; a Cecília, pelo que chega ao bar e pelo que vende; o responsável pelo serviço de restaurante, pelos pagamentos dos almoços (alunos 8 €, professores e familiares 12 €, externos 15 €); a Florinda, pela receita do bar; e tu, pela confirmação final.
 
-1. Professor responsável pela produção: preenche e assina a saída da cozinha.
-2. Bar (Cecília): confirma a receção e o fecho, com as doses vendidas e o preço.
-3. Responsável pelo serviço de restaurante: regista os pagamentos dos almoços pedagógicos, por tipo de pessoa (alunos 8 €, professores e familiares 12 €, externos 15 €), quem falta pagar e as refeições servidas.
-4. Florinda: confirma a receita do bar com os produtos dessa guia.
-5. Tu: confirmas os pagamentos e as contas finais.
+Para ver se funcionava, experimentei com o cozido à portuguesa que fiz com o 3.º ACP no dia 4. Foram 20 pessoas e pagaram todas, num total de 262,00 €. A requisição previa 73,07 € e as faturas deram 73,90 €, e agora sabemos de onde vem a diferença. Com o que sobrou da produção fez-se uma sopa, que foi congelada e mais tarde vendida no bar por 33,60 €. Contando com a comparticipação da escola e tirando todos os custos, o almoço deu 255,38 €, com um food cost de 23%. Sem isto, nada ficaria registado.
 
-Para testar, fiz o exemplo do cozido à portuguesa que fiz com o 3.º ACP a 4 de dezembro, para 20 pessoas: 10 externos, 8 professores ou familiares e 2 alunos. A requisição previa 73,07 € e as faturas deram 73,90 €, e a diferença fica explicada. Pagaram todos e recebemos 262,00 €. Com os excedentes fez-se uma sopa, que foi congelada e depois vendida no bar por 33,60 €. Somando a comparticipação da escola (38,00 €) e tirando todos os custos (78,22 €), o resultado foi 255,38 €, com um food cost de 23%: positivo forte. Hoje nada disto aparece em lado nenhum.
+A Raquel pode e deve avançar com o balanço que lhe pediste. Ainda assim, gostava de te propor que, a partir de janeiro, começássemos também a fazer este levantamento em todos os almoços, acertando pelo caminho o que for preciso. Acredito que nos vai ajudar a organizar o trabalho e a perceber muito melhor o que fazemos em termos de custos.
 
-O balanço que pediste à Raquel, gastos reais pelas faturas contra a entrada de dinheiro dos almoços, pode e deve avançar na mesma. A minha sugestão é que, a partir de janeiro, comecemos também a fazer este levantamento em todos os almoços, e que os ajustes se façam à medida que o formos usando. Acho que nos vai dar uma forma de trabalhar, uma triagem e uma perceção muito melhor do que se faz em termos de custos. E o Excel faz, para cada almoço, exatamente a comparação que pediste.
+Mais à frente, isto pode ligar-se diretamente à requisição do professor e às reservas e pagamentos dos almoços, o que tornaria tudo bem mais rápido. Mas, se concordares, para já conseguimos trabalhar assim.
 
-Este procedimento pode também ficar ligado diretamente à requisição do professor, o que o torna muito mais rápido, e às reservas e pagamentos dos almoços. Se assim entenderem, podemos avançar com isso. Para já, conseguimos trabalhar com o que preparei e ficar com tudo ligado no mesmo processo.
-
-Junto as fichas, os casos de estudo já preenchidos e o Excel, que faz as contas sozinho. Ainda vou trabalhar isto com os colegas, por isso tudo o que achares que se deve mudar é bem-vindo.
+Envio-te as fichas, alguns exemplos já preenchidos e o Excel, que faz as contas sozinho. Ainda vou trabalhar isto com os colegas, por isso qualquer sugestão tua é muito bem-vinda.
 
 Podemos falar esta semana?
 
