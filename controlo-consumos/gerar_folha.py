@@ -79,7 +79,7 @@ rows = [
     ("Cabeçalho escuro", "Coluna a preencher. Cabeçalho cinzento-azulado: coluna automática."),
     (None, None),
     ("Circuito", None),
-    ("1. Atividades", "Registar a atividade antes de tudo, com um nome que não se repita (ex.: Almoço Cozido 04/12). Almoços pedagógicos: inscritos e pagamentos por tipo de pessoa, com quatro preços: alunos 8 €, professores e familiares de alunos ou professores 12 €, externos à escola 15 €, takeaway 10 €. O preço de referência é 15 €: a diferença é a margem que a escola oferece (7 € por aluno, 3 € por professor ou familiar, o takeaway tem referência de 10 €, porque não inclui bebidas, e não tem margem; alterável na folha Equivalências Bar). Nas contas finais, G é o resultado de caixa (o dinheiro que entrou de facto), P é a margem oferecida pela escola e G + P é o resultado se tudo fosse cobrado ao preço de referência. A folha calcula quem falta pagar, o valor recebido e o valor por receber. Coffee breaks: valor e n.º da fatura. Os pagamentos são registados pelo responsável pelo serviço de restaurante e confirmados pela Catarina."),
+    ("1. Atividades", "Registar a atividade antes de tudo, com um nome que não se repita (ex.: Almoço Cozido 04/12). Almoços pedagógicos: inscritos e pagamentos por tipo de pessoa, com quatro preços: alunos 8 €, professores e familiares de alunos ou professores 12 €, externos à escola 15 €, takeaway 10 €. O preço de referência é 15 €: a diferença é a margem que a escola oferece (7 € por aluno, 3 € por professor ou familiar, o takeaway tem referência de 10 €, porque não inclui bebidas, e não tem margem; alterável na folha Equivalências Bar). Nas contas finais, G é o resultado de caixa (o dinheiro que entrou de facto), P é a margem oferecida pela escola e G + P é o resultado se tudo fosse cobrado ao preço de referência. A folha calcula quem falta pagar, o valor recebido e o valor por receber. Coffee breaks: valor e n.º da fatura. O dinheiro é recebido pela Rosário e os valores são confirmados pela Rosa Bule, responsável pelo serviço de restaurante."),
     ("2. Produtos", "Catálogo com embalagem, conteúdo e preço. O custo por kg, L ou unidade é calculado. Atualizar o preço sempre que chega uma fatura nova."),
     ("3. Requisições", "O professor pede em kg, L ou un. A folha mostra as embalagens necessárias e o custo previsto (H). As compras indicam o N.º de encomenda."),
     ("4. Receção", "Quem recebe confere cada fatura com a requisição (pode haver várias faturas: talho, frutaria, mercearia…). Situação: Conforme, Falta, Excesso para economato, Não requisitado. O custo real (A) volta sozinho para a atividade. O remanescente das embalagens fica no economato e não é imputado à atividade."),
@@ -169,7 +169,7 @@ at = sheet("Atividades", [
     ("Tipo", 20, "in", None, None, None),
     ("Turma", 10, "in", None, None, None),
     ("Professor / Responsável (produção)", 20, "in", None, None, None),
-    ("Responsável pelo serviço de restaurante", 20, "in", None, None, "Preenche o bloco 8 da guia: inscritos, pagamentos e refeições servidas, por tipo de pessoa. A Catarina confirma."),
+    ("Responsável pelo serviço de restaurante", 20, "in", None, None, "Rosa Bule: confirma os valores do bloco 8 da guia (inscritos, pagamentos e refeições servidas, por tipo de pessoa). O dinheiro é recebido pela Rosário."),
     ("Data", 12, "in", DATE, None, None),
     ("Inscritos: alunos (8 €)", 9, "in", INT, None, "Preços na folha Equivalências Bar."),
     ("Inscritos: professores e familiares (12 €)", 11, "in", INT, None, "Professores e familiares de alunos ou de professores."),
@@ -177,10 +177,10 @@ at = sheet("Atividades", [
     ("Inscritos: takeaway (10 €)", 9, "in", INT, None, "Refeições para levar."),
     ("Pessoas inscritas (total)", 9, "calc", INT, ag('=IF(COUNT({i_al}{r}:{i_tk}{r})=0,"",SUM({i_al}{r}:{i_tk}{r}))'), None),
     ("Refeições servidas", 10, "in", INT, None, "Número de refeições efetivamente servidas (bloco 8 da guia)."),
-    ("Pagaram: alunos", 9, "in", INT, None, "Confirmado pela Catarina."),
-    ("Pagaram: professores e familiares", 11, "in", INT, None, "Confirmado pela Catarina."),
-    ("Pagaram: externos", 9, "in", INT, None, "Confirmado pela Catarina."),
-    ("Pagaram: takeaway", 9, "in", INT, None, "Confirmado pela Catarina."),
+    ("Pagaram: alunos", 9, "in", INT, None, "Recebido pela Rosário, confirmado pela Rosa Bule."),
+    ("Pagaram: professores e familiares", 11, "in", INT, None, "Recebido pela Rosário, confirmado pela Rosa Bule."),
+    ("Pagaram: externos", 9, "in", INT, None, "Recebido pela Rosário, confirmado pela Rosa Bule."),
+    ("Pagaram: takeaway", 9, "in", INT, None, "Recebido pela Rosário, confirmado pela Rosa Bule."),
     ("Pessoas que pagaram (total)", 9, "calc", INT, ag('=IF(COUNT({pag_al}{r}:{pag_tk}{r})=0,"",SUM({pag_al}{r}:{pag_tk}{r}))'), None),
     ("Pessoas que faltam pagar", 9, "calc", INT, ag('=IF(OR({atv}{r}="",{p_prev}{r}=""),"",MAX(0,{p_prev}{r}-N({p_pag}{r})))'), "Inscritas - pagaram."),
     ("Valor previsto (inscritos) (€)", 11, "calc", EUR, ag('=IF({p_prev}{r}="","",' + soma4("i_al", "i_pf", "i_ex", "i_tk") + ')'), "Inscritos de cada tipo × preço."),
@@ -191,13 +191,13 @@ at = sheet("Atividades", [
     ("N.º fatura / orçamento", 13, "in", "@", None, None),
     ("Receita do serviço (€)", 12, "calc", EUR, ag('=IF({atv}{r}="","",IF({faturado}{r}<>"",{faturado}{r},N({recebido}{r})))'), "Valor faturado, ou valor recebido dos almoços."),
     ("Diferença (servidas - inscritas)", 12, "calc", INT, ag('=IF(OR({p_prev}{r}="",{p_pres}{r}=""),"",{p_pres}{r}-{p_prev}{r})'), "Quando se servem menos refeições do que as previstas, há mais excedentes de produção para aproveitar."),
-    ("Pagamento confirmado (Catarina)", 13, "in", None, None, None),
+    ("Valores confirmados (Rosa Bule)", 13, "in", None, None, None),
 ])
 dv_list(at, '"Aula prática,Aula prática para o bar,Almoço pedagógico,Jantar,Coffee break,Evento,Outro"', A_["tipo"])
 dv_list(at, '"Sim,Não"', A_["pag_ok"])
 import datetime
 ex_at = [
-    dict(atv="Almoço Cozido à Portuguesa (exemplo)", notas="Almoço pedagógico: buffet de cozido à portuguesa para 25 pessoas, 4 em takeaway", tipo="Almoço pedagógico", turma="3.º ACP", prof="Rosa Almeida", data=datetime.date(2026, 12, 4), i_al=3, i_pf=18, i_ex=0, i_tk=4, p_pres=25, pag_al=3, pag_pf=18, pag_ex=0, pag_tk=4, pag_ok="Sim"),
+    dict(atv="Almoço Cozido à Portuguesa (exemplo)", notas="Almoço pedagógico: buffet de cozido à portuguesa para 25 pessoas, 4 em takeaway", tipo="Almoço pedagógico", turma="3.º ACP", prof="Rosa Almeida", resp_serv="Rosa Bule", data=datetime.date(2026, 12, 4), i_al=3, i_pf=18, i_ex=0, i_tk=4, p_pres=25, pag_al=3, pag_pf=18, pag_ex=0, pag_tk=4, pag_ok="Sim"),
     dict(atv="Pastelaria para o bar (exemplo)", notas="Aula prática com produção para o bar", tipo="Aula prática para o bar", turma="2.º ACP", prof="Mateus Freire", data=datetime.date(2026, 12, 9)),
     dict(atv="Jantar de Gala (exemplo)", notas="Jantar de Gala", tipo="Jantar", turma="2.º ACP", prof="Mateus Freire", data=datetime.date(2026, 12, 20), i_pf=10, i_ex=30),
     dict(atv="Coffee Break (exemplo)", notas="Coffee break para uma entidade externa", tipo="Coffee break", turma="2.º ACP", prof="Mateus Freire", data=datetime.date(2026, 12, 15), faturado=180.00, fatura="FT 2026/315", pag_ok="Não"),
@@ -543,7 +543,7 @@ res_cols = [
     ("Margem = (G + P) ÷ receitas", 10, PCT, rg('=IF(OR(A{r}="",{receitas}{r}=0),"",{res_comp}{r}/{receitas}{r})')),
     ("Avaliação do resultado (pelo food cost)", 22, None, rg("=IF(OR(A{r}=\"\",AND({custo}{r}=0,{receitas}{r}=0)),\"\",IF({receitas}{r}=0,\"Muito negativo\",IF({fc}{r}<='Equivalências Bar'!$F$10,\"Positivo forte\",IF({fc}{r}<=1,\"Positivo fraco\",IF({fc}{r}<='Equivalências Bar'!$F$11,\"Negativo próximo do custo\",\"Muito negativo\")))))")),
     ("Guias por fechar", 8, INT, '=IF(A{r}="","",COUNTIFS(' + gcol("orig") + ',A{r},' + gcol("fecho") + ',"<>Sim"))'),
-    ("Pagamentos (Catarina)", 13, None, '=IF(A{r}="","",IF(' + atc("pag_ok") + '="Sim","Confirmado",IF(N(' + atc("receita") + ')=0,"","Por confirmar")))'),
+    ("Pagamentos (Rosa Bule)", 13, None, '=IF(A{r}="","",IF(' + atc("pag_ok") + '="Sim","Confirmado",IF(N(' + atc("receita") + ')=0,"","Por confirmar")))'),
 ]
 rs["A1"] = "Mapa de Custos por Atividade"; fmt_cell(rs["A1"], bold=True, color=TEAL, size=14)
 rs["A2"] = "Atualiza-se sozinho. As letras são as mesmas das Contas finais da guia em papel."; fmt_cell(rs["A2"], color="595959")

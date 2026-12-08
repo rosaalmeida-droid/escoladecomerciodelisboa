@@ -84,7 +84,7 @@ const PAGES = [
   kicker: 'Caso 1 · Cozido à portuguesa · passo 3 de 4',
   title: 'Verso: receitas, pagamentos e contas finais',
   story: 'No verso fecham-se as contas do almoço <b>e</b> do aproveitamento: cada linha tem uma letra e a conta está escrita ao lado. No Excel as letras são as mesmas e a conta faz-se sozinha.',
-  who: 'Responsável pelo serviço de restaurante: bloco 8, confirmado pela Catarina · Florinda: bloco 9 · coordenação de cozinha e Catarina: bloco 10',
+  who: 'Rosário recebe o dinheiro e Rosa Bule (serviço de restaurante) confirma os valores: bloco 8 · Florinda: bloco 9 · coordenação de cozinha e Catarina: bloco 10',
   fill: {
     num2: 'G-031',
     al_a_i: '3', al_a_p: '3', al_a_f: '0', al_a_v: '24,00', al_a_c: '21,00', al_p_i: '18', al_p_p: '18', al_p_f: '0', al_p_v: '216,00', al_p_c: '54,00', al_e_i: '0', al_e_p: '0', al_e_f: '0', al_e_v: '0,00', al_e_c: '0,00', al_k_i: '4', al_k_p: '4', al_k_f: '0', al_k_v: '40,00', al_k_c: '0,00',
@@ -92,12 +92,12 @@ const PAGES = [
     sb_real: '33,60', sb_ent: '33,60', sb_dif: '0,00', sb_mot: '–',
     cH: '147,87', cA: '148,69', cAH: '+0,82', cB: '4,32', cC: '153,01', cD: '280,00', cE: '33,60', cF: '0,00', cG: '160,59', cP: '75,00', cGP: '235,59', cM: '39%', cO: '–', cPP: '6,12',
     cobs: 'excedentes aproveitados e vendidos; pagamentos todos recebidos',
-    ...sg('sg6', 'Serv. restaurante', 'Restaurante', '04/12'), ...sg('sg6c', 'Catarina', 'Catarina', '05/12'), ...sg('sg7', 'Florinda', 'Florinda', '11/12'),
+    ...sg('sg6', 'Rosário', 'Rosário', '04/12'), ...sg('sg6c', 'Rosa Bule', 'RBule', '05/12'), ...sg('sg7', 'Florinda', 'Florinda', '11/12'),
     ...sg('sg8', 'R. Almeida', 'RAlmeida', '14/12'), ...sg('sg9', 'Catarina', 'Catarina', '14/12'),
   },
   ticks: ['cc1'],
   legend: [
-    ['b6', '8 · Almoços pedagógicos', '<b>Cor diferente</b>. Preenche o <b>responsável pelo serviço de restaurante</b> e confirma a Catarina. Quatro preços: alunos 8 €, professores e familiares 12 €, externos 15 €, takeaway 10 €. Recebido: 3 × 8 + 18 × 12 + 4 × 10 = <b>D = 280,00 €</b>. Pagaram todos: nada por receber. <b>Margem oferecida pela escola</b> (15 € − preço pago): 3 × 7 + 18 × 3 = <b>P = 75,00 €</b>. O takeaway não tem margem: não inclui bebidas.'],
+    ['b6', '8 · Almoços pedagógicos', '<b>Cor diferente</b>. A <b>Rosário</b> recebe o dinheiro e a <b>Rosa Bule</b>, responsável pelo serviço de restaurante, confirma os valores. Quatro preços: alunos 8 €, professores e familiares 12 €, externos 15 €, takeaway 10 €. Recebido: 3 × 8 + 18 × 12 + 4 × 10 = <b>D = 280,00 €</b>. Pagaram todos: nada por receber. <b>Margem oferecida pela escola</b> (15 € − preço pago): 3 × 7 + 18 × 3 = <b>P = 75,00 €</b>. O takeaway não tem margem: não inclui bebidas.'],
     ['b7', '9 · Receita do bar', '<b>Só a receita dos produtos desta guia</b>, não as restantes vendas do bar. A Florinda confirma a entrada dos 33,60 €: diferença 0.'],
     ['cA', 'A, H e A − H', 'Da receção (três faturas): 148,69 € para 147,87 € previstos, desvio de <b>+0,82 €</b>.'],
     ['cC', 'C = A + B', '148,69 + 4,32 = <b>153,01 €</b>: custo total de produção do almoço e da sopa.'],
