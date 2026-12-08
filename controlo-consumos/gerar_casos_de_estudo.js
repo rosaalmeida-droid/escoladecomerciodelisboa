@@ -5,7 +5,7 @@ const SRC = process.argv[2], OUT = process.argv[3];
 const CASES = [
 {
   title: 'Caso 1 · Produção de uma aula prática que vai para o bar',
-  story: 'Na aula de Pastelaria de 9 de dezembro, o 10.º CP fez um <b>bolo de chocolate</b> e <b>queques de laranja</b> para vender no bar. Os ovos e a manteiga vieram do economato e o açúcar e as laranjas da cozinha, <b>fora da requisição da aula</b>. No fim do dia seguinte, o bar vendeu os queques mais baratos para não sobrarem.',
+  story: 'Na aula de Pastelaria de 9 de dezembro, o 10.º CP fez um <b>bolo de chocolate</b> e <b>queques de laranja</b> para vender no bar. Os ovos e a manteiga vieram do economato, o açúcar e as laranjas da cozinha e o leite do bar, tudo <b>fora da requisição da aula</b>. No fim do dia seguinte, o bar vendeu os queques mais baratos para não sobrarem.',
   who: 'Cozinha: cabeçalho, partes 1 e 2, assinatura 3 · Bar: assinatura 4 e, no fecho, colunas laranja e assinatura 5',
   fill: {
     num: 'G-014', meta: ['09/12/2026', '12:30', 'Aula prática de Pastelaria', '10.º CP', 'Formador de Pastelaria'],
@@ -14,7 +14,7 @@ const CASES = [
       { c: ['Bolo de chocolate', 'Fatia', null, null, '2,4', '120', '20', '1,20 €', '24,00 €', '11/12 17h', '20', '17', '1,20 €', '2', '1 aspeto', '20,40 €'], estado: 1, eq: 5 },
       { c: ['Queques de laranja', 'Unidade embalada', null, null, '1,5', '60', '25', '1,20 €', '30,00 €', '11/12 17h', '25', '25', '1,00 €', '0', '0', '25,00 €'], estado: 1, eq: 5 },
     ],
-    apoio: [['Ovos M', '24', 'un', 1], ['Manteiga sem sal', '1', 'kg', 1], ['Açúcar branco', '1,5', 'kg', 0], ['Laranjas', '1', 'kg', 0]],
+    apoio: [['Ovos M', '24', 'un', 1], ['Manteiga sem sal', '1', 'kg', 1], ['Açúcar branco', '1,5', 'kg', 0], ['Laranjas', '1', 'kg', 0], ['Leite meio-gordo', '1', 'L', 3]],
     totals: ['45', '54,00 €', '', '45,40 €'],
     sign: [['M. Santos', 'MSantos', '09/12'], ['J. Ribeiro', 'JRibeiro', '09/12'], ['J. Ribeiro', 'JRibeiro', '11/12']],
   },
@@ -28,7 +28,7 @@ const CASES = [
     ['Peso e capitação', 'Pesar tudo e dizer quanto pesa uma dose. Doses = peso ÷ capitação: 2,4 kg ÷ 120 g = <b>20 fatias</b>.'],
     ['Preço e valor previsto', 'O preço vem da tabela de equivalências (Bolo/Fatia = 1,20 €). Valor previsto = 20 × 1,20 € = <b>24,00 €</b>.'],
     ['Consumir até', 'Dia e hora limite. É o mesmo que vai na etiqueta.'],
-    ['Matérias-primas de apoio', 'Só o que saiu da cozinha, do economato ou da arca <b>sem estar na requisição</b>. Não se escreve o preço: o Excel calcula.'],
+    ['Matérias-primas de apoio', 'Só o que saiu da cozinha, do economato, da arca ou do <b>bar</b> (aqui, o leite) <b>sem estar na requisição</b>. Não se escreve o preço: o Excel calcula.'],
     ['Cozinha assina', 'Autoriza a saída e confirma que o produto está apto.'],
     ['Bar assina a receção', 'Confere os produtos e as etiquetas.'],
     ['Fecho: o que aconteceu', 'O bar conta as doses que recebeu, as vendidas, as do pessoal e as rejeitadas, com o motivo. 20 = 17 + 2 + 1: <b>não falta nenhuma</b>.'],

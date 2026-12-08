@@ -84,7 +84,7 @@ rows = [
     ("3. Requisições", "O professor pede em unidades de utilização (kg, L, un). A folha mostra as embalagens necessárias e o custo estimado. As compras indicam o N.º de encomenda em que a linha entrou."),
     ("4. Receção", "Quem recebe regista embalagens e valor faturado por produto e N.º de encomenda. A folha cruza com as requisições: Conforme, Falta, Excesso para economato, Não requisitado. O custo real volta sozinho para cada requisição."),
         ("5. Guia Transferência", "Uma só guia para tudo o que sai da cozinha para aproveitar, no bar ou noutro evento: estado do produto (fresco, confecionado ou congelado), peso, capitação, doses, preço por dose (pela tabela de equivalências) e valor previsto de venda. Quando o destino é outro evento, indica-se o evento de destino e o custo passa da atividade de origem para a de destino. No fecho, quem recebe regista as doses que chegaram de facto, as doses vendidas ou usadas, o preço a que o bar vendeu, as consumidas pelo pessoal e as rejeitadas, e confirma o fecho. A guia em papel, assinada, fica arquivada com o mesmo número."),
-    ("6. Guia - Apoio", "A segunda parte da mesma guia: matérias-primas de apoio tiradas da cozinha, economato ou arca fora da requisição (aulas práticas que produzem para o bar). Basta o N.º da guia: data, atividade e turma vêm sozinhas."),
+    ("6. Guia - Apoio", "A segunda parte da mesma guia: matérias-primas de apoio tiradas da cozinha, economato, arca ou bar fora da requisição (aulas práticas que produzem para o bar). Basta o N.º da guia: data, atividade e turma vêm sozinhas."),
     ("7. Equivalências Bar", "Tabela de preços por tipo de dose. Os valores são uma proposta e têm de ser aprovados pela direção."),
     ("8. Resumo por Atividade", "Mapa de custos para a direção: custo estimado, custo real, consumos de apoio, valor previsto e realizado no bar, doses rejeitadas e custo líquido."),
     (None, None),
@@ -242,17 +242,17 @@ ca = sheet("Guia - Apoio", [
     ("Atividade", 26, "calc", None, '=IF(A{r}="","",IFERROR(INDEX(\'Guia Transferência\'!$C$2:$C$501,MATCH(A{r},' + GA + ',0)),""))', None),
     ("Turma", 9, "calc", None, '=IF(C{r}="","",IFERROR(INDEX(Atividades!$D$2:$D$501,MATCH(C{r},Atividades!$A$2:$A$501,0)),""))', None),
     ("Preparação", 26, "in", None, None, "Para que preparação da guia foi usada (ex.: Bolo de chocolate)."),
-    ("Matéria-prima de apoio", 24, "in", None, None, "Só o que foi tirado da cozinha, economato ou arca fora da requisição."),
+    ("Matéria-prima de apoio", 24, "in", None, None, "Só o que foi tirado da cozinha, economato, arca ou bar fora da requisição."),
     ("Unidade", 8, "calc", None, "=" + lk("E", "F"), None),
     ("Qtd utilizada", 10, "in", QTY, None, None),
     ("Custo unitário (€)", 11, "calc", EUR4, "=" + lk("G", "F"), "Último preço do catálogo."),
     ("Custo (€)", 11, "calc", EUR, '=IF(OR(H{r}="",I{r}=""),"",H{r}*I{r})', None),
     ("Origem", 12, "in", None, None, None),
 ])
-dv_list(ca, GA, "A"); dv_list(ca, LP, "F"); dv_list(ca, '"Cozinha,Economato,Arca"', "K")
-ex_ca = [("Ovos M", 24), ("Manteiga sem sal", 1), ("Açúcar branco", 1.5)]
-for i, (p_, q) in enumerate(ex_ca, start=2):
-    for col, val in ((1, "EX-G01"), (5, "Bolo de chocolate"), (6, p_), (8, q), (11, "Economato")):
+dv_list(ca, GA, "A"); dv_list(ca, LP, "F"); dv_list(ca, '"Cozinha,Economato,Arca,Bar"', "K")
+ex_ca = [("Ovos M", 24, "Economato"), ("Manteiga sem sal", 1, "Economato"), ("Açúcar branco", 1.5, "Cozinha"), ("Leite meio-gordo", 1, "Bar")]
+for i, (p_, q, orig_) in enumerate(ex_ca, start=2):
+    for col, val in ((1, "EX-G01"), (5, "Bolo de chocolate"), (6, p_), (8, q), (11, orig_)):
         ca.cell(row=i, column=col, value=val)
 
 # ---------------- Guia Transferência ----------------
