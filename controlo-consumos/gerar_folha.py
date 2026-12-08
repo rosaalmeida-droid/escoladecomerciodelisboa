@@ -79,7 +79,7 @@ rows = [
     ("Cabeçalho escuro", "Coluna a preencher. Cabeçalho cinzento-azulado: coluna automática."),
     (None, None),
     ("Circuito", None),
-    ("1. Atividades", "Registar a atividade antes de tudo, com um nome que não se repita (ex.: Almoço de Natal 18/12, Aula Pastelaria 2.º ACP 09/12). É esse nome que se escolhe nas outras folhas para imputar os custos."),
+    ("1. Atividades", "Registar a atividade antes de tudo, com um nome que não se repita (ex.: Almoço Cozido 18/12, Aula Pastelaria 2.º ACP 09/12). É esse nome que se escolhe nas outras folhas para imputar os custos."),
     ("Pessoas e pagamentos", "Na folha Atividades registam-se as pessoas previstas, as que estiveram e as que pagaram, com o preço por pessoa. Nos coffee breaks não se contam pessoas: regista-se o valor faturado e o n.º da fatura. A Catarina confirma os pagamentos."),
     ("2. Produtos", "Catálogo com embalagem, conteúdo e preço da embalagem. O custo por kg, L ou unidade é calculado. Atualizar o preço sempre que chega uma fatura nova."),
     ("3. Requisições", "O professor pede em unidades de utilização (kg, L, un). A folha mostra as embalagens necessárias e o custo estimado. As compras indicam o N.º de encomenda em que a linha entrou."),
@@ -130,7 +130,7 @@ AC = ["atv", "notas", "tipo", "turma", "prof", "data", "p_prev", "p_pres", "p_pa
 A_ = {k: L(i + 1) for i, k in enumerate(AC)}
 def ag(expr): return expr.replace("{r}", "\x00").format(**A_).replace("\x00", "{r}")
 at = sheet("Atividades", [
-    ("Atividade", 32, "in", "@", None, "Nome da aula, evento ou almoço. Não pode repetir-se: juntar a data se for preciso (ex.: Almoço de Natal 18/12)."),
+    ("Atividade", 32, "in", "@", None, "Nome da aula, evento ou almoço. Não pode repetir-se: juntar a data se for preciso (ex.: Almoço Cozido 18/12)."),
     ("Notas", 30, "in", None, None, None),
     ("Tipo", 20, "in", None, None, None),
     ("Turma", 10, "in", None, None, None),
@@ -150,7 +150,7 @@ dv_list(at, '"Aula prática,Aula prática para o bar,Almoço pedagógico,Jantar,
 dv_list(at, '"Sim,Não"', A_["pag_ok"])
 import datetime
 ex_at = [
-    dict(atv="Almoço de Natal (exemplo)", notas="Almoço de Natal da escola", tipo="Almoço pedagógico", turma="2.º ACP", prof="Mateus Freire", data=datetime.date(2026, 12, 18), p_prev=20, p_pres=10, p_pag=10, preco_p=12.00, pag_ok="Sim"),
+    dict(atv="Almoço Cozido à Portuguesa (exemplo)", notas="Almoço pedagógico: cozido à portuguesa", tipo="Almoço pedagógico", turma="2.º ACP", prof="Mateus Freire", data=datetime.date(2026, 12, 18), p_prev=20, p_pres=10, p_pag=10, preco_p=12.00, pag_ok="Sim"),
     dict(atv="Pastelaria para o bar (exemplo)", notas="Aula prática com produção para o bar", tipo="Aula prática para o bar", turma="2.º ACP", prof="Mateus Freire", data=datetime.date(2026, 12, 9)),
     dict(atv="Jantar de Gala (exemplo)", notas="Jantar de Gala", tipo="Jantar", turma="2.º ACP", prof="Mateus Freire", data=datetime.date(2026, 12, 20), p_prev=40),
     dict(atv="Coffee Break (exemplo)", notas="Coffee break para uma entidade externa", tipo="Coffee break", turma="2.º ACP", prof="Mateus Freire", data=datetime.date(2026, 12, 15), faturado=180.00, fatura="FT 2026/315", pag_ok="Não"),
@@ -179,7 +179,12 @@ prods = [("Farinha T55", "Secos", "Saco 25 kg", 25, "kg", 21.25, "Fornecedor A")
          ("Natas 35%", "Lacticínios", "Pacote 1 L", 1, "L", 3.90, "Fornecedor B"),
          ("Leite meio-gordo", "Lacticínios", "Pacote 1 L", 1, "L", 0.85, "Fornecedor B"),
          ("Chocolate 70%", "Secos", "Saco 2,5 kg", 2.5, "kg", 37.50, "Fornecedor A"),
-         ("Bacalhau demolhado", "Congelados", "Caixa 5 kg", 5, "kg", 54.00, "Fornecedor C")]
+         ("Carne de vaca para cozer", "Carnes", "Embalagem 1 kg", 1, "kg", 9.50, "Fornecedor C"),
+         ("Chouriço de carne", "Carnes", "Embalagem 1 kg", 1, "kg", 8.90, "Fornecedor C"),
+         ("Couve portuguesa", "Frutas e legumes", "Caixa 10 kg", 10, "kg", 12.00, "Fornecedor D"),
+         ("Batata", "Frutas e legumes", "Saco 25 kg", 25, "kg", 15.00, "Fornecedor D"),
+         ("Cebola", "Frutas e legumes", "Saco 10 kg", 10, "kg", 8.00, "Fornecedor D"),
+         ("Feijão encarnado cozido", "Secos", "Frasco 2,5 kg", 2.5, "kg", 4.50, "Fornecedor A")]
 for i, p in enumerate(prods, start=2):
     put(pr, i, [p[0], p[1], p[2], p[3], p[4], p[5], None, p[6]])
 pr["F1"].comment = Comment("Último preço pago, sem IVA. Os valores iniciais são ilustrativos: substituir pelos da última fatura.", "ECL")
@@ -211,8 +216,10 @@ rq = sheet("Requisições", [
     ("Diferença real - estimado (€)", 12, "calc", EUR, '=IF(OR(R{r}="",K{r}=""),"",R{r}-K{r})', None),
 ])
 dv_list(rq, "Atividades!$A$2:$A$501", "C"); dv_list(rq, LP, "E")
-ex_rq = [("EX-R001", datetime.date(2026, 12, 10), "Almoço de Natal (exemplo)", "Bacalhau demolhado", 9, "EX-E01"),
-         ("EX-R001", datetime.date(2026, 12, 10), "Almoço de Natal (exemplo)", "Natas 35%", 3, "EX-E01"),
+ex_rq = [("EX-R001", datetime.date(2026, 12, 14), "Almoço Cozido à Portuguesa (exemplo)", "Carne de vaca para cozer", 4, "EX-E01"),
+         ("EX-R001", datetime.date(2026, 12, 14), "Almoço Cozido à Portuguesa (exemplo)", "Chouriço de carne", 2, "EX-E01"),
+         ("EX-R001", datetime.date(2026, 12, 14), "Almoço Cozido à Portuguesa (exemplo)", "Couve portuguesa", 5, "EX-E01"),
+         ("EX-R001", datetime.date(2026, 12, 14), "Almoço Cozido à Portuguesa (exemplo)", "Batata", 6, "EX-E01"),
          ("EX-R002", datetime.date(2026, 12, 4), "Pastelaria para o bar (exemplo)", "Farinha T55", 6, "EX-E01"),
          ("EX-R002", datetime.date(2026, 12, 4), "Pastelaria para o bar (exemplo)", "Chocolate 70%", 2, "EX-E01"),
          ("EX-R002", datetime.date(2026, 12, 4), "Pastelaria para o bar (exemplo)", "Natas 35%", 2, "EX-E01")]
@@ -244,8 +251,11 @@ rc = sheet("Receção", [
     ("Observações", 28, "in", None, None, None),
 ])
 dv_list(rc, LP, "E"); dv_list(rc, '"Conforme,Não conforme"', "R")
-ex_rc = [(datetime.date(2026, 12, 12), "Fornecedor C", "FT 123", "EX-E01", "Bacalhau demolhado", 2, 110.00),
-         (datetime.date(2026, 12, 12), "Fornecedor B", "FT 456", "EX-E01", "Natas 35%", 5, 19.50),
+ex_rc = [(datetime.date(2026, 12, 16), "Fornecedor C", "FT 123", "EX-E01", "Carne de vaca para cozer", 4, 39.20),
+         (datetime.date(2026, 12, 16), "Fornecedor C", "FT 123", "EX-E01", "Chouriço de carne", 2, 17.80),
+         (datetime.date(2026, 12, 16), "Fornecedor D", "FT 456", "EX-E01", "Couve portuguesa", 1, 12.00),
+         (datetime.date(2026, 12, 16), "Fornecedor D", "FT 456", "EX-E01", "Batata", 1, 15.50),
+         (datetime.date(2026, 12, 5), "Fornecedor B", "FT 457", "EX-E01", "Natas 35%", 2, 7.80),
          (datetime.date(2026, 12, 5), "Fornecedor A", "FT 789", "EX-E01", "Farinha T55", 1, 22.00),
          (datetime.date(2026, 12, 5), "Fornecedor A", "FT 789", "EX-E01", "Chocolate 70%", 1, 37.50)]
 for i, (d, f, g, e, p, emb, v) in enumerate(ex_rc, start=2):
@@ -268,9 +278,10 @@ ca = sheet("Guia - Apoio", [
     ("Origem", 20, "in", None, None, "Cozinha (economato ou arca) ou bar."),
 ])
 dv_list(ca, GA, "A"); dv_list(ca, LP, "F"); dv_list(ca, '"Cozinha - Economato,Cozinha - Arca,Bar"', "K")
-ex_ca = [("Ovos M", 24, "Cozinha - Economato"), ("Manteiga sem sal", 1, "Cozinha - Arca"), ("Açúcar branco", 1.5, "Cozinha - Economato"), ("Leite meio-gordo", 1, "Bar")]
-for i, (p_, q, orig_) in enumerate(ex_ca, start=2):
-    for col, val in ((1, "EX-G01"), (5, "Bolo de chocolate"), (6, p_), (8, q), (11, orig_)):
+ex_ca = [("EX-G01", "Bolo de chocolate", "Ovos M", 24, "Cozinha - Economato"), ("EX-G01", "Bolo de chocolate", "Manteiga sem sal", 1, "Cozinha - Arca"), ("EX-G01", "Bolo de chocolate", "Açúcar branco", 1.5, "Cozinha - Economato"), ("EX-G01", "Bolo de chocolate", "Leite meio-gordo", 1, "Bar"),
+         ("EX-G02", "Sopa de cozido", "Feijão encarnado cozido", 1, "Cozinha - Economato"), ("EX-G02", "Sopa de cozido", "Cebola", 0.5, "Cozinha - Economato")]
+for i, (gn, prep_, p_, q, orig_) in enumerate(ex_ca, start=2):
+    for col, val in ((1, gn), (5, prep_), (6, p_), (8, q), (11, orig_)):
         ca.cell(row=i, column=col, value=val)
 
 # ---------------- Guia Transferência ----------------
@@ -327,8 +338,8 @@ dv_list(gt, LE, G["equiv"]); dv_list(gt, '"Sim,Não"', G["fecho"]); dv_list(gt, 
 dv_list(gt, '"Fim do prazo,Aspeto / qualidade,Quebra,Outro"', G["motivo"])
 ex_gt = [
     dict(num="EX-G01", data=datetime.date(2026, 12, 9), orig="Pastelaria para o bar (exemplo)", dest="Bar", prep="Bolo de chocolate", forma="Fatia", estado="Confecionado", equiv="Bolo / Fatia", peso=2.4, cap=120, custo_prep=14.20, ate=datetime.date(2026, 12, 11), aut="Mateus Freire", rec_por="Cecília", receb=20, vend=17, preco_prat=1.20, pessoal=2, rejeit=1, motivo="Aspeto / qualidade", fecho="Sim", entregue=20.40, pag_ok="Sim"),
-    dict(num="EX-G02", data=datetime.date(2026, 12, 18), orig="Almoço de Natal (exemplo)", dest="Bar", prep="Bacalhau com natas", forma="Prato quente reaquecido", estado="Congelado", equiv="Refeição de bar", peso=3.2, cap=320, custo_prep=11.50, ate=datetime.date(2026, 12, 19), aut="Mateus Freire", rec_por="Cecília", fecho="Não"),
-    dict(num="EX-G03", data=datetime.date(2026, 12, 18), orig="Almoço de Natal (exemplo)", dest="Outro evento", dest_cod="Jantar de Gala (exemplo)", prep="Mini quiches", forma="Canapé no coffee break", estado="Congelado", equiv="Snack", peso=1.5, cap=30, custo_prep=9.00, ate=datetime.date(2026, 12, 20), aut="Mateus Freire", rec_por="Rosa Almeida", receb=50, vend=46, rejeit=4, motivo="Quebra", fecho="Sim"),
+    dict(num="EX-G02", data=datetime.date(2026, 12, 19), orig="Almoço Cozido à Portuguesa (exemplo)", dest="Bar", prep="Sopa de cozido", forma="Taça de sopa", estado="Confecionado", equiv="Sopa", peso=6, cap=300, custo_prep=18.00, ate=datetime.date(2026, 12, 20), aut="Mateus Freire", rec_por="Cecília", receb=20, vend=16, pessoal=2, rejeit=2, motivo="Fim do prazo", fecho="Sim", entregue=16.00, pag_ok="Sim"),
+    dict(num="EX-G03", data=datetime.date(2026, 12, 15), orig="Coffee Break (exemplo)", dest="Outro evento", dest_cod="Jantar de Gala (exemplo)", prep="Mini quiches", forma="Canapé no welcome drink", estado="Congelado", equiv="Snack", peso=1.5, cap=30, custo_prep=9.00, ate=datetime.date(2026, 12, 20), aut="Mateus Freire", rec_por="Rosa Almeida", receb=50, vend=46, rejeit=4, motivo="Quebra", fecho="Sim"),
 ]
 for i, d in enumerate(ex_gt, start=2):
     for k, v in d.items():
