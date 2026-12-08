@@ -1,19 +1,19 @@
-Assunto: Restaurante pedagógico: proposta para registar o circuito dos produtos
+Resposta ao mail da Catarina de 7/12 (usar "Responder" na própria conversa)
 
 Olá Catarina,
 
-Em resposta ao teu mail, sobre o levantamento de gastos e consumos do restaurante pedagógico, queria explicar-te uma proposta antes de a apresentar aos colegas.
+Em resposta ao teu mail, sobre o estudo dos gastos dos almoços pedagógicos, queria explicar-te uma proposta antes de a apresentar aos colegas.
 
-Hoje existe um percurso inteiro que não temos registado. Começa quando se cria o menu de um almoço pedagógico e se faz a requisição. Passa pela receção das matérias-primas, pela produção e pelo serviço. E termina no aproveitamento dos excedentes: a congelação, a regeneração, a venda no bar, a passagem para outro evento ou uma oferta. Tecnicamente chama-se rastreabilidade: conseguir seguir cada produto do princípio ao fim.
+Tens razão: as faturas não batem com as requisições, e hoje não temos forma de explicar a diferença. Há um percurso inteiro que não está registado. Começa quando se cria o menu de um almoço pedagógico e se faz a requisição. Passa pela receção das matérias-primas, pela produção e pelo serviço. E termina no aproveitamento dos excedentes: a congelação, a regeneração, a venda no bar, a passagem para outro evento ou uma oferta. Tecnicamente chama-se rastreabilidade: conseguir seguir cada produto do princípio ao fim.
 
 Não é que haja perdas. O problema é que, se alguém perguntar, não conseguimos prová-lo. Os consumos estão justificados, mas não há registo, não há transparência e ninguém consegue acompanhar. Esta foi a única maneira que encontrei de resolver isto sem criar burocracia a mais.
 
 A ideia é seguir sempre o mesmo caminho, com quatro documentos:
 
 1. Requisição: o professor pede o que precisa e fica com o custo previsto.
-2. Registo de Receção: a Raquel Ratado recebe as matérias-primas e confere as faturas com a requisição. Quando são várias faturas (talho, frutaria, mercearia), cada uma fica identificada. O que sobra das embalagens fica no economato e não conta para a atividade. A Florinda arquiva as faturas com o registo.
+2. Registo de Receção: a Raquel Ratado recebe as matérias-primas e confere cada fatura com a requisição, linha a linha. A diferença entre o que se requisitou e o que se faturou fica escrita, com o motivo. Quando são várias faturas (talho, frutaria, mercearia), cada uma fica identificada. O que sobra das embalagens fica no economato e não conta para a atividade. A Florinda arquiva as faturas com o registo.
 3. Guia de Transferência Interna: sempre que há produção para o bar ou aproveitamento de excedentes. Regista-se o produto, o método de conservação e a data (fundamental para não vendermos nada que tenha estado exposto em buffet), as doses e o valor previsto. Quem recebe confirma o que chegou, o que vendeu e a que preço.
-4. Contas finais, no verso da guia: o custo de tudo, o que se recebeu do almoço, o que rendeu no bar e a comparticipação da escola. No fim, o resultado é avaliado pelo food cost, o peso das matérias-primas nas receitas: positivo forte até 35%, que é o normal na restauração, positivo fraco até 100%, negativo próximo do custo até 140% e muito negativo acima disso.
+4. Contas finais, no verso da guia: os gastos reais pelas faturas, o que entrou com o almoço, o que rendeu no bar e a comparticipação da escola. No fim, o resultado é avaliado pelo food cost, o peso das matérias-primas nas receitas: positivo forte até 35%, que é o normal na restauração, positivo fraco até 100%, negativo próximo do custo até 140% e muito negativo acima disso.
 
 Cada parte tem um responsável, e isso fica escrito na própria guia:
 
@@ -23,7 +23,9 @@ Cada parte tem um responsável, e isso fica escrito na própria guia:
 4. Florinda: confirma a receita do bar com os produtos dessa guia.
 5. Tu: confirmas os pagamentos e as contas finais.
 
-Para testar, fiz o exemplo do cozido à portuguesa que fiz com o 3.º ACP a 4 de dezembro, para 20 pessoas: 10 externos, 8 professores ou familiares e 2 alunos. Pagaram todos e recebemos 262,00 €. Com os excedentes fez-se uma sopa, que foi congelada e depois vendida no bar por 33,60 €. Somando a comparticipação da escola (38,00 €) e tirando todos os custos (78,22 €), o resultado foi 255,38 €, com um food cost de 23%: positivo forte. Hoje nada disto aparece em lado nenhum.
+Para testar, fiz o exemplo do cozido à portuguesa que fiz com o 3.º ACP a 4 de dezembro, para 20 pessoas: 10 externos, 8 professores ou familiares e 2 alunos. A requisição previa 73,07 € e as faturas deram 73,90 €, e a diferença fica explicada. Pagaram todos e recebemos 262,00 €. Com os excedentes fez-se uma sopa, que foi congelada e depois vendida no bar por 33,60 €. Somando a comparticipação da escola (38,00 €) e tirando todos os custos (78,22 €), o resultado foi 255,38 €, com um food cost de 23%: positivo forte. Hoje nada disto aparece em lado nenhum.
+
+O balanço que pediste à Raquel, gastos reais pelas faturas contra a entrada de dinheiro dos almoços, é exatamente o que o Excel faz para cada almoço. Se começarmos já, em janeiro temos os números para comparar.
 
 Este procedimento pode também ficar ligado diretamente à requisição do professor, o que o torna muito mais rápido, e às reservas e pagamentos dos almoços. Se assim entenderem, podemos avançar com isso. Para já, conseguimos trabalhar com o que preparei e ficar com tudo ligado no mesmo processo.
 
