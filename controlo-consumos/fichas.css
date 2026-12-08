@@ -156,3 +156,17 @@ td.eq, td.eqg { line-height: 1.25; }
 .vcols .payl i { height: 20px; }
 .contas td { height: 37px; }
 .contas tr.sub2 td { height: 30px; }
+
+td.cons { font-size: 6.4pt; }
+.desde { color: #5b7f8a; }
+.conc { margin-top: 8px; font-size: 8pt; color: #1F4E5F; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.conc .obs { flex-basis: 100%; border-bottom: 1px solid #8fa5ab; height: 18px; color: #5b7f8a; font-size: 7.5pt; }
+.fats { display: flex; gap: 12px; align-items: center; border: 1px solid #b9c9ce; border-radius: 6px; padding: 4px 10px; margin: -2px 0 6px; font-size: 8pt; color: #5b7f8a; }
+.fats b { color: #1F4E5F; }
+.fx { flex: 1; display: flex; align-items: flex-end; gap: 4px; white-space: nowrap; }
+.fx em { font-style: normal; font-weight: bold; color: #fff; background: #1F4E5F; border-radius: 3px; padding: 0 4px; }
+.fx i { flex: 1; border-bottom: 1px solid #8fa5ab; height: 14px; }
+.fx i.nn { flex: .6; }
+.contas td { height: 33px; }
+.contas tr.sub2 td { height: 27px; }
+.eqg { font-size: 6.2pt; } .eqg span .ck { width: auto; height: auto; margin: 0; }
