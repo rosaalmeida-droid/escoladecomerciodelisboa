@@ -222,7 +222,8 @@ const CEN = `
       const pen = t => t.startsWith('§') ? `<span class="pen sig">${t.slice(1)}</span>` : `<span class="pen">${t}</span>`;
       const q = key => page.querySelector(`[data-k="${key}"]`);
       if (page) {
-        Object.entries(C.fill).forEach(([key, v]) => {
+        const eur = v => v.startsWith('§') ? v : v.replace(/^([+−-]?\d{1,3}(\.\d{3})*,\d{2})$/, '$1\u00a0€').replace(/· (\d+,\d{2})$/, '· $1\u00a0€').replace(/^(\d+,\d{2}) \(/, '$1\u00a0€ (');
+        Object.entries(C.fill).forEach(([key, v0]) => { const v = eur(v0);
           const el = q(key); if (!el) throw new Error('campo ' + key);
           const slot = el.querySelector(':scope > span:empty');
           if (slot) slot.innerHTML = pen(v); else el.insertAdjacentHTML('beforeend', (el.tagName === 'DIV' && !el.classList.contains('f') ? ' ' : '') + pen(v));
