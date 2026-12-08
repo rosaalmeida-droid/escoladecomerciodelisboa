@@ -199,3 +199,6 @@ table.alt td.pr, table.alt td.cp { white-space: nowrap; font-size: 8pt; } table.
 .conc .rule { flex-basis: 100%; font-size: 6.8pt; color: #5b7f8a; line-height: 1.3; }
 .contas td { height: 27px; }
 .contas tr.sub2 td { height: 22px; }
+
+.lbl.g { color: #2e7d32; }
+.s.alm .two-sign { margin-top: 4px; }

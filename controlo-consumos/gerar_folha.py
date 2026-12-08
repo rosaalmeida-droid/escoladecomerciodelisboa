@@ -79,7 +79,7 @@ rows = [
     ("Cabeçalho escuro", "Coluna a preencher. Cabeçalho cinzento-azulado: coluna automática."),
     (None, None),
     ("Circuito", None),
-    ("1. Atividades", "Registar a atividade antes de tudo, com um nome que não se repita (ex.: Almoço Cozido 04/12). Almoços pedagógicos: inscritos e pagamentos por tipo de pessoa, com três preços: alunos 8 €, professores e familiares de alunos ou professores 12 €, externos à escola 15 €. A escola comparticipa a diferença para o preço de referência de 15 €: 7 € por aluno e 3 € por professor ou familiar (valores alteráveis na folha Equivalências Bar). A comparticipação entra nas contas finais (linha P). A folha calcula quem falta pagar, o valor recebido e o valor por receber. Coffee breaks: valor e n.º da fatura. A Catarina confirma os pagamentos."),
+    ("1. Atividades", "Registar a atividade antes de tudo, com um nome que não se repita (ex.: Almoço Cozido 04/12). Almoços pedagógicos: inscritos e pagamentos por tipo de pessoa, com três preços: alunos 8 €, professores e familiares de alunos ou professores 12 €, externos à escola 15 €. A escola comparticipa a diferença para o preço de referência de 15 €: 7 € por aluno e 3 € por professor ou familiar (valores alteráveis na folha Equivalências Bar). A comparticipação entra nas contas finais (linha P). A folha calcula quem falta pagar, o valor recebido e o valor por receber. Coffee breaks: valor e n.º da fatura. Os pagamentos são registados pelo responsável pelo serviço de restaurante e confirmados pela Catarina."),
     ("2. Produtos", "Catálogo com embalagem, conteúdo e preço. O custo por kg, L ou unidade é calculado. Atualizar o preço sempre que chega uma fatura nova."),
     ("3. Requisições", "O professor pede em kg, L ou un. A folha mostra as embalagens necessárias e o custo previsto (H). As compras indicam o N.º de encomenda."),
     ("4. Receção", "Quem recebe confere cada fatura com a requisição (pode haver várias faturas: talho, frutaria, mercearia…). Situação: Conforme, Falta, Excesso para economato, Não requisitado. O custo real (A) volta sozinho para a atividade. O remanescente das embalagens fica no economato e não é imputado à atividade."),
@@ -155,7 +155,7 @@ for i, (t, v, n) in enumerate((("Margem normal da restauração: a partir daqui 
 eq.row_dimensions[5].height = 28
 
 # ---------------- Atividades ----------------
-AC = ["atv", "notas", "tipo", "turma", "prof", "data", "i_al", "i_pf", "i_ex", "p_prev", "p_pres", "pag_al", "pag_pf", "pag_ex", "p_pag", "faltam",
+AC = ["atv", "notas", "tipo", "turma", "prof", "resp_serv", "data", "i_al", "i_pf", "i_ex", "p_prev", "p_pres", "pag_al", "pag_pf", "pag_ex", "p_pag", "faltam",
       "v_prev", "recebido", "por_receber", "compart", "faturado", "fatura", "receita", "dif_p", "pag_ok"]
 A_ = {k: L(i + 1) for i, k in enumerate(AC)}
 def ag(expr): return expr.replace("{r}", "\x00").format(**A_).replace("\x00", "{r}")
@@ -167,7 +167,8 @@ at = sheet("Atividades", [
     ("Notas", 30, "in", None, None, None),
     ("Tipo", 20, "in", None, None, None),
     ("Turma", 10, "in", None, None, None),
-    ("Professor / Responsável", 20, "in", None, None, None),
+    ("Professor / Responsável (produção)", 20, "in", None, None, None),
+    ("Responsável pelo serviço de restaurante", 20, "in", None, None, "Preenche o bloco 8 da guia: inscritos, pagamentos e refeições servidas, por tipo de pessoa. A Catarina confirma."),
     ("Data", 12, "in", DATE, None, None),
     ("Inscritos: alunos (8 €)", 9, "in", INT, None, "Preços na folha Equivalências Bar."),
     ("Inscritos: professores e familiares (12 €)", 11, "in", INT, None, "Professores e familiares de alunos ou de professores."),

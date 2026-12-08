@@ -1,32 +1,33 @@
-Assunto: Controlo de consumos do restaurante pedagógico: proposta de circuito
+Assunto: Restaurante pedagógico: proposta para registar o circuito dos produtos
 
 Olá Catarina,
 
-Tenho estado a pensar no levantamento de gastos e consumos que a diretora pediu e queria partilhar contigo o que preparei, antes de avançarmos.
+Tenho andado a pensar no levantamento de gastos e consumos do restaurante pedagógico que a diretora pediu e queria explicar-te uma proposta antes de a apresentar aos colegas.
 
-Os nossos consumos estão justificados. O problema é que ninguém os consegue seguir: as compras são feitas em conjunto para várias aulas, a produção para o bar e o aproveitamento dos excedentes dos almoços e eventos vão para o bar ou para outro evento, e no fim não sabemos quanto custou cada atividade nem quanto se recuperou com esse aproveitamento. Falta transparência, falta alinhamento entre a cozinha, o bar e os pagamentos, e falta acompanhamento.
+Hoje existe um percurso inteiro que não temos registado. Começa quando se cria o menu de um almoço pedagógico e se faz a requisição. Passa pela receção das matérias-primas, pela produção e pelo serviço. E termina no aproveitamento dos excedentes: a congelação, a regeneração, a venda no bar, a passagem para outro evento ou uma oferta. Tecnicamente chama-se rastreabilidade: conseguir seguir cada produto do princípio ao fim.
 
-A ideia não é criar mais burocracia. É seguir sempre o mesmo caminho, passo a passo:
+Não é que haja perdas. O problema é que, se alguém perguntar, não conseguimos prová-lo. Os consumos estão justificados, mas não há registo, não há transparência e ninguém consegue acompanhar. Esta foi a única maneira que encontrei de resolver isto sem criar burocracia a mais.
 
-1. Requisição: o professor pede o que precisa, com o custo previsto.
-2. Receção: a Raquel Ratado, responsável pela receção das matérias-primas, confere as faturas com a requisição (muitas vezes são várias: talho, frutaria, mercearia, identificadas F1, F2, F3). O remanescente das embalagens (uma caixa de couve de 10 kg quando se pediram 3 kg, por exemplo) fica no economato e não é imputado à atividade. As próprias faturas podem servir de lista: basta assinalar o que bate certo. Depois, a Florinda arquiva as faturas com o registo.
-3. Guia de Transferência Interna: sempre que há produção para o bar ou aproveitamento de excedentes de produção que vão para o bar, para outro evento ou para uma oferta. Na frente, a cozinha regista o produto, o estado, o método de conservação e a data, as doses e o valor previsto, e o bar confirma o que recebeu, o que vendeu e a que preço. Só se aproveitam excedentes que nunca saíram da cozinha: nada que tenha estado exposto em buffet ou em serviço de sala. A parte 2, só se aplicável, regista as matérias-primas complementares, não incluídas na requisição, usadas na regeneração ou finalização das preparações (do economato, da arca, do bar ou de compra específica).
-4. No verso da guia ficam três blocos: os almoços pedagógicos, contigo, com os três preços (alunos 8 €, professores e familiares de alunos ou professores 12 €, externos à escola 15 €) e a comparticipação da escola, que cobre a diferença para os 15 € (7 € por aluno, 3 € por professor ou familiar): inscritos, quem pagou e quem falta pagar, de cada tipo, e as refeições servidas; a receita do bar com os produtos desta guia, com a Florinda, que é responsável pela gestão dessa receita; e as contas finais.
-5. Contas finais: são feitas à mão, como num Excel, com letras. A é o custo real das matérias-primas requisitadas, B as matérias-primas complementares, C = A + B o custo total de produção. D é a receita do serviço, E a receita do bar, F o valor transferido para outro evento. O resultado é G = D + E + F − C. A linha P mostra a comparticipação da escola e G + P o resultado com ela incluída. No fim fica registada uma conclusão. No Excel as letras são as mesmas e a conta faz-se sozinha.
+A ideia é seguir sempre o mesmo caminho, com quatro documentos:
 
-Fiz o exemplo com o cozido à portuguesa que fiz com o 3.º ACP a 4 de dezembro. Para 20 refeições, a requisição previa 73,07 € e custou 73,90 € (três faturas). O almoço teve 10 externos, 8 professores ou familiares e 2 alunos: recebemos 238,00 € e faltam pagar 2 professores, 24,00 €. Com os excedentes fez-se uma sopa, que foi congelada no próprio dia: juntaram-se 4,32 € de batata, cebola e alho, e a 10 de dezembro foi regenerada e o bar vendeu 24 taças a 1,40 €, 33,60 €. Resultado final: 193,38 €. Somando a comparticipação da escola (2 × 7 € + 8 × 3 € = 38,00 €), o valor real é 231,38 €. Com uma margem de 75%, acima da margem normal da restauração (65%), o Excel classifica-o como Positivo forte. As outras avaliações possíveis são Positivo fraco, Negativo próximo do custo e Muito negativo. Hoje esses 33,60 € e esses 4,32 € não aparecem em lado nenhum.
+1. Requisição: o professor pede o que precisa e fica com o custo previsto.
+2. Registo de Receção: a Raquel Ratado recebe as matérias-primas e confere as faturas com a requisição. Quando são várias faturas (talho, frutaria, mercearia), cada uma fica identificada. O que sobra das embalagens fica no economato e não conta para a atividade. A Florinda arquiva as faturas com o registo.
+3. Guia de Transferência Interna: sempre que há produção para o bar ou aproveitamento de excedentes. Regista-se o produto, o método de conservação e a data (fundamental para não vendermos nada que tenha estado exposto em buffet), as doses e o valor previsto. Quem recebe confirma o que chegou, o que vendeu e a que preço.
+4. Contas finais, no verso da guia: o custo de tudo, o que se recebeu do almoço, o que rendeu no bar e a comparticipação da escola. No fim, o resultado fica avaliado como positivo forte, positivo fraco, negativo próximo do custo ou muito negativo.
 
-Também comparei o que podíamos ter feito com os mesmos excedentes. Só sopa dava cerca de 29 €. Feijoada com arroz branco dava cerca de 35 €. As duas, porque aproveitam excedentes diferentes (o caldo e as carnes), davam cerca de 64 €. Se a sopa fosse oferecida ao Festival das Sopas, não entrava dinheiro, mas ficava registado que oferecemos 36,00 €. Os preços do bar que usei estão por confirmar: sopa a 1,20 € (1,40 € por ser forte), prato a 4,20 € e menu a 5,50 €.
+Cada parte tem um responsável, e isso fica escrito na própria guia:
 
-Para isto funcionar, há mais três coisas que queria propor:
+1. Professor responsável pela produção: preenche e assina a saída da cozinha.
+2. Bar (Cecília): confirma a receção e o fecho, com as doses vendidas e o preço.
+3. Responsável pelo serviço de restaurante: regista os pagamentos dos almoços pedagógicos, por tipo de pessoa (alunos 8 €, professores e familiares 12 €, externos 15 €), quem falta pagar e as refeições servidas.
+4. Florinda: confirma a receita do bar com os produtos dessa guia.
+5. Tu: confirmas os pagamentos e as contas finais.
 
-1. O bar segue exatamente o mesmo processo. Quando produz ou aproveita, usa a mesma guia. Quando tira alguma coisa do economato, mesmo que seja para um pedido da cozinha, regista.
-2. Um inventário mensal do economato, com todos os produtos e quantidades. Pode ser feito pela pessoa responsável pelo apoio à cozinha, até em aulas técnicas.
-3. Um levantamento dos congelados, para decidirmos o que tem de ser consumido rapidamente, o que se escoa no bar e o que fica reservado para eventos, como produção antecipada.
+Para testar, fiz o exemplo do cozido à portuguesa que fiz com o 3.º ACP a 4 de dezembro, para 20 pessoas: 10 externos, 8 professores ou familiares e 2 alunos. Recebemos 238,00 € e faltam pagar 2 professores. Com os excedentes fez-se uma sopa, que foi congelada e depois vendida no bar por 33,60 €. Somando a comparticipação da escola (38,00 €) e tirando todos os custos (78,22 €), o resultado foi 231,38 €, com uma margem de 75%. Hoje nada disto aparece em lado nenhum.
 
-Junto as fichas em papel, os casos de estudo já preenchidos e o Excel. Os valores dos exemplos servem para mostrar como funciona.
+Junto as fichas, os casos de estudo já preenchidos e o Excel, que faz as contas sozinho. Ainda vou trabalhar isto com os colegas, por isso tudo o que achares que se deve mudar é bem-vindo.
 
-Podemos ver isto juntas esta semana?
+Podemos falar esta semana?
 
 Beijinhos,
 Rosa

@@ -81,7 +81,7 @@ const PAGES = [
   kicker: 'Caso 1 · Cozido à portuguesa · passo 3 de 4',
   title: 'Verso: receitas, pagamentos e contas finais',
   story: 'No verso fecham-se as contas do almoço <b>e</b> do aproveitamento: cada linha tem uma letra e a conta está escrita ao lado. No Excel as letras são as mesmas e a conta faz-se sozinha.',
-  who: 'Catarina: bloco 8 · Florinda: bloco 9 · coordenação de cozinha e Catarina: bloco 10',
+  who: 'Responsável pelo serviço de restaurante: bloco 8, confirmado pela Catarina · Florinda: bloco 9 · coordenação de cozinha e Catarina: bloco 10',
   fill: {
     num2: 'G-031',
     al_a_i: '2', al_a_p: '2', al_a_f: '0', al_a_v: '16,00', al_a_c: '14,00', al_p_i: '8', al_p_p: '6', al_p_f: '2', al_p_v: '72,00', al_p_c: '24,00', al_e_i: '10', al_e_p: '10', al_e_f: '0', al_e_v: '150,00', al_e_c: '0,00',
@@ -89,12 +89,12 @@ const PAGES = [
     sb_real: '33,60', sb_ent: '33,60', sb_dif: '0,00', sb_mot: '–',
     cH: '73,07', cA: '73,90', cAH: '+0,83', cB: '4,32', cC: '78,22', cD: '238,00', cE: '33,60', cF: '0,00', cG: '193,38', cP: '38,00', cGP: '231,38', cM: '75%', cO: '–', cPP: '3,91',
     cobs: 'excedentes aproveitados e vendidos; 2 pagamentos em falta',
-    ...sg('sg6', 'Catarina', 'Catarina', '05/12'), ...sg('sg7', 'Florinda', 'Florinda', '11/12'),
+    ...sg('sg6', 'Serv. restaurante', 'Restaurante', '04/12'), ...sg('sg6c', 'Catarina', 'Catarina', '05/12'), ...sg('sg7', 'Florinda', 'Florinda', '11/12'),
     ...sg('sg8', 'R. Almeida', 'RAlmeida', '14/12'), ...sg('sg9', 'Catarina', 'Catarina', '14/12'),
   },
   ticks: ['cc0'],
   legend: [
-    ['b6', '8 · Almoços pedagógicos', '<b>Cor diferente</b>, assina a Catarina. Três preços: alunos 8 €, professores e familiares 12 €, externos 15 €. Recebido: 2 × 8 + 6 × 12 + 10 × 15 = <b>D = 238,00 €</b>. Faltam pagar <b>2 professores</b>: 24,00 € por receber. <b>Comparticipação da escola</b>: 2 × 7 + 8 × 3 = <b>P = 38,00 €</b>.'],
+    ['b6', '8 · Almoços pedagógicos', '<b>Cor diferente</b>. Preenche o <b>responsável pelo serviço de restaurante</b> e confirma a Catarina. Três preços: alunos 8 €, professores e familiares 12 €, externos 15 €. Recebido: 2 × 8 + 6 × 12 + 10 × 15 = <b>D = 238,00 €</b>. Faltam pagar <b>2 professores</b>: 24,00 € por receber. <b>Comparticipação da escola</b>: 2 × 7 + 8 × 3 = <b>P = 38,00 €</b>.'],
     ['b7', '9 · Receita do bar', '<b>Só a receita dos produtos desta guia</b>, não as restantes vendas do bar. A Florinda confirma a entrada dos 33,60 €: diferença 0.'],
     ['cA', 'A, H e A − H', 'Da receção (três faturas): 73,90 € para 73,07 € previstos, desvio de <b>+0,83 €</b>.'],
     ['cC', 'C = A + B', '73,90 + 4,32 = <b>78,22 €</b>: custo total de produção do almoço e da sopa.'],

@@ -102,7 +102,7 @@ verso = f'''<div class="page">
   {head("Guia de Transferência Interna", "Receitas, pagamentos e contas finais · VERSO", "N.º da guia", "num2")}
   <div class="vcols">
     <div class="vleft">
-      <div class="s alm" data-k="b6"><h3>8 · Almoços pedagógicos <small>e jantares · confirma a Catarina</small></h3>
+      <div class="s alm" data-k="b6"><h3>8 · Almoços pedagógicos <small>e jantares · preenche o responsável pelo serviço de restaurante · confirma a Catarina</small></h3>
         <table class="alt">
           <tr><th style="width:24%">Tipo de pessoa</th><th style="width:9%">Preço pago</th><th class="cph" style="width:11%">Comparticipação da escola<small>por pessoa</small></th><th style="width:9%">Inscritos</th><th style="width:9%">Pagaram</th><th style="width:9%">Faltam pagar</th><th style="width:14%">Valor recebido €<small>pagaram × preço</small></th><th class="cph" style="width:15%">Comparticipação €<small>inscritos × comparticipação</small></th></tr>
           <tr><td class="tl">Alunos</td><td class="pr">8,00 €</td><td class="cp">7,00 €</td><td data-k="al_a_i"></td><td data-k="al_a_p"></td><td data-k="al_a_f"></td><td data-k="al_a_v"></td><td class="cpv" data-k="al_a_c"></td></tr><tr><td class="tl">Professores e familiares <small>de alunos ou professores</small></td><td class="pr">12,00 €</td><td class="cp">3,00 €</td><td data-k="al_p_i"></td><td data-k="al_p_p"></td><td data-k="al_p_f"></td><td data-k="al_p_v"></td><td class="cpv" data-k="al_p_c"></td></tr><tr><td class="tl">Externos à escola</td><td class="pr">15,00 €</td><td class="cp">0,00 €</td><td data-k="al_e_i"></td><td data-k="al_e_p"></td><td data-k="al_e_f"></td><td data-k="al_e_v"></td><td class="cpv" data-k="al_e_c"></td></tr>
@@ -113,7 +113,7 @@ verso = f'''<div class="page">
           {row("Refeições servidas", "al_est")}{row("Valor por receber € <small>(faltam × preço)</small>", "al_rec", "w")}
           {row("Coffee break: fatura n.º / valor €", "cb_fat", "w")}
         </div>
-        {signl("sg6")}</div>
+        <div class="two-sign"><div><span class="lbl g">Responsável pelo serviço de restaurante</span>{signl("sg6")}</div><div><span class="lbl g">Catarina: confirmado</span>{signl("sg6c")}</div></div></div>
       <div class="s bar dn" data-k="b7"><h3>9 · Receita do bar: produção e aproveitamentos <small>produtos desta guia · confirma a Florinda</small></h3>
         <p>Refere-se <b>apenas aos produtos desta guia</b> (produção para o bar e aproveitamento de excedentes), e não às restantes vendas do bar. A Florinda é responsável pela gestão desta receita.</p>
         <div class="grid2">
