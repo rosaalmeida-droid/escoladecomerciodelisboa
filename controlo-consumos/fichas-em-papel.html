@@ -177,6 +177,16 @@ td.cons { font-size: 6.4pt; }
 .t span { margin-left: auto; }
 .t small { font-weight: normal; font-size: 6.8pt; }
 .s h3 small { font-weight: normal; font-size: 7.5pt; color: #5b7f8a; margin-left: 4px; }
+
+table.alt { margin-top: 6px; }
+table.alt th { background: #2e7d32; border-color: #2e7d32; font-size: 7.5pt; }
+table.alt td { height: 24px; background: #fff; font-size: 8.5pt; text-align: center; }
+table.alt td.tl { text-align: left; font-size: 8pt; color: #1d2a30; }
+table.alt td.tl small { color: #6b7b80; font-size: 6.5pt; }
+table.alt td.pr { color: #2e7d32; font-weight: bold; }
+table.alt tr.tt td { background: #d9ecd9; font-weight: bold; }
+table.alt td b { background: #2e7d32; color: #fff; border-radius: 3px; padding: 0 4px; float: left; }
+.s.alm .grid2 { margin: 8px 0 8px; gap: 8px 16px; }
 </style></head><body>
 <div class="page">
   <div class="top">
@@ -242,11 +252,14 @@ td.cons { font-size: 6.4pt; }
   <div class="vcols">
     <div class="vleft">
       <div class="s alm" data-k="b6"><h3>8 · Almoços pedagógicos <small>e jantares · confirma a Catarina</small></h3>
+        <table class="alt">
+          <tr><th style="width:31%">Tipo de pessoa</th><th style="width:11%">Preço</th><th style="width:13%">Inscritos</th><th style="width:13%">Pagaram</th><th style="width:13%">Faltam pagar</th><th style="width:19%">Valor recebido €<small>pagaram × preço</small></th></tr>
+          <tr><td class="tl">Alunos</td><td class="pr">8,00 €</td><td data-k="al_a_i"></td><td data-k="al_a_p"></td><td data-k="al_a_f"></td><td data-k="al_a_v"></td></tr><tr><td class="tl">Professores e familiares <small>de alunos ou professores</small></td><td class="pr">12,00 €</td><td data-k="al_p_i"></td><td data-k="al_p_p"></td><td data-k="al_p_f"></td><td data-k="al_p_v"></td></tr><tr><td class="tl">Externos à escola</td><td class="pr">15,00 €</td><td data-k="al_e_i"></td><td data-k="al_e_p"></td><td data-k="al_e_f"></td><td data-k="al_e_v"></td></tr>
+          <tr class="tt"><td class="tl">Total</td><td></td><td data-k="al_t_i"></td><td data-k="al_t_p"></td><td data-k="al_t_f"></td><td data-k="al_t_v"><b>D</b> </td></tr>
+        </table>
         <div class="grid2">
-          <div class="payl">Pessoas inscritas <i data-k="al_insc" class=""></i></div><div class="payl">Refeições servidas <i data-k="al_est" class=""></i></div>
-          <div class="payl">Pessoas que pagaram <i data-k="al_pag" class=""></i></div><div class="payl">Pessoas que faltam pagar <small>(inscritas − pagaram)</small> <i data-k="al_falt" class=""></i></div>
-          <div class="payl">Preço por pessoa € <i data-k="al_preco" class=""></i></div><div class="payl"><b>D</b> Valor recebido € <small>(pagaram × preço)</small> <i data-k="al_val" class="w"></i></div>
-          <div class="payl">Valor por receber € <small>(faltam × preço)</small> <i data-k="al_rec" class="w"></i></div><div class="payl">Coffee break: fatura n.º / valor € <i data-k="cb_fat" class="w"></i></div>
+          <div class="payl">Refeições servidas <i data-k="al_est" class=""></i></div><div class="payl">Valor por receber € <small>(faltam × preço)</small> <i data-k="al_rec" class="w"></i></div>
+          <div class="payl">Coffee break: fatura n.º / valor € <i data-k="cb_fat" class="w"></i></div>
         </div>
         <div class="line"><div data-k="sg6n">Nome</div><div data-k="sg6a">Assinatura</div><div class="sm" data-k="sg6d">Data</div></div></div>
       <div class="s bar dn" data-k="b7"><h3>9 · Receita do bar: produção e aproveitamentos <small>produtos desta guia · confirma a Florinda</small></h3>

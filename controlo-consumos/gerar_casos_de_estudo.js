@@ -10,7 +10,7 @@ const row = (i, vals, cons) => Object.fromEntries([...vals.slice(0, 3), cons || 
 const ap = (i, nome, q, un, custo) => ({ [`a${i}c0`]: nome, [`a${i}c1`]: q, [`a${i}c2`]: un, [`a${i}c4`]: custo });
 const rc = (i, f, vals) => Object.fromEntries([vals[0], f, ...vals.slice(1)].map((v, j) => [`r${i}c${j}`, v]).filter(([, v]) => v !== null && v !== ''));
 
-const COZ_STORY = 'No dia <b>4 de dezembro de 2026</b>, o <b>3.º ACP</b>, com a formadora <b>Rosa Almeida</b>, serviu o <b>almoço pedagógico de cozido à portuguesa</b> a <b>20 pessoas</b>, a 12,00 € cada (inscreveram-se 20, pagaram 18).';
+const COZ_STORY = 'No dia <b>4 de dezembro de 2026</b>, o <b>3.º ACP</b>, com a formadora <b>Rosa Almeida</b>, serviu o <b>almoço pedagógico de cozido à portuguesa</b> a <b>20 pessoas</b>, com três preços: 10 externos (15 €), 8 professores ou familiares (12 €) e 2 alunos (8 €). Pagaram 18; faltam 2 professores.';
 
 const PAGES = [
 { // ---------- COZIDO 1: receção ----------
@@ -84,21 +84,22 @@ const PAGES = [
   who: 'Catarina: bloco 8 · Florinda: bloco 9 · coordenação de cozinha e Catarina: bloco 10',
   fill: {
     num2: 'G-031',
-    al_insc: '20', al_est: '20', al_pag: '18', al_falt: '2', al_preco: '12,00', al_val: '216,00', al_rec: '24,00', cb_fat: '–',
+    al_a_i: '2', al_a_p: '2', al_a_f: '0', al_a_v: '16,00', al_p_i: '8', al_p_p: '6', al_p_f: '2', al_p_v: '72,00', al_e_i: '10', al_e_p: '10', al_e_f: '0', al_e_v: '150,00',
+    al_t_i: '20', al_t_p: '18', al_t_f: '2', al_t_v: '238,00', al_est: '20', al_rec: '24,00', cb_fat: '–',
     sb_real: '33,60', sb_ent: '33,60', sb_dif: '0,00', sb_mot: '–',
-    cH: '73,07', cA: '73,90', cAH: '+0,83', cB: '4,32', cC: '78,22', cD: '216,00', cE: '33,60', cF: '0,00', cG: '171,38', cO: '–', cPP: '3,91',
+    cH: '73,07', cA: '73,90', cAH: '+0,83', cB: '4,32', cC: '78,22', cD: '238,00', cE: '33,60', cF: '0,00', cG: '193,38', cO: '–', cPP: '3,91',
     cobs: 'excedentes aproveitados e vendidos; 2 pagamentos em falta',
     ...sg('sg6', 'Catarina', 'Catarina', '05/12'), ...sg('sg7', 'Florinda', 'Florinda', '11/12'),
     ...sg('sg8', 'R. Almeida', 'RAlmeida', '14/12'), ...sg('sg9', 'Catarina', 'Catarina', '14/12'),
   },
   ticks: ['cc0'],
   legend: [
-    ['b6', '8 · Almoços pedagógicos', '<b>Cor diferente</b>, assina a Catarina. 20 inscritas, 20 refeições servidas, 18 pagaram: <b>faltam pagar 2</b> (24,00 € por receber). Recebido: 18 × 12,00 € = <b>D = 216,00 €</b>.'],
+    ['b6', '8 · Almoços pedagógicos', '<b>Cor diferente</b>, assina a Catarina. Três preços: alunos 8 €, professores e familiares 12 €, externos 15 €. Recebido: 2 × 8 + 6 × 12 + 10 × 15 = <b>D = 238,00 €</b>. Faltam pagar <b>2 professores</b>: 24,00 € por receber.'],
     ['b7', '9 · Receita do bar', '<b>Só a receita dos produtos desta guia</b>, não as restantes vendas do bar. A Florinda confirma a entrada dos 33,60 €: diferença 0.'],
     ['cA', 'A, H e A − H', 'Da receção (três faturas): 73,90 € para 73,07 € previstos, desvio de <b>+0,83 €</b>.'],
     ['cC', 'C = A + B', '73,90 + 4,32 = <b>78,22 €</b>: custo total de produção do almoço e da sopa.'],
-    ['cE', 'D, E e F', 'Receitas: serviço 216,00 €, bar 33,60 €, nada transferido para outro evento.'],
-    ['cG', 'G = D + E + F − C', '216,00 + 33,60 + 0 − 78,22 = <b>171,38 €</b>. Sem a guia, os 33,60 € da sopa e os 4,32 € da compra não apareciam em lado nenhum.'],
+    ['cE', 'D, E e F', 'Receitas: serviço 238,00 €, bar 33,60 €, nada transferido para outro evento.'],
+    ['cG', 'G = D + E + F − C', '238,00 + 33,60 + 0 − 78,22 = <b>193,38 €</b>. Sem a guia, os 33,60 € da sopa e os 4,32 € da compra não apareciam em lado nenhum.'],
     ['cPP', 'Custo por refeição servida', '78,22 ÷ 20 refeições = <b>3,91 €</b>.'],
     ['b8', 'Conclusão e verificação', 'Assinala-se a conclusão (aqui, resultado positivo) e as observações. A coordenação de cozinha assina e a Catarina confirma.'],
   ],
@@ -131,7 +132,7 @@ const PAGES = [
     ['p0c12', 'Fecho', 'Quem recebe confirma as 30 taças. Não há preço praticado nem valor realizado.'],
     ['ap', 'Parte 2', 'As matérias-primas complementares contam como custo (B = 4,32 €), seja venda ou oferta.'],
     ['sg4', 'Quem recebe assina', 'Aqui é a organização do festival.'],
-    ['t_real', 'Nas contas finais', 'E = 0, por isso G = 216,00 − 78,22 = <b>137,78 €</b> (menos 33,60 € do que vendendo). A linha <b>O = 36,00 €</b> mostra o valor de oferta, sem entrar no resultado.'],
+    ['t_real', 'Nas contas finais', 'E = 0, por isso G = 238,00 − 78,22 = <b>159,78 €</b> (menos 33,60 € do que vendendo). A linha <b>O = 36,00 €</b> mostra o valor de oferta, sem entrar no resultado.'],
   ],
 },
 { // ---------- AULA PARA O BAR ----------

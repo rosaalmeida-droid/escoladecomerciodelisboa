@@ -176,3 +176,13 @@ td.cons { font-size: 6.4pt; }
 .t span { margin-left: auto; }
 .t small { font-weight: normal; font-size: 6.8pt; }
 .s h3 small { font-weight: normal; font-size: 7.5pt; color: #5b7f8a; margin-left: 4px; }
+
+table.alt { margin-top: 6px; }
+table.alt th { background: #2e7d32; border-color: #2e7d32; font-size: 7.5pt; }
+table.alt td { height: 24px; background: #fff; font-size: 8.5pt; text-align: center; }
+table.alt td.tl { text-align: left; font-size: 8pt; color: #1d2a30; }
+table.alt td.tl small { color: #6b7b80; font-size: 6.5pt; }
+table.alt td.pr { color: #2e7d32; font-weight: bold; }
+table.alt tr.tt td { background: #d9ecd9; font-weight: bold; }
+table.alt td b { background: #2e7d32; color: #fff; border-radius: 3px; padding: 0 4px; float: left; }
+.s.alm .grid2 { margin: 8px 0 8px; gap: 8px 16px; }

@@ -103,11 +103,14 @@ verso = f'''<div class="page">
   <div class="vcols">
     <div class="vleft">
       <div class="s alm" data-k="b6"><h3>8 · Almoços pedagógicos <small>e jantares · confirma a Catarina</small></h3>
+        <table class="alt">
+          <tr><th style="width:31%">Tipo de pessoa</th><th style="width:11%">Preço</th><th style="width:13%">Inscritos</th><th style="width:13%">Pagaram</th><th style="width:13%">Faltam pagar</th><th style="width:19%">Valor recebido €<small>pagaram × preço</small></th></tr>
+          <tr><td class="tl">Alunos</td><td class="pr">8,00 €</td><td data-k="al_a_i"></td><td data-k="al_a_p"></td><td data-k="al_a_f"></td><td data-k="al_a_v"></td></tr><tr><td class="tl">Professores e familiares <small>de alunos ou professores</small></td><td class="pr">12,00 €</td><td data-k="al_p_i"></td><td data-k="al_p_p"></td><td data-k="al_p_f"></td><td data-k="al_p_v"></td></tr><tr><td class="tl">Externos à escola</td><td class="pr">15,00 €</td><td data-k="al_e_i"></td><td data-k="al_e_p"></td><td data-k="al_e_f"></td><td data-k="al_e_v"></td></tr>
+          <tr class="tt"><td class="tl">Total</td><td></td><td data-k="al_t_i"></td><td data-k="al_t_p"></td><td data-k="al_t_f"></td><td data-k="al_t_v"><b>D</b> </td></tr>
+        </table>
         <div class="grid2">
-          {row("Pessoas inscritas", "al_insc")}{row("Refeições servidas", "al_est")}
-          {row("Pessoas que pagaram", "al_pag")}{row("Pessoas que faltam pagar <small>(inscritas − pagaram)</small>", "al_falt")}
-          {row("Preço por pessoa €", "al_preco")}{row("<b>D</b> Valor recebido € <small>(pagaram × preço)</small>", "al_val", "w")}
-          {row("Valor por receber € <small>(faltam × preço)</small>", "al_rec", "w")}{row("Coffee break: fatura n.º / valor €", "cb_fat", "w")}
+          {row("Refeições servidas", "al_est")}{row("Valor por receber € <small>(faltam × preço)</small>", "al_rec", "w")}
+          {row("Coffee break: fatura n.º / valor €", "cb_fat", "w")}
         </div>
         {signl("sg6")}</div>
       <div class="s bar dn" data-k="b7"><h3>9 · Receita do bar: produção e aproveitamentos <small>produtos desta guia · confirma a Florinda</small></h3>
