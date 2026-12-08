@@ -2,28 +2,21 @@ Resposta ao mail da Catarina de 7/12 (usar "Responder" na própria conversa)
 
 Olá Catarina,
 
-Li o teu mail com atenção e queria partilhar contigo uma proposta antes de a levar aos colegas.
+Li o teu mail e queria partilhar contigo uma proposta antes de a levar aos colegas.
 
-Tens toda a razão quanto às faturas e às requisições. Os valores não batem, e a verdade é que hoje não temos como explicar porquê. Entre o momento em que se pensa o menu de um almoço e o momento em que se vende no bar o que sobrou da produção, há um caminho inteiro que ninguém regista: as compras, a receção, a produção, o serviço, o que se congela, o que se regenera e o que segue para outro evento.
+Tens razão: as faturas não batem com as requisições. Não acredito que haja perdas. O que nos falta é ter uma melhor perceção do contexto em que acontecem os consumos da parte pedagógica da cozinha e do restaurante, desde a requisição até ao que se aproveita depois do serviço.
 
-Não acredito que haja perdas. Mas, se alguém nos perguntar, não temos forma de o provar. Foi a pensar nisso que montei este circuito, com o cuidado de o manter simples e de não o transformar em mais papelada.
+Por isso montei um circuito simples:
 
-Funciona assim:
+1. A Raquel confere as faturas com a requisição e regista as diferenças. A Florinda arquiva as faturas.
+2. Quando se produz para o bar ou se aproveitam excedentes, preenche-se uma guia de transferência, que o bar confirma.
+3. No verso da guia fazem-se as contas do almoço: o que se gastou, o que entrou e o resultado.
 
-1. O professor faz a requisição, como sempre, e fica logo com o custo previsto.
-2. A Raquel recebe as matérias-primas e confere cada fatura com a requisição. Se houver diferenças, fica escrito quais e porquê. Cada fatura (talho, frutaria, mercearia) fica identificada, e o que sobra das embalagens vai para o economato, sem pesar no almoço. Depois, a Florinda arquiva as faturas.
-3. Sempre que se produz para o bar ou se aproveitam excedentes, preenche-se uma guia de transferência: o que é, como foi conservado e desde quando, quantas doses e quanto vale. Assim temos também a certeza de que nada do que esteve exposto num buffet volta a ser vendido. Quem recebe confirma o que chegou e o que vendeu.
-4. No verso da guia fazem-se as contas: o que se gastou de facto, o que entrou com o almoço, o que se fez no bar e a parte que a escola comparticipa. No fim, olha-se para o food cost, que é o peso das matérias-primas nas receitas. Até 35% é o que se considera normal na restauração.
+Experimentei com o cozido do 3.º ACP, no dia 4. A requisição previa 73,07 € e as faturas deram 73,90 €. Entraram 262,00 € dos almoços e 33,60 € da sopa vendida no bar. Já com a comparticipação da escola, o resultado foi de 255,38 €.
 
-Cada pessoa fica com a sua parte e assina-a: o professor, pela saída da cozinha; a Cecília, pelo que chega ao bar e pelo que vende; o responsável pelo serviço de restaurante, pelos pagamentos dos almoços (alunos 8 €, professores e familiares 12 €, externos 15 €); a Florinda, pela receita do bar; e tu, pela confirmação final.
+A Raquel pode avançar na mesma com o balanço que lhe pediste. A minha sugestão é começarmos também com isto em janeiro, em todos os almoços, e irmos acertando pelo caminho.
 
-Para ver se funcionava, experimentei com o cozido à portuguesa que fiz com o 3.º ACP no dia 4. Foram 20 pessoas e pagaram todas, num total de 262,00 €. A requisição previa 73,07 € e as faturas deram 73,90 €, e agora sabemos de onde vem a diferença. Com o que sobrou da produção fez-se uma sopa, que foi congelada e mais tarde vendida no bar por 33,60 €. Contando com a comparticipação da escola e tirando todos os custos, o almoço deu 255,38 €, com um food cost de 23%. Sem isto, nada ficaria registado.
-
-A Raquel pode e deve avançar com o balanço que lhe pediste. Ainda assim, gostava de te propor que, a partir de janeiro, começássemos também a fazer este levantamento em todos os almoços, acertando pelo caminho o que for preciso. Acredito que nos vai ajudar a organizar o trabalho e a perceber muito melhor o que fazemos em termos de custos.
-
-Mais à frente, isto pode ligar-se diretamente à requisição do professor e às reservas e pagamentos dos almoços, o que tornaria tudo bem mais rápido. Mas, se concordares, para já conseguimos trabalhar assim.
-
-Envio-te as fichas, alguns exemplos já preenchidos e o Excel, que faz as contas sozinho. Ainda vou trabalhar isto com os colegas, por isso qualquer sugestão tua é muito bem-vinda.
+Envio-te as fichas, os exemplos e o Excel, que faz as contas sozinho.
 
 Podemos falar esta semana?
 
