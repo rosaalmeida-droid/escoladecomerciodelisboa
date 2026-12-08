@@ -79,14 +79,14 @@ rows = [
     ("Cabeçalho escuro", "Coluna a preencher. Cabeçalho cinzento-azulado: coluna automática."),
     (None, None),
     ("Circuito", None),
-    ("1. Atividades", "Registar a atividade antes de tudo, com um nome que não se repita (ex.: Almoço Cozido 04/12). Almoços pedagógicos: inscritos e pagamentos por tipo de pessoa, com três preços: alunos 8 €, professores e familiares de alunos ou professores 12 €, externos à escola 15 €, takeaway 10 €. A escola comparticipa a diferença para o preço de referência de 15 €: 7 € por aluno e 3 € por professor ou familiar (valores alteráveis na folha Equivalências Bar). A comparticipação entra nas contas finais (linha P). A folha calcula quem falta pagar, o valor recebido e o valor por receber. Coffee breaks: valor e n.º da fatura. Os pagamentos são registados pelo responsável pelo serviço de restaurante e confirmados pela Catarina."),
+    ("1. Atividades", "Registar a atividade antes de tudo, com um nome que não se repita (ex.: Almoço Cozido 04/12). Almoços pedagógicos: inscritos e pagamentos por tipo de pessoa, com quatro preços: alunos 8 €, professores e familiares de alunos ou professores 12 €, externos à escola 15 €, takeaway 10 €. O preço de referência é 15 €: a diferença é a margem que a escola oferece (7 € por aluno, 3 € por professor ou familiar, 5 € por takeaway; alterável na folha Equivalências Bar). Nas contas finais, G é o resultado de caixa (o dinheiro que entrou de facto), P é a margem oferecida pela escola e G + P é o resultado se tudo fosse cobrado a 15 €. A folha calcula quem falta pagar, o valor recebido e o valor por receber. Coffee breaks: valor e n.º da fatura. Os pagamentos são registados pelo responsável pelo serviço de restaurante e confirmados pela Catarina."),
     ("2. Produtos", "Catálogo com embalagem, conteúdo e preço. O custo por kg, L ou unidade é calculado. Atualizar o preço sempre que chega uma fatura nova."),
     ("3. Requisições", "O professor pede em kg, L ou un. A folha mostra as embalagens necessárias e o custo previsto (H). As compras indicam o N.º de encomenda."),
     ("4. Receção", "Quem recebe confere cada fatura com a requisição (pode haver várias faturas: talho, frutaria, mercearia…). Situação: Conforme, Falta, Excesso para economato, Não requisitado. O custo real (A) volta sozinho para a atividade. O remanescente das embalagens fica no economato e não é imputado à atividade."),
     ("5. Guia Transferência", "Parte 1 da guia: produção para o bar e aproveitamento de excedentes de produção, com estado, método de conservação e data. Destino: Bar, Outro evento ou Oferta (ex.: Festival das Sopas: a folha calcula o valor da oferta). No fecho, o bar regista doses recebidas, vendidas, preço praticado, pessoal e rejeitadas. A Florinda confirma a receita entregue pelo bar."),
     ("6. Guia - Complementares", "Parte 2 da mesma guia, só se aplicável: matérias-primas complementares, não incluídas na requisição, utilizadas na regeneração, transformação ou finalização das preparações aproveitadas (economato, arca, bar ou compra específica). Em compras, escrever o preço pago."),
     ("7. Saídas Economato", "Tudo o que sai do economato sem requisição e sem guia, pela cozinha ou pelo bar (o bar também regista, mesmo quando leva para um pedido da cozinha). Se a saída já está na parte 2 de uma guia, não repetir."),
-    ("Avaliação", "No fim, o Resumo calcula o food cost (custo das matérias-primas C ÷ receitas D + E + F + P, incluindo a comparticipação da escola) e avalia o resultado: Positivo forte (food cost até 35%, o normal na restauração), Positivo fraco (entre 35% e 100%), Negativo próximo do custo (entre 100% e 140%) e Muito negativo (acima de 140%). Os limites mudam-se na folha Equivalências Bar."),
+    ("Avaliação", "No fim, o Resumo calcula o food cost (custo das matérias-primas C ÷ receitas D + E + F + P, incluindo a margem oferecida pela escola) e avalia o resultado: Positivo forte (food cost até 35%, o normal na restauração), Positivo fraco (entre 35% e 100%), Negativo próximo do custo (entre 100% e 140%) e Muito negativo (acima de 140%). Os limites mudam-se na folha Equivalências Bar."),
     ("8. Resumo por Atividade", "Contas finais com as mesmas letras da guia em papel: H requisição prevista · A custo real das matérias-primas requisitadas (todas as faturas) · B matérias-primas complementares · C = A + B custo total de produção · D receita do serviço · E receita do bar · F transferido para outros eventos · G = D + E + F - C resultado · O valor de oferta (informativo) · custo por refeição servida."),
     ("9. Cenários", "Antes de decidir o aproveitamento dos excedentes: compara sopa, feijoada, as duas, ou oferta. Basta mudar as células amarelas."),
     ("10. Inventário Economato", "Contagem mensal de todos os produtos e quantidades, feita pela pessoa do apoio à cozinha (pode ser em aula técnica). Assinala o que está a acabar o prazo."),
@@ -135,13 +135,13 @@ eq["B1"].comment = Comment("Preços propostos, a aprovar pela direção. Alterar
 eq.column_dimensions["A"].width = 22; eq.column_dimensions["B"].width = 16; eq.column_dimensions["C"].width = 48
 eq.row_dimensions[1].height = 32; eq.freeze_panes = "A2"
 eq["E1"] = "Preços propostos, a aprovar pela direção."; fmt_cell(eq["E1"], color="C00000", bold=True)
-eq["E3"] = "Almoços pedagógicos"; eq["F3"] = "Preço pago por pessoa (€)"; eq["G3"] = "Comparticipação da escola (€)"; eq["H3"] = "Preço de referência (€)"
+eq["E3"] = "Almoços pedagógicos"; eq["F3"] = "Preço pago por pessoa (€)"; eq["G3"] = "Margem oferecida pela escola (€) = referência − preço pago"; eq["H3"] = "Preço de referência (€)"
 for c in (eq["E3"], eq["F3"], eq["G3"], eq["H3"]):
     fmt_cell(c, bold=True, color=WHITE, fill="2E7D32", align="center", wrap=True); c.border = BOX
-for i, (t, v, cp) in enumerate((("Alunos", 8.0, 7.0), ("Professores e familiares de alunos ou professores", 12.0, 3.0), ("Externos à escola", 15.0, 0.0), ("Takeaway", 10.0, 0.0)), start=4):
-    a_, b_, c_ = eq.cell(row=i, column=5, value=t), eq.cell(row=i, column=6, value=v), eq.cell(row=i, column=7, value=cp)
-    d_ = eq.cell(row=i, column=8, value=f"=F{i}+G{i}")
-    fmt_cell(a_, wrap=True); fmt_cell(b_, fill=INPUT, num=EUR); fmt_cell(c_, fill=INPUT, num=EUR); fmt_cell(d_, num=EUR)
+for i, (t, v) in enumerate((("Alunos", 8.0), ("Professores e familiares de alunos ou professores", 12.0), ("Externos à escola", 15.0), ("Takeaway", 10.0)), start=4):
+    a_, b_, c_ = eq.cell(row=i, column=5, value=t), eq.cell(row=i, column=6, value=v), eq.cell(row=i, column=7, value=f"=MAX(0,H{i}-F{i})")
+    d_ = eq.cell(row=i, column=8, value=15.0)
+    fmt_cell(a_, wrap=True); fmt_cell(b_, fill=INPUT, num=EUR); fmt_cell(c_, num=EUR); fmt_cell(d_, fill=INPUT, num=EUR)
     for x in (a_, b_, c_, d_): x.border = BOX
 eq.column_dimensions["E"].width = 34; eq.column_dimensions["F"].width = 14; eq.column_dimensions["G"].width = 15; eq.column_dimensions["H"].width = 13; eq.row_dimensions[3].height = 30;
 eq["E9"] = "Avaliação do resultado final (G + P)"; eq["F9"] = "Valor"
@@ -186,7 +186,7 @@ at = sheet("Atividades", [
     ("Valor previsto (inscritos) (€)", 11, "calc", EUR, ag('=IF({p_prev}{r}="","",' + soma4("i_al", "i_pf", "i_ex", "i_tk") + ')'), "Inscritos de cada tipo × preço."),
     ("Valor recebido (€)", 11, "calc", EUR, ag('=IF({p_pag}{r}="","",' + soma4("pag_al", "pag_pf", "pag_ex", "pag_tk") + ')'), "Pagaram de cada tipo × preço."),
     ("Valor por receber (€)", 11, "calc", EUR, ag('=IF({v_prev}{r}="","",MAX(0,{v_prev}{r}-N({recebido}{r})))'), "Valor previsto - valor recebido."),
-    ("Comparticipação da escola (€)", 12, "calc", EUR, ag('=IF({p_prev}{r}="","",N({i_al}{r})*' + CA + '+N({i_pf}{r})*' + CP + '+N({i_ex}{r})*' + CE + '+N({i_tk}{r})*' + CK + ')'), "Parte do preço de referência suportada pela escola: alunos 7 €, professores e familiares 3 € por refeição (folha Equivalências Bar)."),
+    ("Margem oferecida pela escola (€)", 12, "calc", EUR, ag('=IF({p_prev}{r}="","",N({i_al}{r})*' + CA + '+N({i_pf}{r})*' + CP + '+N({i_ex}{r})*' + CE + '+N({i_tk}{r})*' + CK + ')'), "Margem que a escola oferece: diferença entre o preço de referência (15 €) e o preço pago. Alunos 7 €, professores e familiares 3 €, takeaway 5 € (folha Equivalências Bar)."),
     ("Valor faturado (€)", 11, "in", EUR, None, "Coffee breaks e serviços por orçamento: valor da fatura. Nestes casos não se contam pessoas."),
     ("N.º fatura / orçamento", 13, "in", "@", None, None),
     ("Receita do serviço (€)", 12, "calc", EUR, ag('=IF({atv}{r}="","",IF({faturado}{r}<>"",{faturado}{r},N({recebido}{r})))'), "Valor faturado, ou valor recebido dos almoços."),
@@ -534,9 +534,9 @@ res_cols = [
     ("O · Valor de oferta (informativo) (€)", 12, EUR, '=IF(A{r}="","",SUMIFS(' + gcol("oferta_valor") + ',' + gcol("orig") + ',A{r}))'),
     ("Doses rejeitadas", 9, INT, '=IF(A{r}="","",SUMIFS(' + gcol("rejeit") + ',' + gcol("orig") + ',A{r}))'),
     ("D · Receita do serviço (€)", 12, EUR, '=IF(A{r}="","",N(' + atc("receita") + '))'),
-    ("G = D + E + F - C · Resultado (€)", 13, EUR, rg('=IF(A{r}="","",{receita}{r}+{realiz}{r}+{cedido}{r}-{custo}{r})')),
-    ("P · Comparticipação da escola (€)", 12, EUR, '=IF(A{r}="","",N(' + atc("compart") + '))'),
-    ("G + P · Resultado com comparticipação da escola (€)", 13, EUR, rg('=IF(A{r}="","",{resultado}{r}+{compart}{r})')),
+    ("G = D + E + F - C · Resultado de caixa (€)", 13, EUR, rg('=IF(A{r}="","",{receita}{r}+{realiz}{r}+{cedido}{r}-{custo}{r})')),
+    ("P · Margem oferecida pela escola (€)", 12, EUR, '=IF(A{r}="","",N(' + atc("compart") + '))'),
+    ("G + P · Resultado ao preço de referência, 15 € (€)", 13, EUR, rg('=IF(A{r}="","",{resultado}{r}+{compart}{r})')),
     ("Receitas totais D + E + F + P (€)", 12, EUR, rg('=IF(A{r}="","",{receita}{r}+{realiz}{r}+{cedido}{r}+{compart}{r})')),
     ("Food cost = C ÷ receitas", 10, PCT, rg('=IF(OR(A{r}="",{receitas}{r}=0),"",{custo}{r}/{receitas}{r})')),
     ("Margem = (G + P) ÷ receitas", 10, PCT, rg('=IF(OR(A{r}="",{receitas}{r}=0),"",{res_comp}{r}/{receitas}{r})')),
