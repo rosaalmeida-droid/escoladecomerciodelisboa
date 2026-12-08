@@ -364,7 +364,7 @@ rc = sheet("Receção", [
     ("Situação", 19, "calc", None, '=IF(OR(I{r}="",N{r}=""),"",IF(N{r}=0,"Não requisitado",IF(O{r}=0,"Conforme",IF(O{r}<0,"Falta","Excesso p/ economato"))))', None),
     ("Valor do excesso p/ economato (€)", 12, "calc", EUR, '=IF(OR(O{r}="",I{r}="",I{r}=0),"",IF(O{r}>0,O{r}*J{r}/I{r},0))', "Fica em stock e não é imputado à atividade."),
     ("Estado da mercadoria", 13, "in", None, None, None),
-    ("Recebido por", 16, "in", None, None, "Receção das matérias-primas: Raquel Ratado. As faturas são arquivadas pela Florinda."),
+    ("Recebido por", 16, "in", None, None, "Receção das matérias-primas: Raquel Ratados. As faturas são arquivadas pela Florinda."),
     ("Observações", 28, "in", None, None, None),
 ])
 dv_list(rc, LP, "E"); dv_list(rc, '"Conforme,Não conforme"', "R")

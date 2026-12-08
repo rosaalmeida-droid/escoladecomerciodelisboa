@@ -208,9 +208,23 @@ table.alt td.pr, table.alt td.cp { white-space: nowrap; font-size: 8pt; } table.
 .contas td.src, .contas tr.sub2 td.src, .contas tr.tot.g td.src { font-size: 8pt; color: #5b6b70; }
 .contas td.L, .contas tr.sub2 td.L, .contas tr.tot.g td.L { font-size: 9pt; color: #fff; }
 .contas tr.sub2 td { font-style: normal; }
-.contas td, .contas tr.sub2 td { height: 28px; }
+.contas td, .contas tr.sub2 td { height: 23px; padding-top: 1px; padding-bottom: 1px; }
 /* Contas finais: bloco ao preço de referência, a cor de laranja, no fim */
 .contas tr.refh td { background: #b5651d; color: #fff; font-weight: bold; font-size: 8.5pt; height: 22px; text-align: left; }
 .contas tr.ref td { background: #fbeee0; }
 .contas tr.ref.tot td { background: #f6d9b8; }
 .contas tr.ref td.L { background: #b5651d; color: #fff; }
+/* Verso: o bloco 10 tem de caber na página A4 */
+.contas td, .contas tr.sub2 td { height: 17px; padding-top: 0; padding-bottom: 0; line-height: 1.12; font-size: 7.8pt; }
+.contas td.src, .contas tr.sub2 td.src, .contas tr.tot.g td.src { font-size: 7.2pt; }
+.contas td.L, .contas tr.sub2 td.L, .contas tr.tot.g td.L { font-size: 8pt; }
+.contas tr.refh td { height: 17px; font-size: 8pt; }
+.s.ct .conc { margin-top: 4px; }
+.s.ct .two-sign { padding-top: 4px; }
+.vleft .grid2, .s.alm .grid2 { gap: 5px 16px; margin: 5px 0 6px; }
+.vleft table.alt td { height: 19px; }
+.vleft .s h3 small { display: block; margin-left: 0; }
+.vleft .s.bar h3 small { display: inline; }
+.vleft .s .two-sign { padding-top: 4px; }
+.vleft .s.bar > p { margin: 2px 0; line-height: 1.25; }
+.vleft .s .refp { margin-top: 2px; }

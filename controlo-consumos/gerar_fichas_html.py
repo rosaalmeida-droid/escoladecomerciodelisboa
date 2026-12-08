@@ -115,7 +115,7 @@ verso = f'''<div class="page">
           {row("<b class=\"dl\">D</b> Total com os pagamentos todos efetuados € <small>(recebido + por receber)</small>", "al_D", "w")}
         </div>
         <div class="two-sign"><div><span class="lbl g">Dinheiro recebido (Rosário)</span>{signl("sg6")}</div><div><span class="lbl g">Valores confirmados (Rosa Bule)</span>{signl("sg6c")}</div></div></div>
-      <div class="s bar dn" data-k="b7"><h3>9 · Receita do bar: produção e aproveitamentos <small>produtos desta guia · confirma a Florinda</small></h3>
+      <div class="s bar dn" data-k="b7"><h3>9 · Receita do bar <small>produção e aproveitamentos desta guia · confirma a Florinda</small></h3>
         <p>Refere-se <b>apenas aos produtos desta guia</b> (produção para o bar e aproveitamento de excedentes), e não às restantes vendas do bar. A Florinda é responsável pela gestão desta receita.</p>
         <div class="grid2">
           {row("<b>E</b> Valor realizado € <small>(total da frente)</small>", "sb_real", "w")}{row("Valor entregue pelo bar €", "sb_ent", "w")}
@@ -174,7 +174,7 @@ recepcao = f'''<div class="page">
     <tr class="totr"><td>Totais</td><td></td><td></td><td></td><td data-k="rt_H"><em>H</em></td><td data-k="rt_fat"></td><td data-k="rt_dif" class="calc"></td><td data-k="rt_eco"></td><td colspan="2" data-k="rt_A"><em>A</em> = faturado − economato: </td></tr>
   </table>
   <div class="sign">
-    <div class="s" data-k="sgr1"><h3>Receção das matérias-primas <small>Raquel Ratado</small></h3><p>Contei as quantidades e conferi com a requisição e as faturas.</p>{signl("sgr1")}</div>
+    <div class="s" data-k="sgr1"><h3>Receção das matérias-primas <small>Raquel Ratados</small></h3><p>Contei as quantidades e conferi com a requisição e as faturas.</p>{signl("sgr1")}</div>
     <div class="s" data-k="sgr2"><h3>Responsável pelas compras</h3><p>Verificado contra a nota de encomenda.</p>{signl("sgr2")}</div>
     <div class="s" data-k="sgr3"><h3>Arquivo das faturas <small>Florinda</small></h3><p>Faturas recebidas e arquivadas com este registo.</p>{signl("sgr3")}</div>
   </div>

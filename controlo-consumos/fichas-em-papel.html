@@ -209,12 +209,26 @@ table.alt td.pr, table.alt td.cp { white-space: nowrap; font-size: 8pt; } table.
 .contas td.src, .contas tr.sub2 td.src, .contas tr.tot.g td.src { font-size: 8pt; color: #5b6b70; }
 .contas td.L, .contas tr.sub2 td.L, .contas tr.tot.g td.L { font-size: 9pt; color: #fff; }
 .contas tr.sub2 td { font-style: normal; }
-.contas td, .contas tr.sub2 td { height: 28px; }
+.contas td, .contas tr.sub2 td { height: 23px; padding-top: 1px; padding-bottom: 1px; }
 /* Contas finais: bloco ao preço de referência, a cor de laranja, no fim */
 .contas tr.refh td { background: #b5651d; color: #fff; font-weight: bold; font-size: 8.5pt; height: 22px; text-align: left; }
 .contas tr.ref td { background: #fbeee0; }
 .contas tr.ref.tot td { background: #f6d9b8; }
 .contas tr.ref td.L { background: #b5651d; color: #fff; }
+/* Verso: o bloco 10 tem de caber na página A4 */
+.contas td, .contas tr.sub2 td { height: 17px; padding-top: 0; padding-bottom: 0; line-height: 1.12; font-size: 7.8pt; }
+.contas td.src, .contas tr.sub2 td.src, .contas tr.tot.g td.src { font-size: 7.2pt; }
+.contas td.L, .contas tr.sub2 td.L, .contas tr.tot.g td.L { font-size: 8pt; }
+.contas tr.refh td { height: 17px; font-size: 8pt; }
+.s.ct .conc { margin-top: 4px; }
+.s.ct .two-sign { padding-top: 4px; }
+.vleft .grid2, .s.alm .grid2 { gap: 5px 16px; margin: 5px 0 6px; }
+.vleft table.alt td { height: 19px; }
+.vleft .s h3 small { display: block; margin-left: 0; }
+.vleft .s.bar h3 small { display: inline; }
+.vleft .s .two-sign { padding-top: 4px; }
+.vleft .s.bar > p { margin: 2px 0; line-height: 1.25; }
+.vleft .s .refp { margin-top: 2px; }
 </style></head><body>
 <div class="page">
   <div class="top">
@@ -292,7 +306,7 @@ table.alt td.pr, table.alt td.cp { white-space: nowrap; font-size: 8pt; } table.
           <div class="payl"><b class="dl">D</b> Total com os pagamentos todos efetuados € <small>(recebido + por receber)</small> <i data-k="al_D" class="w"></i></div>
         </div>
         <div class="two-sign"><div><span class="lbl g">Dinheiro recebido (Rosário)</span><div class="line"><div data-k="sg6n">Nome</div><div data-k="sg6a">Assinatura</div><div class="sm" data-k="sg6d">Data</div></div></div><div><span class="lbl g">Valores confirmados (Rosa Bule)</span><div class="line"><div data-k="sg6cn">Nome</div><div data-k="sg6ca">Assinatura</div><div class="sm" data-k="sg6cd">Data</div></div></div></div></div>
-      <div class="s bar dn" data-k="b7"><h3>9 · Receita do bar: produção e aproveitamentos <small>produtos desta guia · confirma a Florinda</small></h3>
+      <div class="s bar dn" data-k="b7"><h3>9 · Receita do bar <small>produção e aproveitamentos desta guia · confirma a Florinda</small></h3>
         <p>Refere-se <b>apenas aos produtos desta guia</b> (produção para o bar e aproveitamento de excedentes), e não às restantes vendas do bar. A Florinda é responsável pela gestão desta receita.</p>
         <div class="grid2">
           <div class="payl"><b>E</b> Valor realizado € <small>(total da frente)</small> <i data-k="sb_real" class="w"></i></div><div class="payl">Valor entregue pelo bar € <i data-k="sb_ent" class="w"></i></div>
@@ -352,7 +366,7 @@ table.alt td.pr, table.alt td.cp { white-space: nowrap; font-size: 8pt; } table.
     <tr class="totr"><td>Totais</td><td></td><td></td><td></td><td data-k="rt_H"><em>H</em></td><td data-k="rt_fat"></td><td data-k="rt_dif" class="calc"></td><td data-k="rt_eco"></td><td colspan="2" data-k="rt_A"><em>A</em> = faturado − economato: </td></tr>
   </table>
   <div class="sign">
-    <div class="s" data-k="sgr1"><h3>Receção das matérias-primas <small>Raquel Ratado</small></h3><p>Contei as quantidades e conferi com a requisição e as faturas.</p><div class="line"><div data-k="sgr1n">Nome</div><div data-k="sgr1a">Assinatura</div><div class="sm" data-k="sgr1d">Data</div></div></div>
+    <div class="s" data-k="sgr1"><h3>Receção das matérias-primas <small>Raquel Ratados</small></h3><p>Contei as quantidades e conferi com a requisição e as faturas.</p><div class="line"><div data-k="sgr1n">Nome</div><div data-k="sgr1a">Assinatura</div><div class="sm" data-k="sgr1d">Data</div></div></div>
     <div class="s" data-k="sgr2"><h3>Responsável pelas compras</h3><p>Verificado contra a nota de encomenda.</p><div class="line"><div data-k="sgr2n">Nome</div><div data-k="sgr2a">Assinatura</div><div class="sm" data-k="sgr2d">Data</div></div></div>
     <div class="s" data-k="sgr3"><h3>Arquivo das faturas <small>Florinda</small></h3><p>Faturas recebidas e arquivadas com este registo.</p><div class="line"><div data-k="sgr3n">Nome</div><div data-k="sgr3a">Assinatura</div><div class="sm" data-k="sgr3d">Data</div></div></div>
   </div>
