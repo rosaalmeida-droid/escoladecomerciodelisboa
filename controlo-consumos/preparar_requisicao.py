@@ -161,7 +161,7 @@ campo("f3", "Fornecedor F3", "Mercearia", entrada=True)
 r += 1
 secao("Reservas (do Google Sheet de reservas) e previsão do almoço")
 PRECOS = [("al", "Alunos", 8, 15), ("pf", "Internos (professores e colaboradores), convidados e familiares", 12, 15),
-          ("ex", "Externos à escola", 15, 15), ("tk", "Takeaway (+ 0,20 € por caixa)", 8, 8)]
+          ("ex", "Externos à escola", 15, 15), ("tk", "Takeaway (+ 0,20 € por caixa)", 8, 11)]
 RESERVAS = {"al": 3, "pf": 14, "ex": 0, "tk": 6}
 h = da.cell(row=r, column=1, value="Tipo de pessoa")
 h2 = da.cell(row=r, column=2, value="Reservas")
@@ -179,7 +179,7 @@ campo("insc", "Pessoas inscritas", f"={inscr}", "0")
 d_prev = "+".join(f'{D["i_" + k]}*{D["p_" + k]}' for k, *_ in PRECOS) + "+" + D["caixas"]
 p_prev = "+".join(f'{D["i_" + k]}*{D["ref_" + k] - D["p_" + k]}' for k, *_ in PRECOS)
 campo("Dprev", "D previsto · receita com os pagamentos todos efetuados (€)", f"={d_prev}", EUR)
-campo("Pprev", "P previsto · margem oferecida pela escola (€)", f"={p_prev}", EUR, nota="Preço de referência (15 €) − preço pago. O takeaway não tem margem.")
+campo("Pprev", "P previsto · margem oferecida pela escola (€)", f"={p_prev}", EUR, nota="Preço de referência − preço pago: 15 € para as refeições, 11 € para o takeaway (sem bebidas).")
 campo("Gprev", "Excedente previsto do almoço = D − H (€)", f'={D["Dprev"]}-{D["H"]}', EUR, nota="Sem bar nem transferências: só o almoço.")
 campo("FCprev", "Food cost previsto = H ÷ (D + P)", f'=IF({D["Dprev"]}+{D["Pprev"]}=0,"",{D["H"]}/({D["Dprev"]}+{D["Pprev"]}))', PCT,
       nota="Positivo forte até 35% · Positivo 35–50% · Positivo fraco 50–100%.")
