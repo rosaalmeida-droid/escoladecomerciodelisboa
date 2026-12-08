@@ -55,6 +55,11 @@ tr.ex td { color: #8a9a9f; font-style: italic; font-size: 7.8pt; }
 .aprow table td { height: 19px; }
 .eq3 { font-size: 7pt; white-space: nowrap; }
 .step small b { color: #1F4E5F; }
+.eqg { font-size: 6.6pt; padding: 2px 3px; }
+.eqg { display: table-cell; }
+.eqg span { display: inline-block; width: 49%; white-space: nowrap; line-height: 1.4; }
+.eqg span span { display: inline-block; width: 7px; height: 7px; }
+td.eq { font-size: 6.8pt; }
 </style></head><body>
 
 <!-- ============ GUIA DE TRANSFERÊNCIA INTERNA ============ -->
@@ -75,29 +80,34 @@ tr.ex td { color: #8a9a9f; font-style: italic; font-size: 7.8pt; }
     <div class="f w2"><b>Professor / responsável</b></div>
   </div>
 
-  <div class="step"><i>1</i><strong>Produtos que vão para o bar</strong><small>a cozinha preenche ao entregar</small></div>
+  <div class="step"><i>1</i><strong>Produtos que vão para o bar</strong><small>a cozinha preenche ao entregar; o bar completa as colunas laranja no fecho</small></div>
   <table>
+    <tr><th colspan="10" style="background:#e6eef0;color:#1F4E5F;text-align:left;padding:3px 6px;font-size:7.5pt">COZINHA · preenche ao entregar</th>
+        <th colspan="6" class="bar" style="text-align:left;padding:3px 6px;font-size:7.5pt">BAR · preenche no fecho</th></tr>
     <tr>
-      <th style="width:13%">Produto / preparação</th>
-      <th style="width:10%">Forma de consumo<small>como vai ser servido</small></th>
-      <th style="width:9%">Estado do produto<small>assinalar um</small></th>
-      <th style="width:15%">Equivalência<small>assinalar uma</small></th>
-      <th style="width:6%">Peso total<small>kg</small></th>
-      <th style="width:6%">Capitação<small>g por dose</small></th>
-      <th class="calc" style="width:6%">Doses previstas<small>peso ÷ capitação</small></th>
-      <th class="calc" style="width:6%">Preço por dose<small>€ (tabela)</small></th>
-      <th class="calc" style="width:7%">Valor previsto<small>doses × preço</small></th>
-      <th style="width:7%">Consumir até<small>dia e hora</small></th>
-      <th class="bar" style="width:5%">Vendidas<small>fecho do bar</small></th>
-      <th class="bar" style="width:5%">Pessoal</th>
-      <th class="bar" style="width:5%">Rejeitadas<small>e motivo</small></th>
+      <th style="width:11%">Produto / preparação</th>
+      <th style="width:8.5%">Forma de consumo<small>como vai ser servido</small></th>
+      <th style="width:8%">Estado do produto<small>assinalar um</small></th>
+      <th style="width:13%">Equivalência<small>assinalar uma</small></th>
+      <th style="width:4.5%">Peso total<small>kg</small></th>
+      <th style="width:4.5%">Capitação<small>g/dose</small></th>
+      <th class="calc" style="width:4.5%">Doses previstas</th>
+      <th class="calc" style="width:5%">Preço tabela<small>€/dose</small></th>
+      <th class="calc" style="width:5.5%">Valor previsto<small>€</small></th>
+      <th style="width:6%">Consumir até<small>dia e hora</small></th>
+      <th class="bar" style="width:4.5%">Doses recebidas</th>
+      <th class="bar" style="width:4.5%">Doses vendidas</th>
+      <th class="bar" style="width:5%">Preço praticado<small>€/dose</small></th>
+      <th class="bar" style="width:4%">Pessoal<small>doses</small></th>
+      <th class="bar" style="width:6%">Rejeitadas<small>doses e motivo</small></th>
+      <th class="bar" style="width:5.5%">Valor realizado<small>vendidas × preço</small></th>
     </tr>
     <tr class="ex"><td>Ex.: Bacalhau com natas</td><td>Prato quente reaquecido</td><td class="eq"><span><span class="box" style="background:#8a9a9f"></span>Congelado</span></td>
-      <td class="eq"><span><span class="box" style="background:#8a9a9f"></span>Refeição de bar</span></td><td>3,2</td><td>320</td><td class="calc">10</td><td class="calc">3,50 €</td><td class="calc">35,00 €</td><td>19/12 15h</td><td class="bar">8</td><td class="bar">0</td><td class="bar">2 prazo</td></tr>
-    <tr><td></td><td></td><td class="eq"><span><span class="box"></span>Fresco</span><br><span><span class="box"></span>Confecionado</span><br><span><span class="box"></span>Congelado</span></td><td class="eq"><span><span class="box"></span>Refeição</span><span><span class="box"></span>Prato</span><span><span class="box"></span>Sopa</span><br><span><span class="box"></span>Sandes/Salgado</span><span><span class="box"></span>Sobremesa</span><br><span><span class="box"></span>Bolo/Fatia</span><span><span class="box"></span>Snack</span><span><span class="box"></span>Bebida</span></td><td></td><td></td><td class="calc"></td><td class="calc"></td><td class="calc"></td><td></td><td class="bar"></td><td class="bar"></td><td class="bar"></td></tr>
-    <tr><td></td><td></td><td class="eq"><span><span class="box"></span>Fresco</span><br><span><span class="box"></span>Confecionado</span><br><span><span class="box"></span>Congelado</span></td><td class="eq"><span><span class="box"></span>Refeição</span><span><span class="box"></span>Prato</span><span><span class="box"></span>Sopa</span><br><span><span class="box"></span>Sandes/Salgado</span><span><span class="box"></span>Sobremesa</span><br><span><span class="box"></span>Bolo/Fatia</span><span><span class="box"></span>Snack</span><span><span class="box"></span>Bebida</span></td><td></td><td></td><td class="calc"></td><td class="calc"></td><td class="calc"></td><td></td><td class="bar"></td><td class="bar"></td><td class="bar"></td></tr>
-    <tr><td></td><td></td><td class="eq"><span><span class="box"></span>Fresco</span><br><span><span class="box"></span>Confecionado</span><br><span><span class="box"></span>Congelado</span></td><td class="eq"><span><span class="box"></span>Refeição</span><span><span class="box"></span>Prato</span><span><span class="box"></span>Sopa</span><br><span><span class="box"></span>Sandes/Salgado</span><span><span class="box"></span>Sobremesa</span><br><span><span class="box"></span>Bolo/Fatia</span><span><span class="box"></span>Snack</span><span><span class="box"></span>Bebida</span></td><td></td><td></td><td class="calc"></td><td class="calc"></td><td class="calc"></td><td></td><td class="bar"></td><td class="bar"></td><td class="bar"></td></tr>
-    <tr><td></td><td></td><td class="eq"><span><span class="box"></span>Fresco</span><br><span><span class="box"></span>Confecionado</span><br><span><span class="box"></span>Congelado</span></td><td class="eq"><span><span class="box"></span>Refeição</span><span><span class="box"></span>Prato</span><span><span class="box"></span>Sopa</span><br><span><span class="box"></span>Sandes/Salgado</span><span><span class="box"></span>Sobremesa</span><br><span><span class="box"></span>Bolo/Fatia</span><span><span class="box"></span>Snack</span><span><span class="box"></span>Bebida</span></td><td></td><td></td><td class="calc"></td><td class="calc"></td><td class="calc"></td><td></td><td class="bar"></td><td class="bar"></td><td class="bar"></td></tr>
+      <td class="eq"><span><span class="box" style="background:#8a9a9f"></span>Refeição de bar</span></td><td>3,2</td><td>320</td><td class="calc">10</td><td class="calc">3,50 €</td><td class="calc">35,00 €</td><td>19/12 15h</td><td class="bar">10</td><td class="bar">8</td><td class="bar">3,50 €</td><td class="bar">0</td><td class="bar">2 prazo</td><td class="bar">28,00 €</td></tr>
+    <tr><td></td><td></td><td class="eq"><span><span class="box"></span>Fresco</span><br><span><span class="box"></span>Confecionado</span><br><span><span class="box"></span>Congelado</span></td><td class="eqg"><span><span class="box"></span>Refeição</span><span><span class="box"></span>Prato</span><span><span class="box"></span>Sopa</span><span><span class="box"></span>Sandes/Salg.</span><span><span class="box"></span>Sobremesa</span><span><span class="box"></span>Bolo/Fatia</span><span><span class="box"></span>Snack</span><span><span class="box"></span>Bebida</span></td><td></td><td></td><td class="calc"></td><td class="calc"></td><td class="calc"></td><td></td><td class="bar"></td><td class="bar"></td><td class="bar"></td><td class="bar"></td><td class="bar"></td><td class="bar"></td></tr>
+    <tr><td></td><td></td><td class="eq"><span><span class="box"></span>Fresco</span><br><span><span class="box"></span>Confecionado</span><br><span><span class="box"></span>Congelado</span></td><td class="eqg"><span><span class="box"></span>Refeição</span><span><span class="box"></span>Prato</span><span><span class="box"></span>Sopa</span><span><span class="box"></span>Sandes/Salg.</span><span><span class="box"></span>Sobremesa</span><span><span class="box"></span>Bolo/Fatia</span><span><span class="box"></span>Snack</span><span><span class="box"></span>Bebida</span></td><td></td><td></td><td class="calc"></td><td class="calc"></td><td class="calc"></td><td></td><td class="bar"></td><td class="bar"></td><td class="bar"></td><td class="bar"></td><td class="bar"></td><td class="bar"></td></tr>
+    <tr><td></td><td></td><td class="eq"><span><span class="box"></span>Fresco</span><br><span><span class="box"></span>Confecionado</span><br><span><span class="box"></span>Congelado</span></td><td class="eqg"><span><span class="box"></span>Refeição</span><span><span class="box"></span>Prato</span><span><span class="box"></span>Sopa</span><span><span class="box"></span>Sandes/Salg.</span><span><span class="box"></span>Sobremesa</span><span><span class="box"></span>Bolo/Fatia</span><span><span class="box"></span>Snack</span><span><span class="box"></span>Bebida</span></td><td></td><td></td><td class="calc"></td><td class="calc"></td><td class="calc"></td><td></td><td class="bar"></td><td class="bar"></td><td class="bar"></td><td class="bar"></td><td class="bar"></td><td class="bar"></td></tr>
+    <tr><td></td><td></td><td class="eq"><span><span class="box"></span>Fresco</span><br><span><span class="box"></span>Confecionado</span><br><span><span class="box"></span>Congelado</span></td><td class="eqg"><span><span class="box"></span>Refeição</span><span><span class="box"></span>Prato</span><span><span class="box"></span>Sopa</span><span><span class="box"></span>Sandes/Salg.</span><span><span class="box"></span>Sobremesa</span><span><span class="box"></span>Bolo/Fatia</span><span><span class="box"></span>Snack</span><span><span class="box"></span>Bebida</span></td><td></td><td></td><td class="calc"></td><td class="calc"></td><td class="calc"></td><td></td><td class="bar"></td><td class="bar"></td><td class="bar"></td><td class="bar"></td><td class="bar"></td><td class="bar"></td></tr>
   </table>
 
   <div class="step"><i>2</i><strong>Matérias-primas de apoio</strong><small>só em aulas práticas que produzem para o bar: o que se tirou da cozinha, economato ou arca <b>fora da requisição</b></small></div>
@@ -107,7 +117,7 @@ tr.ex td { color: #8a9a9f; font-style: italic; font-size: 7.8pt; }
     <div class="t">Total de doses previstas <span></span></div>
     <div class="t">Valor previsto de venda <span></span></div>
     <div class="t">Custo de apoio (calculado na folha) <span></span></div>
-    <div class="t bar">Valor realizado (vendidas × preço) <span></span></div>
+    <div class="t bar">Total realizado no bar <span></span></div>
   </div>
 
   <div class="sign">
@@ -118,12 +128,12 @@ tr.ex td { color: #8a9a9f; font-style: italic; font-size: 7.8pt; }
     </div>
     <div class="s bar">
       <h3>4 · Bar: confirma a receção</h3>
-      <p>Recebi os produtos e as doses indicadas, etiquetados com a data de consumo.</p>
+      <p>Recebi os produtos indicados, etiquetados com a data de consumo.</p>
       <div class="line"><div>Nome</div><div>Assinatura</div><div class="sm">Data / hora</div></div>
     </div>
     <div class="s bar">
       <h3>5 · Bar: fecho da guia</h3>
-      <p>Confirmo que as doses registadas nas colunas laranja foram de facto aproveitadas e vendidas no bar.</p>
+      <p>Confirmo as doses que recebi, as doses vendidas e o preço a que foram vendidas, registadas nas colunas laranja. Se houver diferença face ao previsto, indico o motivo.</p>
       <div class="line"><div>Nome</div><div>Assinatura</div><div class="sm">Data</div></div>
     </div>
   </div>
