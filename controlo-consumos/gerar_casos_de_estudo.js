@@ -5,10 +5,10 @@ const SRC = process.argv[2], OUT = process.argv[3];
 const CASES = [
 {
   title: 'Caso 1 · Produção de uma aula prática que vai para o bar',
-  story: 'Na aula de Pastelaria de 9 de dezembro, o 10.º CP fez um <b>bolo de chocolate</b> e <b>queques de laranja</b> para vender no bar. Da cozinha vieram os ovos, o açúcar e as laranjas (economato) e a manteiga (arca). Do bar veio o leite. Tudo <b>fora da requisição da aula</b>. No fim do dia seguinte, o bar vendeu os queques mais baratos para não sobrarem.',
+  story: 'Na aula de Pastelaria de 9 de dezembro, o 2.º ACP do professor Mateus Freire fez um <b>bolo de chocolate</b> e <b>queques de laranja</b> para vender no bar. Da cozinha vieram os ovos, o açúcar e as laranjas (economato) e a manteiga (arca). Do bar veio o leite. Tudo <b>fora da requisição da aula</b>. No fim do dia seguinte, o bar vendeu os queques mais baratos para não sobrarem.',
   who: 'Cozinha: cabeçalho, partes 1 e 2, assinatura 3 · Bar: assinatura 4 e, no fecho, colunas laranja e assinatura 5',
   fill: {
-    num: 'G-014', meta: ['09/12/2026', '12:30', 'Aula prática de Pastelaria', '10.º CP', 'Formador de Pastelaria'],
+    num: 'G-014', meta: ['09/12/2026', '12:30', 'Aula prática de Pastelaria', '2.º ACP', 'Mateus Freire'],
     dest: 0, destTxt: '',
     rows: [
       { c: ['Bolo de chocolate', 'Fatia', null, null, '2,4', '120', '20', '1,20 €', '24,00 €', '11/12 17h', '20', '17', '1,20 €', '2', '1 aspeto', '20,40 €'], estado: 1, eq: 5 },
@@ -16,24 +16,24 @@ const CASES = [
     ],
     apoio: [['Ovos M', '24', 'un', 0], ['Manteiga sem sal', '1', 'kg', 1], ['Açúcar branco', '1,5', 'kg', 0], ['Laranjas', '1', 'kg', 0], ['Leite meio-gordo', '1', 'L', 2]],
     totals: ['45', '54,00 €', '', '45,40 €'],
-    sign: [['M. Santos', 'MSantos', '09/12'], ['J. Ribeiro', 'JRibeiro', '09/12'], ['J. Ribeiro', 'JRibeiro', '11/12']],
+    sign: [['Mateus Freire', 'MFreire', '09/12'], ['Cecília', 'Cecília', '09/12'], ['Cecília', 'Cecília', '11/12']],
   },
   badges: [
     ['num', 1], ['dest', 2], ['row0c0', 3], ['row0c4', 4], ['row0c7', 5], ['row0c9', 6], ['apoio', 7], ['sign0', 8], ['sign1', 9], ['row0c10', 10], ['row1c12', 11], ['sign2', 12],
   ],
   legend: [
-    ['Cabeçalho', 'N.º da guia, data, hora e a <b>atividade</b> de onde sai o produto: aqui, a aula de Pastelaria do 10.º CP.'],
+    ['Cabeçalho', 'N.º da guia, data, hora e a <b>atividade</b> de onde sai o produto: aqui, a aula de Pastelaria do 2.º ACP.'],
     ['Destino', 'Assinalar <b>Bar</b>.'],
     ['O produto', 'Nome, como vai ser servido, estado (fresco, confecionado ou congelado) e equivalência.'],
     ['Peso e capitação', 'Pesar tudo e dizer quanto pesa uma dose. Doses = peso ÷ capitação: 2,4 kg ÷ 120 g = <b>20 fatias</b>.'],
     ['Preço e valor previsto', 'O preço vem da tabela de equivalências (Bolo/Fatia = 1,20 €). Valor previsto = 20 × 1,20 € = <b>24,00 €</b>.'],
     ['Consumir até', 'Dia e hora limite. É o mesmo que vai na etiqueta.'],
     ['Matérias-primas de apoio', 'Só o que saiu <b>sem estar na requisição</b>. Na origem assinala-se se veio da cozinha (economato ou arca) ou do <b>bar</b>, como o leite. Não se escreve o preço: o Excel calcula.'],
-    ['Cozinha assina', 'Autoriza a saída e confirma que o produto está apto.'],
-    ['Bar assina a receção', 'Confere os produtos e as etiquetas.'],
-    ['Fecho: o que aconteceu', 'O bar conta as doses que recebeu, as vendidas, as do pessoal e as rejeitadas, com o motivo. 20 = 17 + 2 + 1: <b>não falta nenhuma</b>.'],
+    ['Cozinha assina', 'O professor Mateus Freire autoriza a saída e confirma que o produto está apto.'],
+    ['Bar assina a receção', 'A Cecília confere os produtos e as etiquetas.'],
+    ['Fecho: o que aconteceu', 'A Cecília conta as doses que recebeu, as vendidas, as do pessoal e as rejeitadas, com o motivo. 20 = 17 + 2 + 1: <b>não falta nenhuma</b>.'],
     ['Preço praticado', 'Os queques foram vendidos a <b>1,00 €</b> e não a 1,20 €. Escreve-se o preço real: 25 × 1,00 € = 25,00 €.'],
-    ['Bar fecha a guia', 'Assina. A guia vai para quem lança no Excel (folhas "Guia Transferência" e "Guia - Apoio").'],
+    ['Bar fecha a guia', 'A Cecília assina. A guia vai para quem lança no Excel (folhas "Guia Transferência" e "Guia - Apoio").'],
   ],
 },
 {
@@ -41,14 +41,14 @@ const CASES = [
   story: 'No <b>Almoço de Natal</b> de 18 de dezembro sobraram 1,5 kg de <b>mini quiches</b> que nunca saíram da cozinha. Foram congeladas e usadas no welcome drink do <b>Jantar de Gala</b> de 20 de dezembro. Quatro partiram-se ao descongelar.',
   who: 'Cozinha: cabeçalho, parte 1 e assinatura 3 · Responsável do Jantar de Gala: assinatura 4 e, no fim do jantar, colunas laranja e assinatura 5',
   fill: {
-    num: 'G-021', meta: ['18/12/2026', '16:00', 'Almoço de Natal', '12.º CP', 'Chefe de Cozinha'],
+    num: 'G-021', meta: ['18/12/2026', '16:00', 'Almoço de Natal', '2.º ACP', 'Mateus Freire'],
     dest: 1, destTxt: 'Jantar de Gala (20/12)',
     rows: [
       { c: ['Mini quiches de legumes', 'Canapé no welcome drink', null, null, '1,5', '30', '50', '–', '–', '20/12 19h', '50', '46', '–', '0', '4 partidas', '–'], estado: 2, eq: 6 },
     ],
     apoio: [],
     totals: ['50', '–', '', '–'],
-    sign: [['M. Santos', 'MSantos', '18/12'], ['A. Lopes', 'ALopes', '20/12'], ['A. Lopes', 'ALopes', '20/12']],
+    sign: [['Mateus Freire', 'MFreire', '18/12'], ['Rosa Almeida', 'RAlmeida', '20/12'], ['Rosa Almeida', 'RAlmeida', '20/12']],
   },
   badges: [['dest', 1], ['row0c0', 2], ['row0c7', 3], ['apoio', 4], ['sign1', 5], ['row0c10', 6], ['sign2', 7]],
   legend: [
@@ -56,7 +56,7 @@ const CASES = [
     ['O produto', 'Igual ao Caso 1: estado <b>Congelado</b>, equivalência Snack, 1,5 kg ÷ 30 g = 50 doses.'],
     ['Sem preço', 'Não vai ser vendido, por isso o preço, o valor previsto e o valor realizado ficam com um traço.'],
     ['Sem apoio', 'A parte 2 fica em branco: o custo das quiches já está na requisição do Almoço de Natal.'],
-    ['Quem recebe assina', 'Aqui é o responsável do Jantar de Gala, não o bar.'],
+    ['Quem recebe assina', 'Aqui é a responsável do Jantar de Gala, não o bar.'],
     ['Fecho', 'Recebidas 50, usadas 46, rejeitadas 4 (partidas). 50 = 46 + 4.'],
     ['Fecho assinado', 'No Excel, a cozinha junta o <b>custo da preparação</b> (da ficha técnica). O custo das 46 quiches sai do Almoço de Natal e passa para o Jantar de Gala.'],
   ],
