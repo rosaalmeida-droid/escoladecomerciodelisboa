@@ -191,22 +191,22 @@ const PAGES = [
 
 const CEN = `
 <table class="cen">
-  <tr><th></th><th>A · Sopa para o bar</th><th>B · Feijoada com arroz</th><th class="best">A + B · As duas</th><th>C · Sopa oferecida</th></tr>
-  <tr><td>Aproveitamento</td><td>caldo e legumes → sopa</td><td>carnes → feijoada + arroz branco</td><td class="best">caldo → sopa · carnes → feijoada</td><td>caldo e legumes → sopa</td></tr>
-  <tr><td>Matérias-primas complementares</td><td>batata, cebola, alho (compra)</td><td>feijão, arroz (compra) · cebola, alho (economato)</td><td class="best">tudo</td><td>batata, cebola, alho (compra)</td></tr>
-  <tr><td>Custo extra</td><td>4,32 €</td><td>7,00 €</td><td class="best">11,32 €</td><td>4,32 €</td></tr>
-  <tr><td>Doses</td><td>30 taças</td><td>12 pratos</td><td class="best">42</td><td>30 taças</td></tr>
-  <tr><td>Preço no bar</td><td>1,40 € (sopa forte)</td><td>4,20 € (prato)</td><td class="best">–</td><td>valor de tabela 1,20 €</td></tr>
-  <tr><td>Vendidas (80 %)</td><td>24</td><td>10</td><td class="best">34</td><td>–</td></tr>
-  <tr><td>Receita no bar</td><td>33,60 €</td><td>42,00 €</td><td class="best">75,60 €</td><td>0 € (oferta vale 36,00 €)</td></tr>
-  <tr class="g"><td>Ganho líquido</td><td>29,28 €</td><td>35,00 €</td><td class="best">64,28 €</td><td>− 4,32 €</td></tr>
-  <tr><td>Ganho por dose</td><td>0,98 €</td><td>2,92 €</td><td class="best">1,53 €</td><td>–</td></tr>
+  <tr><th></th><th>A · Só sopa</th><th class="best">B · Só feijoada com arroz</th><th>A + B · As duas, em menor quantidade</th><th>C · Sopa oferecida</th></tr>
+  <tr><td>Aproveitamento</td><td>caldo, legumes e carnes → sopa</td><td class="best">carnes → feijoada + arroz branco</td><td>os mesmos excedentes, repartidos</td><td>caldo, legumes e carnes → sopa</td></tr>
+  <tr><td>Matérias-primas complementares</td><td>batata, cebola, alho (compra)</td><td class="best">feijão, arroz (compra) · cebola, alho (economato)</td><td>as mesmas, em proporção</td><td>batata, cebola, alho (compra)</td></tr>
+  <tr><td>Custo extra</td><td>4,32 €</td><td class="best">7,00 €</td><td>6,11 €</td><td>4,32 €</td></tr>
+  <tr><td>Doses</td><td>30 taças</td><td class="best">12 pratos</td><td>10 taças + 8 pratos</td><td>30 taças</td></tr>
+  <tr><td>Preço no bar</td><td>1,40 € (sopa forte)</td><td class="best">4,20 € (prato)</td><td>1,40 € e 4,20 €</td><td>valor de tabela 1,20 €</td></tr>
+  <tr><td>Vendidas (80 %)</td><td>24</td><td class="best">10</td><td>8 taças + 6 pratos</td><td>–</td></tr>
+  <tr><td>Receita no bar</td><td>33,60 €</td><td class="best">42,00 €</td><td>36,40 €</td><td>0 € (oferta vale 36,00 €)</td></tr>
+  <tr class="g"><td>Ganho líquido</td><td>29,28 €</td><td class="best">35,00 €</td><td>30,29 €</td><td>− 4,32 €</td></tr>
+  <tr><td>Ganho por dose</td><td>0,98 €</td><td class="best">2,92 €</td><td>1,68 €</td><td>–</td></tr>
 </table>
 <div class="concl">
-  <div><b>Se for só uma:</b> a <b>feijoada</b> dá um pouco mais (35,00 € contra 29,28 €), porque o prato se vende a 4,20 € e aproveita as carnes. Mas depende de haver carnes excedentes para 12 pratos.</div>
-  <div><b>O melhor:</b> fazer <b>as duas</b>, porque aproveitam excedentes diferentes: o caldo vai para a sopa e as carnes para a feijoada. <b>≈ 64 €</b> que hoje não aparecem em lado nenhum.</div>
+  <div><b>Atenção:</b> os excedentes são os mesmos. Se se fizerem as duas, cada uma fica mais pequena: em vez de 30 sopas e 12 feijoadas, por exemplo <b>10 sopas e 8 feijoadas</b>. Não se somam.</div>
+  <div><b>Neste exemplo, o melhor</b> é a <b>feijoada</b> (35,00 €), porque o prato se vende a 4,20 €. Fazer as duas dá 30,29 €, pouco mais do que só a sopa.</div>
   <div><b>A oferta</b> não traz dinheiro e custa 4,32 €, mas fica registado que a escola ofereceu <b>36,00 €</b> em sopa. É uma decisão de imagem, tomada com os números à frente.</div>
-  <div class="small">Em menu (prato, sopa, sobremesa e sumo, 5,50 €) a sopa e a feijoada entram no mesmo menu: conta-se cada uma pelo seu preço. Valores para exemplo: os preços do bar e a percentagem vendida mudam-se no Excel, na folha Cenários.</div>
+  <div class="small">Em menu (prato, sopa, sobremesa e sumo, 5,50 €) a sopa e a feijoada entram no mesmo menu: conta-se cada uma pelo seu preço. Valores para exemplo: as doses, os preços do bar e a percentagem vendida mudam-se no Excel, na folha Cenários.</div>
 </div>`;
 
 (async () => {

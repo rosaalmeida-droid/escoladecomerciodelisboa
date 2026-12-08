@@ -632,25 +632,30 @@ for i, row in enumerate([("Sopa de cozido", "Almoço Cozido à Portuguesa (exemp
 cn = wb.create_sheet("Cenários"); cn.sheet_properties.tabColor = "C55A11"; cn.sheet_view.showGridLines = False
 cn["A1"] = "Qual o melhor aproveitamento dos excedentes? (exemplo: cozido à portuguesa, 3.º ACP, 04/12/2026)"; fmt_cell(cn["A1"], bold=True, color=TEAL, size=14)
 cn["A2"] = "Amarelo: alterar à vontade. Os preços do bar estão por confirmar (sopa 1,20 € na tabela, 1,40 € por ser sopa forte; prato 4,20 €; menu 5,50 €)."; fmt_cell(cn["A2"], color="C00000")
-heads = ["", "A · Sopa para o bar", "B · Feijoada com arroz para o bar", "A + B · As duas", "C · Sopa oferecida (Festival das Sopas)"]
+heads = ["", "A · Só sopa para o bar", "B · Só feijoada com arroz para o bar", "A + B · As duas, em menor quantidade", "C · Sopa oferecida (Festival das Sopas)"]
 for j, h in enumerate(heads, 1):
     c = cn.cell(row=4, column=j, value=h); fmt_cell(c, bold=True, color=WHITE, fill=TEAL, align="center", wrap=True); c.border = BOX
 cn.column_dimensions["A"].width = 46
 for j in "BCDE": cn.column_dimensions[j].width = 22
 cn.row_dimensions[4].height = 32
-LIN = 20  # primeira linha das compras
+LIN = 23  # primeira linha das compras
+SA, SB = f'SUMIFS($E${LIN}:$E${LIN+19},$F${LIN}:$F${LIN+19},"A")', f'SUMIFS($E${LIN}:$E${LIN+19},$F${LIN}:$F${LIN+19},"B")'
+def vend(x): return f"ROUND({x}6*{x}10,0)+ROUND({x}7*{x}10,0)"
+def rec(x): return f"=ROUND({x}6*{x}10,0)*N({x}8)+ROUND({x}7*{x}10,0)*N({x}9)"
 lines = [  # (rótulo, [B, C, D, E], tipo)
-    ("Aproveitamento dos excedentes", ["Caldo e legumes → sopa", "Carnes → feijoada + arroz branco", "Caldo → sopa · carnes → feijoada", "Caldo e legumes → sopa"], "txt"),
-    ("Doses produzidas", [30, 12, "=B6+C6", 30], "in"),
-    ("Preço por dose (€)", [1.40, 4.20, None, 1.20], "in"),
-    ("Doses que se espera vender (%)", [0.8, 0.8, None, 0], "in"),
-    ("Doses vendidas previstas", ["=ROUND(B6*B8,0)", "=ROUND(C6*C8,0)", "=B9+C9", 0], "calc"),
-    ("Receita prevista no bar (€)", ["=B9*B7", "=C9*C7", "=B10+C10", 0], "calc"),
-    ("Custo extra: compras + economato (€)", [f'=SUMIFS($E${LIN}:$E${LIN+19},$F${LIN}:$F${LIN+19},"A")', f'=SUMIFS($E${LIN}:$E${LIN+19},$F${LIN}:$F${LIN+19},"B")', "=B11+C11", f'=SUMIFS($E${LIN}:$E${LIN+19},$F${LIN}:$F${LIN+19},"A")'], "calc"),
-    ("Ganho líquido (€)", ["=B10-B11", "=C10-C11", "=D10-D11", "=E10-E11"], "calc"),
-    ("Valor da oferta (€, ao preço de tabela)", ["", "", "", "=E6*E7"], "calc"),
-    ("Ganho por dose produzida (€)", ["=IF(B6=0,\"\",B12/B6)", "=IF(C6=0,\"\",C12/C6)", "=IF(D6=0,\"\",D12/D6)", "=IF(E6=0,\"\",E12/E6)"], "calc"),
-    ("Melhor opção para vender", ['=IF(MAX(B12:D12)=B12,"◄ melhor","")', '=IF(MAX(B12:D12)=C12,"◄ melhor","")', '=IF(MAX(B12:D12)=D12,"◄ melhor","")', "Não gera dinheiro: é imagem da escola"], "calc"),
+    ("Aproveitamento dos excedentes", ["Caldo, legumes e carnes → sopa", "Carnes → feijoada + arroz branco", "Os mesmos excedentes, repartidos: menos sopa e menos feijoada", "Caldo, legumes e carnes → sopa"], "txt"),
+    ("Doses de sopa", [30, 0, 10, 30], "in"),
+    ("Doses de feijoada", [0, 12, 8, 0], "in"),
+    ("Preço da sopa (€ por dose)", [1.40, None, 1.40, 1.20], "in"),
+    ("Preço da feijoada (€ por dose)", [None, 4.20, 4.20, None], "in"),
+    ("Doses que se espera vender (%)", [0.8, 0.8, 0.8, 0], "in"),
+    ("Doses vendidas previstas", ["=" + vend("B"), "=" + vend("C"), "=" + vend("D"), 0], "calc"),
+    ("Receita prevista no bar (€)", [rec("B"), rec("C"), rec("D"), 0], "calc"),
+    ("Custo extra: compras + economato (€)", ["=" + SA, "=" + SB, "=IF($B$6=0,0,B13*D6/$B$6)+IF($C$7=0,0,C13*D7/$C$7)", "=" + SA], "calc"),
+    ("Ganho líquido (€)", ["=B12-B13", "=C12-C13", "=D12-D13", "=E12-E13"], "calc"),
+    ("Valor da oferta (€, ao preço de tabela)", ["", "", "", "=E6*E8"], "calc"),
+    ("Ganho por dose produzida (€)", ['=IF(B6+B7=0,"",B14/(B6+B7))', '=IF(C6+C7=0,"",C14/(C6+C7))', '=IF(D6+D7=0,"",D14/(D6+D7))', '=IF(E6+E7=0,"",E14/(E6+E7))'], "calc"),
+    ("Melhor opção para vender", ['=IF(MAX(B14:D14)=B14,"◄ melhor","")', '=IF(MAX(B14:D14)=C14,"◄ melhor","")', '=IF(MAX(B14:D14)=D14,"◄ melhor","")', "Não gera dinheiro: é imagem da escola"], "calc"),
 ]
 for i, (lab, vals, kind) in enumerate(lines, start=5):
     c = cn.cell(row=i, column=1, value=lab); fmt_cell(c, bold=True); c.border = BOX
@@ -659,8 +664,9 @@ for i, (lab, vals, kind) in enumerate(lines, start=5):
         num = EUR if ("€" in lab) else (PCT if "%" in lab else (INT if "Doses" in lab else None))
         fmt_cell(c, fill=INPUT if (kind == "in" and v is not None and not str(v).startswith("=")) else None, num=num, align="center", wrap=True,
                  bold=lab.startswith("Ganho líquido") or lab.startswith("Melhor"))
-cn.row_dimensions[5].height = 30
-cn["A17"] = "Se for vendida em menu (prato, sopa, sobremesa e sumo = 5,50 €), a sopa e a feijoada entram no mesmo menu: neste caso conta-se só o prato e a sopa, ao preço de cada um."; fmt_cell(cn["A17"], color="595959", wrap=False)
+cn.row_dimensions[5].height = 44
+cn["A18"] = "Os excedentes são os mesmos: se se fizerem as duas, cada uma fica mais pequena (ex.: em vez de 30 sopas e 12 feijoadas, 10 sopas e 8 feijoadas). O custo extra das duas é proporcional às doses."; fmt_cell(cn["A18"], color="C00000", wrap=False)
+cn["A19"] = "Se for vendida em menu (prato, sopa, sobremesa e sumo = 5,50 €), a sopa e a feijoada entram no mesmo menu: neste caso conta-se só o prato e a sopa, ao preço de cada um."; fmt_cell(cn["A19"], color="595959", wrap=False)
 hdr_row = LIN - 1
 for j, h in enumerate(["Produto", "Qtd", "Unidade", "Preço (€ por unidade)", "Custo (€)", "Cenário (A, B)", "Origem"], 1):
     c = cn.cell(row=hdr_row, column=j, value=h); fmt_cell(c, bold=True, color=WHITE, fill=TEAL, align="center", wrap=True); c.border = BOX
@@ -679,8 +685,8 @@ for k in range(20):
 dv = DataValidation(type="list", formula1='"A,B"', allow_blank=True); cn.add_data_validation(dv); dv.add(f"F{LIN}:F{LIN+19}")
 dv = DataValidation(type="list", formula1='"Compra,Cozinha - Economato,Cozinha - Arca,Bar"', allow_blank=True); cn.add_data_validation(dv); dv.add(f"G{LIN}:G{LIN+19}")
 cn.column_dimensions["F"].width = 12; cn.column_dimensions["G"].width = 20
-cn.conditional_formatting.add("B12:E12", FormulaRule(formula=["AND(ISNUMBER(B12),B12<0)"], fill=PatternFill("solid", fgColor="FFC7CE")))
-cn.conditional_formatting.add("B15:D15", FormulaRule(formula=['B15="◄ melhor"'], fill=PatternFill("solid", fgColor="C6EFCE")))
+cn.conditional_formatting.add("B14:E14", FormulaRule(formula=["AND(ISNUMBER(B14),B14<0)"], fill=PatternFill("solid", fgColor="FFC7CE")))
+cn.conditional_formatting.add("B17:D17", FormulaRule(formula=['B17="◄ melhor"'], fill=PatternFill("solid", fgColor="C6EFCE")))
 
 # ---------------- Formatação condicional ----------------
 green = PatternFill("solid", fgColor="C6EFCE"); red = PatternFill("solid", fgColor="FFC7CE"); amber = PatternFill("solid", fgColor="FFE699")
