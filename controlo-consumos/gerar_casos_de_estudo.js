@@ -87,7 +87,7 @@ const PAGES = [
     al_a_i: '2', al_a_p: '2', al_a_f: '0', al_a_v: '16,00', al_a_c: '14,00', al_p_i: '8', al_p_p: '6', al_p_f: '2', al_p_v: '72,00', al_p_c: '24,00', al_e_i: '10', al_e_p: '10', al_e_f: '0', al_e_v: '150,00', al_e_c: '0,00',
     al_t_i: '20', al_t_p: '18', al_t_f: '2', al_t_v: '238,00', al_t_c: '38,00', al_est: '20', al_rec: '24,00', cb_fat: '–',
     sb_real: '33,60', sb_ent: '33,60', sb_dif: '0,00', sb_mot: '–',
-    cH: '73,07', cA: '73,90', cAH: '+0,83', cB: '4,32', cC: '78,22', cD: '238,00', cE: '33,60', cF: '0,00', cG: '193,38', cP: '38,00', cGP: '231,38', cO: '–', cPP: '3,91',
+    cH: '73,07', cA: '73,90', cAH: '+0,83', cB: '4,32', cC: '78,22', cD: '238,00', cE: '33,60', cF: '0,00', cG: '193,38', cP: '38,00', cGP: '231,38', cM: '75%', cO: '–', cPP: '3,91',
     cobs: 'excedentes aproveitados e vendidos; 2 pagamentos em falta',
     ...sg('sg6', 'Catarina', 'Catarina', '05/12'), ...sg('sg7', 'Florinda', 'Florinda', '11/12'),
     ...sg('sg8', 'R. Almeida', 'RAlmeida', '14/12'), ...sg('sg9', 'Catarina', 'Catarina', '14/12'),
@@ -102,7 +102,8 @@ const PAGES = [
     ['cG', 'G = D + E + F − C', '238,00 + 33,60 + 0 − 78,22 = <b>193,38 €</b>. Sem a guia, os 33,60 € da sopa e os 4,32 € da compra não apareciam em lado nenhum.'],
     ['cGP', 'G + P · com a comparticipação', 'Somando o que a escola comparticipa: 193,38 + 38,00 = <b>231,38 €</b>. É o resultado se todos pagassem o preço de referência de 15 €.'],
     ['cPP', 'Custo por refeição servida', '78,22 ÷ 20 refeições = <b>3,91 €</b>.'],
-    ['b8', 'Conclusão e verificação', 'Assinala-se a conclusão (aqui, resultado positivo) e as observações. A coordenação de cozinha assina e a Catarina confirma.'],
+    ['cM', 'M · Margem', '231,38 ÷ (238,00 + 33,60 + 38,00) = <b>75%</b>, acima da margem normal da restauração (65%).'],
+    ['b8', 'Avaliação e verificação', 'Com margem de 75%, assinala-se <b>Positivo forte</b>. O Excel faz esta avaliação sozinho. A coordenação de cozinha assina e a Catarina confirma.'],
   ],
 },
 { // ---------- COZIDO 4: cenários ----------
@@ -158,7 +159,7 @@ const PAGES = [
     ['ap', 'Parte 2: cada origem', 'Matérias-primas complementares, fora da requisição da aula: economato e arca são da <b>cozinha</b>; o leite veio do <b>bar</b>; as laranjas foram <b>compra específica</b>. Total B = <b>18,05 €</b>.'],
     ['p1c13', 'Preço praticado', 'Os queques foram vendidos a <b>1,00 €</b> para escoar a produção: 25 × 1,00 € = 25,00 €.'],
     ['t_real', 'Total realizado', '20,40 + 25,00 = <b>45,40 €</b>. No verso, a Florinda confirma este valor no bloco 9.'],
-    ['sg5', 'Fecho', 'A Cecília fecha a guia. Contas: G = 45,40 − (43,08 da requisição + 18,05) = <b>−15,73 €</b>: é o custo da aula, e o bar pagou 3/4 dele.'],
+    ['sg5', 'Fecho', 'A Cecília fecha a guia. Contas: G = 45,40 − (43,08 da requisição + 18,05) = <b>−15,73 €</b>: é o custo da aula. As receitas cobrem 74% dos custos: avaliação <b>Negativo próximo do custo</b>.'],
   ],
 },
 { // ---------- OUTRO EVENTO ----------

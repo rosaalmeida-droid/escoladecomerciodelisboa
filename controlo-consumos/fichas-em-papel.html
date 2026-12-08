@@ -196,6 +196,10 @@ table.alt td b.p { background: #5f9e62; }
 .contas td { height: 29px; }
 .contas tr.sub2 td { height: 24px; }
 table.alt td.pr, table.alt td.cp { white-space: nowrap; font-size: 8pt; } table.alt th { font-size: 6.8pt; padding: 3px 2px; } table.alt td.tl { font-size: 7.6pt; }
+
+.conc .rule { flex-basis: 100%; font-size: 6.8pt; color: #5b7f8a; line-height: 1.3; }
+.contas td { height: 27px; }
+.contas tr.sub2 td { height: 22px; }
 </style></head><body>
 <div class="page">
   <div class="top">
@@ -295,10 +299,13 @@ table.alt td.pr, table.alt td.cp { white-space: nowrap; font-size: 8pt; } table.
           <tr class="tot g"><td class="L">G</td><td><b>Resultado = D + E + F − C</b></td><td class="src">positivo: excedente · negativo: custo formativo</td><td data-k="cG"></td></tr>
           <tr><td class="L">P</td><td>Comparticipação da escola</td><td class="src">bloco 8: 7 € por aluno, 3 € por professor ou familiar</td><td data-k="cP"></td></tr>
           <tr class="tot g"><td class="L">G + P</td><td><b>Resultado com a comparticipação da escola</b></td><td class="src">valor real do serviço, ao preço de referência</td><td data-k="cGP"></td></tr>
+          <tr class="sub2"><td class="L">M</td><td>Margem = (G + P) ÷ (D + E + F + P)</td><td class="src">cobertura dos custos = (D + E + F + P) ÷ C</td><td data-k="cM"></td></tr>
           <tr class="sub2"><td class="L">O</td><td>Valor de oferta (informativo, não entra no resultado)</td><td class="src">frente: doses × preço de tabela</td><td data-k="cO"></td></tr>
           <tr class="sub2"><td class="L">C ÷ R</td><td>Custo por refeição servida</td><td class="src">C ÷ refeições servidas (bloco 8)</td><td data-k="cPP"></td></tr>
         </table>
-        <div class="conc" data-k="concl"><b>Conclusão:</b> <span class="ck"><span class="box" data-k="cc0"></span>Resultado positivo</span> <span class="ck"><span class="box" data-k="cc1"></span>Custo formativo dentro do previsto</span> <span class="ck"><span class="box" data-k="cc2"></span>Desvio a analisar</span><div class="obs" data-k="cobs">Observações:</div></div>
+        <div class="conc" data-k="concl"><b>Avaliação de G + P:</b> <span class="ck"><span class="box" data-k="cc0"></span>Positivo forte</span> <span class="ck"><span class="box" data-k="cc1"></span>Positivo fraco</span> <span class="ck"><span class="box" data-k="cc2"></span>Negativo próximo do custo</span> <span class="ck"><span class="box" data-k="cc3"></span>Muito negativo</span>
+          <div class="rule">Positivo: <b>forte</b> se a margem M for 65% ou mais (margem normal da restauração), <b>fraco</b> se for menor. Negativo: <b>próximo do custo</b> se as receitas cobrirem 70% ou mais de C, <b>muito negativo</b> se cobrirem menos.</div>
+          <div class="obs" data-k="cobs">Observações:</div></div>
         <div class="two-sign"><div><span class="lbl">Coordenação de cozinha</span><div class="line"><div data-k="sg8n">Nome</div><div data-k="sg8a">Assinatura</div><div class="sm" data-k="sg8d">Data</div></div></div><div><span class="lbl">Catarina: verificado</span><div class="line"><div data-k="sg9n">Nome</div><div data-k="sg9a">Assinatura</div><div class="sm" data-k="sg9d">Data</div></div></div></div>
       </div>
     </div>
