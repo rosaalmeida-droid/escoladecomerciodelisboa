@@ -194,7 +194,7 @@ dv_list(at, '"Aula prática,Aula prática para o bar,Almoço pedagógico,Jantar,
 dv_list(at, '"Sim,Não"', A_["pag_ok"])
 import datetime
 ex_at = [
-    dict(atv="Almoço Cozido à Portuguesa (exemplo)", notas="Almoço pedagógico: cozido à portuguesa para 20 pessoas", tipo="Almoço pedagógico", turma="3.º ACP", prof="Rosa Almeida", data=datetime.date(2026, 12, 4), i_al=2, i_pf=8, i_ex=10, p_pres=20, pag_al=2, pag_pf=6, pag_ex=10, pag_ok="Não"),
+    dict(atv="Almoço Cozido à Portuguesa (exemplo)", notas="Almoço pedagógico: cozido à portuguesa para 20 pessoas", tipo="Almoço pedagógico", turma="3.º ACP", prof="Rosa Almeida", data=datetime.date(2026, 12, 4), i_al=2, i_pf=8, i_ex=10, p_pres=20, pag_al=2, pag_pf=8, pag_ex=10, pag_ok="Sim"),
     dict(atv="Pastelaria para o bar (exemplo)", notas="Aula prática com produção para o bar", tipo="Aula prática para o bar", turma="2.º ACP", prof="Mateus Freire", data=datetime.date(2026, 12, 9)),
     dict(atv="Jantar de Gala (exemplo)", notas="Jantar de Gala", tipo="Jantar", turma="2.º ACP", prof="Mateus Freire", data=datetime.date(2026, 12, 20), i_pf=10, i_ex=30),
     dict(atv="Coffee Break (exemplo)", notas="Coffee break para uma entidade externa", tipo="Coffee break", turma="2.º ACP", prof="Mateus Freire", data=datetime.date(2026, 12, 15), faturado=180.00, fatura="FT 2026/315", pag_ok="Não"),

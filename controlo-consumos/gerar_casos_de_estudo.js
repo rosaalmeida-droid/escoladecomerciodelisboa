@@ -10,7 +10,7 @@ const row = (i, vals, cons) => Object.fromEntries([...vals.slice(0, 3), cons || 
 const ap = (i, nome, q, un, custo) => ({ [`a${i}c0`]: nome, [`a${i}c1`]: q, [`a${i}c2`]: un, [`a${i}c4`]: custo });
 const rc = (i, f, vals) => Object.fromEntries([vals[0], f, ...vals.slice(1)].map((v, j) => [`r${i}c${j}`, v]).filter(([, v]) => v !== null && v !== ''));
 
-const COZ_STORY = 'No dia <b>4 de dezembro de 2026</b>, o <b>3.º ACP</b>, com a formadora <b>Rosa Almeida</b>, serviu o <b>almoço pedagógico de cozido à portuguesa</b> a <b>20 pessoas</b>, com três preços: 10 externos (15 €), 8 professores ou familiares (12 €) e 2 alunos (8 €). Pagaram 18; faltam 2 professores.';
+const COZ_STORY = 'No dia <b>4 de dezembro de 2026</b>, o <b>3.º ACP</b>, com a formadora <b>Rosa Almeida</b>, serviu o <b>almoço pedagógico de cozido à portuguesa</b> a <b>20 pessoas</b>, com três preços: 10 externos (15 €), 8 professores ou familiares (12 €) e 2 alunos (8 €). Pagaram todos.';
 
 const PAGES = [
 { // ---------- COZIDO 1: receção ----------
@@ -84,26 +84,26 @@ const PAGES = [
   who: 'Responsável pelo serviço de restaurante: bloco 8, confirmado pela Catarina · Florinda: bloco 9 · coordenação de cozinha e Catarina: bloco 10',
   fill: {
     num2: 'G-031',
-    al_a_i: '2', al_a_p: '2', al_a_f: '0', al_a_v: '16,00', al_a_c: '14,00', al_p_i: '8', al_p_p: '6', al_p_f: '2', al_p_v: '72,00', al_p_c: '24,00', al_e_i: '10', al_e_p: '10', al_e_f: '0', al_e_v: '150,00', al_e_c: '0,00',
-    al_t_i: '20', al_t_p: '18', al_t_f: '2', al_t_v: '238,00', al_t_c: '38,00', al_est: '20', al_rec: '24,00', cb_fat: '–',
+    al_a_i: '2', al_a_p: '2', al_a_f: '0', al_a_v: '16,00', al_a_c: '14,00', al_p_i: '8', al_p_p: '8', al_p_f: '0', al_p_v: '96,00', al_p_c: '24,00', al_e_i: '10', al_e_p: '10', al_e_f: '0', al_e_v: '150,00', al_e_c: '0,00',
+    al_t_i: '20', al_t_p: '20', al_t_f: '0', al_t_v: '262,00', al_t_c: '38,00', al_est: '20', al_rec: '0,00', cb_fat: '–',
     sb_real: '33,60', sb_ent: '33,60', sb_dif: '0,00', sb_mot: '–',
-    cH: '73,07', cA: '73,90', cAH: '+0,83', cB: '4,32', cC: '78,22', cD: '238,00', cE: '33,60', cF: '0,00', cG: '193,38', cP: '38,00', cGP: '231,38', cM: '25%', cO: '–', cPP: '3,91',
-    cobs: 'excedentes aproveitados e vendidos; 2 pagamentos em falta',
+    cH: '73,07', cA: '73,90', cAH: '+0,83', cB: '4,32', cC: '78,22', cD: '262,00', cE: '33,60', cF: '0,00', cG: '217,38', cP: '38,00', cGP: '255,38', cM: '23%', cO: '–', cPP: '3,91',
+    cobs: 'excedentes aproveitados e vendidos; pagamentos todos recebidos',
     ...sg('sg6', 'Serv. restaurante', 'Restaurante', '04/12'), ...sg('sg6c', 'Catarina', 'Catarina', '05/12'), ...sg('sg7', 'Florinda', 'Florinda', '11/12'),
     ...sg('sg8', 'R. Almeida', 'RAlmeida', '14/12'), ...sg('sg9', 'Catarina', 'Catarina', '14/12'),
   },
   ticks: ['cc0'],
   legend: [
-    ['b6', '8 · Almoços pedagógicos', '<b>Cor diferente</b>. Preenche o <b>responsável pelo serviço de restaurante</b> e confirma a Catarina. Três preços: alunos 8 €, professores e familiares 12 €, externos 15 €. Recebido: 2 × 8 + 6 × 12 + 10 × 15 = <b>D = 238,00 €</b>. Faltam pagar <b>2 professores</b>: 24,00 € por receber. <b>Comparticipação da escola</b>: 2 × 7 + 8 × 3 = <b>P = 38,00 €</b>.'],
+    ['b6', '8 · Almoços pedagógicos', '<b>Cor diferente</b>. Preenche o <b>responsável pelo serviço de restaurante</b> e confirma a Catarina. Três preços: alunos 8 €, professores e familiares 12 €, externos 15 €. Recebido: 2 × 8 + 8 × 12 + 10 × 15 = <b>D = 262,00 €</b>. Pagaram todos: nada por receber. <b>Comparticipação da escola</b>: 2 × 7 + 8 × 3 = <b>P = 38,00 €</b>.'],
     ['b7', '9 · Receita do bar', '<b>Só a receita dos produtos desta guia</b>, não as restantes vendas do bar. A Florinda confirma a entrada dos 33,60 €: diferença 0.'],
     ['cA', 'A, H e A − H', 'Da receção (três faturas): 73,90 € para 73,07 € previstos, desvio de <b>+0,83 €</b>.'],
     ['cC', 'C = A + B', '73,90 + 4,32 = <b>78,22 €</b>: custo total de produção do almoço e da sopa.'],
-    ['cE', 'D, E e F', 'Receitas: serviço 238,00 €, bar 33,60 €, nada transferido para outro evento.'],
-    ['cG', 'G = D + E + F − C', '238,00 + 33,60 + 0 − 78,22 = <b>193,38 €</b>. Sem a guia, os 33,60 € da sopa e os 4,32 € da compra não apareciam em lado nenhum.'],
-    ['cGP', 'G + P · com a comparticipação', 'Somando o que a escola comparticipa: 193,38 + 38,00 = <b>231,38 €</b>. É o resultado se todos pagassem o preço de referência de 15 €.'],
+    ['cE', 'D, E e F', 'Receitas: serviço 262,00 €, bar 33,60 €, nada transferido para outro evento.'],
+    ['cG', 'G = D + E + F − C', '262,00 + 33,60 + 0 − 78,22 = <b>217,38 €</b>. Sem a guia, os 33,60 € da sopa e os 4,32 € da compra não apareciam em lado nenhum.'],
+    ['cGP', 'G + P · com a comparticipação', 'Somando o que a escola comparticipa: 217,38 + 38,00 = <b>255,38 €</b>. É o resultado se todos pagassem o preço de referência de 15 €.'],
     ['cPP', 'Custo por refeição servida', '78,22 ÷ 20 refeições = <b>3,91 €</b>.'],
-    ['cM', 'FC · Food cost', '78,22 ÷ (238,00 + 33,60 + 38,00) = <b>25%</b>, abaixo dos 35% de referência da restauração.'],
-    ['b8', 'Avaliação e verificação', 'Com food cost de 25%, assinala-se <b>Positivo forte</b>. O Excel faz esta avaliação sozinho. A coordenação de cozinha assina e a Catarina confirma.'],
+    ['cM', 'FC · Food cost', '78,22 ÷ (262,00 + 33,60 + 38,00) = <b>23%</b>, abaixo dos 35% de referência da restauração.'],
+    ['b8', 'Avaliação e verificação', 'Com food cost de 23%, assinala-se <b>Positivo forte</b>. O Excel faz esta avaliação sozinho. A coordenação de cozinha assina e a Catarina confirma.'],
   ],
 },
 { // ---------- COZIDO 4: cenários ----------
@@ -134,7 +134,7 @@ const PAGES = [
     ['p0c12', 'Fecho', 'Quem recebe confirma as 30 taças. Não há preço praticado nem valor realizado.'],
     ['ap', 'Parte 2', 'As matérias-primas complementares contam como custo (B = 4,32 €), seja venda ou oferta.'],
     ['sg4', 'Quem recebe assina', 'Aqui é a organização do festival.'],
-    ['t_real', 'Nas contas finais', 'E = 0, por isso G = 238,00 − 78,22 = <b>159,78 €</b> (menos 33,60 € do que vendendo). A linha <b>O = 36,00 €</b> mostra o valor de oferta, sem entrar no resultado.'],
+    ['t_real', 'Nas contas finais', 'E = 0, por isso G = 262,00 − 78,22 = <b>183,78 €</b> (menos 33,60 € do que vendendo). A linha <b>O = 36,00 €</b> mostra o valor de oferta, sem entrar no resultado.'],
   ],
 },
 { // ---------- AULA PARA O BAR ----------
