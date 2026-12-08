@@ -137,11 +137,13 @@ verso = f'''<div class="page">
           <tr><td class="L">E</td><td>Receita do bar</td><td class="src">bloco 9: valor realizado</td><td data-k="cE"></td></tr>
           <tr><td class="L">F</td><td>Valor transferido para outro evento</td><td class="src">doses utilizadas × custo por dose</td><td data-k="cF"></td></tr>
           <tr class="tot g"><td class="L">G</td><td><b>Resultado = D + E + F − C</b></td><td class="src">com os pagamentos todos efetuados</td><td data-k="cG"></td></tr>
+          <tr class="tot g"><td class="L">ME</td><td><b>Margem de excedente = G ÷ (D + E + F)</b></td><td class="src">% que sobra das receitas, depois dos custos</td><td data-k="cME"></td></tr>
           <tr><td class="L">P</td><td>Margem oferecida pela escola</td><td class="src">bloco 8: referência − preço pago, por pessoa</td><td data-k="cP"></td></tr>
           <tr class="tot g"><td class="L">G + P</td><td><b>Resultado ao preço de referência</b></td><td class="src">se todos pagassem o preço de referência</td><td data-k="cGP"></td></tr>
+          <tr class="tot g"><td class="L">MR</td><td><b>Margem de excedente ao preço de referência = (G + P) ÷ (D + E + F + P)</b></td><td class="src">% que sobraria se todos pagassem o preço de referência</td><td data-k="cMR"></td></tr>
           <tr class="sub2"><td class="L">FC</td><td>Food cost = C ÷ (D + E + F + P)</td><td class="src">custo das matérias-primas ÷ receitas</td><td data-k="cM"></td></tr>
           <tr class="sub2"><td class="L">O</td><td>Valor de oferta (informativo, não entra no resultado)</td><td class="src">frente: doses × preço de tabela</td><td data-k="cO"></td></tr>
-          <tr class="sub2"><td class="L">C ÷ R</td><td>Custo por refeição servida</td><td class="src">C ÷ refeições servidas (bloco 8)</td><td data-k="cPP"></td></tr>
+          <tr class="sub2"><td class="L">C ÷ N</td><td>Custo por refeição servida</td><td class="src">C ÷ N.º de refeições servidas (bloco 8)</td><td data-k="cPP"></td></tr>
         </table>
         <div class="conc" data-k="concl"><b>Avaliação de G + P:</b> {box("cc0", "Positivo forte")} {box("cc1", "Positivo fraco")} {box("cc2", "Negativo próximo do custo")} {box("cc3", "Muito negativo")}
           <div class="rule">Pelo food cost (FC): <b>positivo forte</b> até 35% (o normal na restauração) · <b>positivo fraco</b> de 35% a 100% · <b>negativo próximo do custo</b> de 100% a 140% · <b>muito negativo</b> acima de 140%.</div>

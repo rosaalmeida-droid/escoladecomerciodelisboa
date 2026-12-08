@@ -203,3 +203,9 @@ table.alt td.pr, table.alt td.cp { white-space: nowrap; font-size: 8pt; } table.
 .lbl.g { color: #2e7d32; }
 .s.alm .two-sign { margin-top: 4px; }
 .payl b.dl { background: #2e7d32; color: #fff; border-radius: 3px; padding: 0 4px; margin-right: 3px; }
+/* Contas finais: o mesmo tamanho de letra em todas as linhas; só a cor distingue os totais e as linhas informativas */
+.contas td, .contas tr.tot.g td, .contas tr.sub2 td { font-size: 8.5pt; color: #1d2a30; }
+.contas td.src, .contas tr.sub2 td.src, .contas tr.tot.g td.src { font-size: 8pt; color: #5b6b70; }
+.contas td.L, .contas tr.sub2 td.L, .contas tr.tot.g td.L { font-size: 9pt; color: #fff; }
+.contas tr.sub2 td { font-style: normal; }
+.contas td, .contas tr.sub2 td { height: 28px; }
