@@ -210,6 +210,11 @@ table.alt td.pr, table.alt td.cp { white-space: nowrap; font-size: 8pt; } table.
 .contas td.L, .contas tr.sub2 td.L, .contas tr.tot.g td.L { font-size: 9pt; color: #fff; }
 .contas tr.sub2 td { font-style: normal; }
 .contas td, .contas tr.sub2 td { height: 28px; }
+/* Contas finais: bloco ao preço de referência, a cor de laranja, no fim */
+.contas tr.refh td { background: #b5651d; color: #fff; font-weight: bold; font-size: 8.5pt; height: 22px; text-align: left; }
+.contas tr.ref td { background: #fbeee0; }
+.contas tr.ref.tot td { background: #f6d9b8; }
+.contas tr.ref td.L { background: #b5651d; color: #fff; }
 </style></head><body>
 <div class="page">
   <div class="top">
@@ -308,16 +313,17 @@ table.alt td.pr, table.alt td.cp { white-space: nowrap; font-size: 8pt; } table.
           <tr class="sub2"><td class="L">R</td><td>Dos quais por receber (informativo, já incluído em D)</td><td class="src">bloco 8: quem ainda não pagou</td><td data-k="cR"></td></tr>
           <tr><td class="L">E</td><td>Receita do bar</td><td class="src">bloco 9: valor realizado</td><td data-k="cE"></td></tr>
           <tr><td class="L">F</td><td>Valor transferido para outro evento</td><td class="src">doses utilizadas × custo por dose</td><td data-k="cF"></td></tr>
-          <tr class="tot g"><td class="L">G</td><td><b>Resultado = D + E + F − C</b></td><td class="src">com os pagamentos todos efetuados</td><td data-k="cG"></td></tr>
-          <tr class="tot g"><td class="L">ME</td><td><b>Margem de excedente = G ÷ (D + E + F)</b></td><td class="src">% que sobra das receitas, depois dos custos</td><td data-k="cME"></td></tr>
-          <tr><td class="L">P</td><td>Margem oferecida pela escola</td><td class="src">bloco 8: referência − preço pago, por pessoa</td><td data-k="cP"></td></tr>
-          <tr class="tot g"><td class="L">G + P</td><td><b>Resultado ao preço de referência (15 €)</b></td><td class="src">se todos pagassem o preço de referência (15 €)</td><td data-k="cGP"></td></tr>
-          <tr class="tot g"><td class="L">MR</td><td><b>Margem de excedente ao preço de referência (15 €) = (G + P) ÷ (D + E + F + P)</b></td><td class="src">% que sobraria se todos pagassem o preço de referência (15 €)</td><td data-k="cMR"></td></tr>
-          <tr class="sub2"><td class="L">FC</td><td>Food cost = C ÷ (D + E + F + P)</td><td class="src">custo das matérias-primas ÷ receitas</td><td data-k="cM"></td></tr>
+          <tr class="tot g"><td class="L">G</td><td><b>Resultado real = D + E + F − C</b></td><td class="src">o que a escola recebe, com os pagamentos todos efetuados</td><td data-k="cG"></td></tr>
+          <tr class="tot g"><td class="L">ME</td><td><b>Margem de excedente real = G ÷ (D + E + F)</b></td><td class="src">% que sobra das receitas, depois dos custos</td><td data-k="cME"></td></tr>
           <tr class="sub2"><td class="L">O</td><td>Valor de oferta (informativo, não entra no resultado)</td><td class="src">frente: doses × preço de tabela</td><td data-k="cO"></td></tr>
           <tr class="sub2"><td class="L">C ÷ N</td><td>Custo por refeição servida</td><td class="src">C ÷ N.º de refeições servidas (bloco 8)</td><td data-k="cPP"></td></tr>
+          <tr class="refh"><td colspan="4">Ao preço de referência (15 €): o valor do nosso trabalho</td></tr>
+          <tr class="ref"><td class="L">P</td><td>Margem oferecida pela escola</td><td class="src">bloco 8: referência − preço pago, por pessoa</td><td data-k="cP"></td></tr>
+          <tr class="ref tot"><td class="L">G + P</td><td><b>Resultado ao preço de referência = G + P</b></td><td class="src">o valor do serviço, a 15 € por refeição</td><td data-k="cGP"></td></tr>
+          <tr class="ref tot"><td class="L">MR</td><td><b>Margem de excedente = (G + P) ÷ (D + E + F + P)</b></td><td class="src">% que sobraria a 15 € por refeição</td><td data-k="cMR"></td></tr>
+          <tr class="ref"><td class="L">FC</td><td>Food cost = C ÷ (D + E + F + P)</td><td class="src">custo das matérias-primas ÷ receitas</td><td data-k="cM"></td></tr>
         </table>
-        <div class="conc" data-k="concl"><b>Avaliação de G + P:</b> <span class="ck"><span class="box" data-k="cc0"></span>Positivo forte</span> <span class="ck"><span class="box" data-k="cc1"></span>Positivo fraco</span> <span class="ck"><span class="box" data-k="cc2"></span>Negativo próximo do custo</span> <span class="ck"><span class="box" data-k="cc3"></span>Muito negativo</span>
+        <div class="conc" data-k="concl"><b>Avaliação ao preço de referência (pelo food cost):</b> <span class="ck"><span class="box" data-k="cc0"></span>Positivo forte</span> <span class="ck"><span class="box" data-k="cc1"></span>Positivo fraco</span> <span class="ck"><span class="box" data-k="cc2"></span>Negativo próximo do custo</span> <span class="ck"><span class="box" data-k="cc3"></span>Muito negativo</span>
           <div class="rule">Pelo food cost (FC): <b>positivo forte</b> até 35% (o normal na restauração) · <b>positivo fraco</b> de 35% a 100% · <b>negativo próximo do custo</b> de 100% a 140% · <b>muito negativo</b> acima de 140%.</div>
           <div class="obs" data-k="cobs">Observações:</div></div>
         <div class="two-sign"><div><span class="lbl">Coordenação de cozinha</span><div class="line"><div data-k="sg8n">Nome</div><div data-k="sg8a">Assinatura</div><div class="sm" data-k="sg8d">Data</div></div></div><div><span class="lbl">Catarina: verificado</span><div class="line"><div data-k="sg9n">Nome</div><div data-k="sg9a">Assinatura</div><div class="sm" data-k="sg9d">Data</div></div></div></div>

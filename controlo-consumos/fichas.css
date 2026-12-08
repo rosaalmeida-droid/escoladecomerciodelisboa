@@ -209,3 +209,8 @@ table.alt td.pr, table.alt td.cp { white-space: nowrap; font-size: 8pt; } table.
 .contas td.L, .contas tr.sub2 td.L, .contas tr.tot.g td.L { font-size: 9pt; color: #fff; }
 .contas tr.sub2 td { font-style: normal; }
 .contas td, .contas tr.sub2 td { height: 28px; }
+/* Contas finais: bloco ao preço de referência, a cor de laranja, no fim */
+.contas tr.refh td { background: #b5651d; color: #fff; font-weight: bold; font-size: 8.5pt; height: 22px; text-align: left; }
+.contas tr.ref td { background: #fbeee0; }
+.contas tr.ref.tot td { background: #f6d9b8; }
+.contas tr.ref td.L { background: #b5651d; color: #fff; }

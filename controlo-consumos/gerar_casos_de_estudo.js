@@ -102,7 +102,7 @@ const PAGES = [
     ['cA', 'A, H e A − H', 'Da receção (três faturas): 148,69 € para 147,87 € previstos, desvio de <b>+0,82 €</b>.'],
     ['cC', 'C = A + B', '148,69 + 4,32 = <b>153,01 €</b>: custo total de produção do almoço e da sopa.'],
     ['cE', 'D, E e F', 'Serviço 245,60 € (dos quais <b>R = 80,40 €</b> por receber), bar 33,60 €, nada transferido.'],
-    ['cG', 'G · Resultado', 'Com os pagamentos todos efetuados: 245,60 + 33,60 + 0 − 153,01 = <b>126,19 €</b>.'],
+    ['cG', 'G · Resultado real', 'Com os pagamentos todos efetuados: 245,60 + 33,60 + 0 − 153,01 = <b>126,19 €</b>.'],
     ['cGP', 'G + P · ao preço de referência (15 €)', 'Se tudo fosse cobrado ao preço de referência (15 €): 126,19 + 63,00 = <b>189,19 €</b>. A diferença para G é a margem que a escola oferece.'],
     ['cME', 'ME e MR · Margem de excedente', 'Que parte das receitas sobra depois dos custos: 126,19 ÷ (245,60 + 33,60 + 0) = <b>45,2%</b>. Ao preço de referência (15 €): 189,19 ÷ (279,20 + 63,00) = <b>55,3%</b>.'],
     ['cPP', 'Custo por refeição servida', '153,01 ÷ 23 refeições = <b>6,65 €</b>.'],

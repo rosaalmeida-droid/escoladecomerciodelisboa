@@ -538,21 +538,21 @@ res_cols = [
     ("Doses rejeitadas", 9, INT, '=IF(A{r}="","",SUMIFS(' + gcol("rejeit") + ',' + gcol("orig") + ',A{r}))'),
     ("D · Receita do serviço, com os pagamentos todos efetuados (€)", 12, EUR, '=IF(A{r}="","",N(' + atc("receita") + '))'),
     ("Dos quais por receber (€)", 11, EUR, '=IF(A{r}="","",N(' + atc("por_receber") + '))'),
-    ("G = D + E + F - C · Resultado, com os pagamentos todos efetuados (€)", 13, EUR, rg('=IF(A{r}="","",{receita}{r}+{realiz}{r}+{cedido}{r}-{custo}{r})')),
+    ("G = D + E + F - C · Resultado real, com os pagamentos todos efetuados (€)", 13, EUR, rg('=IF(A{r}="","",{receita}{r}+{realiz}{r}+{cedido}{r}-{custo}{r})')),
     ("P · Margem oferecida pela escola (€)", 12, EUR, '=IF(A{r}="","",N(' + atc("compart") + '))'),
     ("G + P · Resultado ao preço de referência de 15 € (€)", 13, EUR, rg('=IF(A{r}="","",{resultado}{r}+{compart}{r})')),
     ("Receitas totais D + E + F + P (€)", 12, EUR, rg('=IF(A{r}="","",{receita}{r}+{realiz}{r}+{cedido}{r}+{compart}{r})')),
     ("Food cost = C ÷ receitas", 10, PCT, rg('=IF(OR(A{r}="",{receitas}{r}=0),"",{custo}{r}/{receitas}{r})')),
-    ("ME · Margem de excedente = G ÷ (D + E + F)", 10, PCT, rg('=IF(A{r}="","",IF(N({receita}{r})+N({realiz}{r})+N({cedido}{r})=0,"",N({resultado}{r})/(N({receita}{r})+N({realiz}{r})+N({cedido}{r}))))')),
+    ("ME · Margem de excedente real = G ÷ (D + E + F)", 10, PCT, rg('=IF(A{r}="","",IF(N({receita}{r})+N({realiz}{r})+N({cedido}{r})=0,"",N({resultado}{r})/(N({receita}{r})+N({realiz}{r})+N({cedido}{r}))))')),
     ("MR · Margem de excedente ao preço de referência de 15 € = (G + P) ÷ (D + E + F + P)", 12, PCT, rg('=IF(OR(A{r}="",{receitas}{r}=0),"",{res_comp}{r}/{receitas}{r})')),
     ("Avaliação do resultado (pelo food cost)", 22, None, rg("=IF(OR(A{r}=\"\",AND({custo}{r}=0,{receitas}{r}=0)),\"\",IF({receitas}{r}=0,\"Muito negativo\",IF({fc}{r}<='Equivalências Bar'!$F$10,\"Positivo forte\",IF({fc}{r}<=1,\"Positivo fraco\",IF({fc}{r}<='Equivalências Bar'!$F$11,\"Negativo próximo do custo\",\"Muito negativo\")))))")),
     ("Guias por fechar", 8, INT, '=IF(A{r}="","",COUNTIFS(' + gcol("orig") + ',A{r},' + gcol("fecho") + ',"<>Sim"))'),
     ("Pagamentos (Rosa Bule)", 13, None, '=IF(A{r}="","",IF(' + atc("pag_ok") + '="Sim","Confirmado",IF(N(' + atc("receita") + ')=0,"","Por confirmar")))'),
 ]
 rs["A1"] = "Mapa de Custos por Atividade"; fmt_cell(rs["A1"], bold=True, color=TEAL, size=14)
-rs["A2"] = "Atualiza-se sozinho. As letras são as mesmas das Contas finais da guia em papel."; fmt_cell(rs["A2"], color="595959")
+rs["A2"] = "Atualiza-se sozinho. As letras são as mesmas das Contas finais da guia em papel. A verde: resultado real. A laranja: ao preço de referência (15 €), o valor do nosso trabalho."; fmt_cell(rs["A2"], color="595959")
 for j, (h, w, num, f) in enumerate(res_cols, start=1):
-    c = rs.cell(row=3, column=j, value=h); fmt_cell(c, bold=True, color=WHITE, fill="5B7F8A", align="center", wrap=True); c.border = BOX
+    c = rs.cell(row=3, column=j, value=h); fmt_cell(c, bold=True, color=WHITE, fill=("B5651D" if RC[j - 1] in ("compart", "res_comp", "receitas", "fc", "margem", "aval") else "2E7D32" if RC[j - 1] in ("resultado", "m_exc") else "5B7F8A"), align="center", wrap=True); c.border = BOX
     rs.column_dimensions[L(j)].width = w
     for k in range(N):
         r = R0 + k
