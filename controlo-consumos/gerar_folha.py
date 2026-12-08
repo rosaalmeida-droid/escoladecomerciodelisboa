@@ -79,16 +79,16 @@ rows = [
     ("Cabeçalho escuro", "Coluna a preencher. Cabeçalho cinzento-azulado: coluna automática."),
     (None, None),
     ("Circuito", None),
-    ("1. Atividades", "Criar o código da atividade antes de tudo (ex.: EVT-NATAL-1812, AULA-12CP-0312, BAR-10CP-0912). Sem código não há imputação de custos."),
+    ("1. Atividades", "Registar a atividade antes de tudo, com um nome que não se repita (ex.: Almoço de Natal 18/12, Aula Pastelaria 10.º CP 09/12). É esse nome que se escolhe nas outras folhas para imputar os custos."),
     ("2. Produtos", "Catálogo com embalagem, conteúdo e preço da embalagem. O custo por kg, L ou unidade é calculado. Atualizar o preço sempre que chega uma fatura nova."),
     ("3. Requisições", "O professor pede em unidades de utilização (kg, L, un). A folha mostra as embalagens necessárias e o custo estimado. As compras indicam o N.º de encomenda em que a linha entrou."),
     ("4. Receção", "Quem recebe regista embalagens e valor faturado por produto e N.º de encomenda. A folha cruza com as requisições: Conforme, Falta, Excesso para economato, Não requisitado. O custo real volta sozinho para cada requisição."),
-        ("5. Guia Transferência", "Uma só guia para tudo o que sai da cozinha para aproveitar, no bar ou noutro evento: estado do produto (fresco, confecionado ou congelado), peso, capitação, doses, preço por dose (pela tabela de equivalências) e valor previsto de venda. Quando o destino é outro evento, indica-se o código do evento e o custo passa da atividade de origem para a de destino. No fecho, quem recebe regista as doses que chegaram de facto, as doses vendidas ou usadas, o preço a que o bar vendeu, as consumidas pelo pessoal e as rejeitadas, e confirma o fecho. A guia em papel, assinada, fica arquivada com o mesmo número."),
+        ("5. Guia Transferência", "Uma só guia para tudo o que sai da cozinha para aproveitar, no bar ou noutro evento: estado do produto (fresco, confecionado ou congelado), peso, capitação, doses, preço por dose (pela tabela de equivalências) e valor previsto de venda. Quando o destino é outro evento, indica-se o evento de destino e o custo passa da atividade de origem para a de destino. No fecho, quem recebe regista as doses que chegaram de facto, as doses vendidas ou usadas, o preço a que o bar vendeu, as consumidas pelo pessoal e as rejeitadas, e confirma o fecho. A guia em papel, assinada, fica arquivada com o mesmo número."),
     ("6. Guia - Apoio", "A segunda parte da mesma guia: matérias-primas de apoio tiradas da cozinha, economato ou arca fora da requisição (aulas práticas que produzem para o bar). Basta o N.º da guia: data, atividade e turma vêm sozinhas."),
     ("7. Equivalências Bar", "Tabela de preços por tipo de dose. Os valores são uma proposta e têm de ser aprovados pela direção."),
     ("8. Resumo por Atividade", "Mapa de custos para a direção: custo estimado, custo real, consumos de apoio, valor previsto e realizado no bar, doses rejeitadas e custo líquido."),
     (None, None),
-    ("Linhas de exemplo", "As linhas com códigos começados por EX- são exemplos para mostrar o funcionamento. Apagar antes de começar a usar. Os preços do catálogo são ilustrativos: substituir pelos da última fatura."),
+    ("Linhas de exemplo", "As linhas marcadas com (exemplo) e os números começados por EX- são exemplos para mostrar o funcionamento. Apagar antes de começar a usar. Os preços do catálogo são ilustrativos: substituir pelos da última fatura."),
 ]
 for i, (a, b) in enumerate(rows, start=1):
     ca = ws0.cell(row=i, column=2, value=a); cb = ws0.cell(row=i, column=3, value=b)
@@ -126,8 +126,8 @@ eq["E1"] = "Preços propostos, a aprovar pela direção."; fmt_cell(eq["E1"], co
 
 # ---------------- Atividades ----------------
 at = sheet("Atividades", [
-    ("Código da atividade", 20, "in", "@", None, "Código único. Ex.: EVT-NATAL-1812 (evento), AULA-12CP-0312 (aula), BAR-10CP-0912 (produção em aula para o bar)."),
-    ("Designação", 34, "in", None, None, None),
+    ("Atividade", 32, "in", "@", None, "Nome da aula, evento ou almoço. Não pode repetir-se: juntar a data se for preciso (ex.: Almoço de Natal 18/12)."),
+    ("Notas", 30, "in", None, None, None),
     ("Tipo", 22, "in", None, None, None),
     ("Turma", 10, "in", None, None, None),
     ("Professor / Responsável", 24, "in", None, None, None),
@@ -135,10 +135,10 @@ at = sheet("Atividades", [
     ("N.º de refeições / pax", 12, "in", INT, None, None),
 ])
 dv_list(at, '"Aula prática,Aula prática para o bar,Evento,Almoço pedagógico,Outro"', "C")
-put(at, 2, ["EX-EVT-NATAL", "Almoço de Natal (exemplo)", "Evento", "12.º CP", "Prof. responsável", None, 60])
-put(at, 3, ["EX-BAR-10CP", "Pastelaria para o bar (exemplo)", "Aula prática para o bar", "10.º CP", "Prof. responsável", None, 40])
+put(at, 2, ["Almoço de Natal (exemplo)", "Almoço de Natal da escola", "Evento", "12.º CP", "Prof. responsável", None, 60])
+put(at, 3, ["Pastelaria para o bar (exemplo)", "Aula prática com produção para o bar", "Aula prática para o bar", "10.º CP", "Prof. responsável", None, 40])
 import datetime
-put(at, 4, ["EX-EVT-JANTAR", "Jantar de Gala (exemplo)", "Evento", "12.º CP", "Prof. responsável", None, 40])
+put(at, 4, ["Jantar de Gala (exemplo)", "Jantar de Gala", "Evento", "12.º CP", "Prof. responsável", None, 40])
 at["F2"] = datetime.date(2026, 12, 18); at["F3"] = datetime.date(2026, 12, 9); at["F4"] = datetime.date(2026, 12, 20)
 
 # ---------------- Produtos ----------------
@@ -174,7 +174,7 @@ def lk(col, key):  # lookup no catálogo
 rq = sheet("Requisições", [
     ("N.º requisição", 11, "in", "@", None, "Número da requisição interna (papel ou digital)."),
     ("Data", 11, "in", DATE, None, None),
-    ("Código da atividade", 18, "in", None, None, "Escolher da lista (folha Atividades)."),
+    ("Atividade", 26, "in", None, None, "Escolher da lista (folha Atividades)."),
     ("Professor", 20, "calc", None, '=IF(C{r}="","",IFERROR(INDEX(Atividades!$E$2:$E$501,MATCH(C{r},Atividades!$A$2:$A$501,0)),""))', None),
     ("Produto", 24, "in", None, None, "Escolher da lista (folha Produtos)."),
     ("Unidade", 8, "calc", None, "=" + lk("E", "E"), None),
@@ -193,11 +193,11 @@ rq = sheet("Requisições", [
     ("Diferença real - estimado (€)", 12, "calc", EUR, '=IF(OR(R{r}="",K{r}=""),"",R{r}-K{r})', None),
 ])
 dv_list(rq, "Atividades!$A$2:$A$501", "C"); dv_list(rq, LP, "E")
-ex_rq = [("EX-R001", datetime.date(2026, 12, 10), "EX-EVT-NATAL", "Bacalhau demolhado", 9, "EX-E01"),
-         ("EX-R001", datetime.date(2026, 12, 10), "EX-EVT-NATAL", "Natas 35%", 3, "EX-E01"),
-         ("EX-R002", datetime.date(2026, 12, 4), "EX-BAR-10CP", "Farinha T55", 6, "EX-E01"),
-         ("EX-R002", datetime.date(2026, 12, 4), "EX-BAR-10CP", "Chocolate 70%", 2, "EX-E01"),
-         ("EX-R002", datetime.date(2026, 12, 4), "EX-BAR-10CP", "Natas 35%", 2, "EX-E01")]
+ex_rq = [("EX-R001", datetime.date(2026, 12, 10), "Almoço de Natal (exemplo)", "Bacalhau demolhado", 9, "EX-E01"),
+         ("EX-R001", datetime.date(2026, 12, 10), "Almoço de Natal (exemplo)", "Natas 35%", 3, "EX-E01"),
+         ("EX-R002", datetime.date(2026, 12, 4), "Pastelaria para o bar (exemplo)", "Farinha T55", 6, "EX-E01"),
+         ("EX-R002", datetime.date(2026, 12, 4), "Pastelaria para o bar (exemplo)", "Chocolate 70%", 2, "EX-E01"),
+         ("EX-R002", datetime.date(2026, 12, 4), "Pastelaria para o bar (exemplo)", "Natas 35%", 2, "EX-E01")]
 for i, (n, d, a, p, q, e) in enumerate(ex_rq, start=2):
     rq.cell(row=i, column=1, value=n); rq.cell(row=i, column=2, value=d); rq.cell(row=i, column=3, value=a)
     rq.cell(row=i, column=5, value=p); rq.cell(row=i, column=7, value=q); rq.cell(row=i, column=12, value=e)
@@ -239,7 +239,7 @@ GA = "'Guia Transferência'!$A$2:$A$501"
 ca = sheet("Guia - Apoio", [
     ("N.º guia", 10, "in", "@", None, "O mesmo número da Guia de Transferência Interna. Data, atividade e turma vêm da guia."),
     ("Data", 11, "calc", DATE, '=IF(A{r}="","",IFERROR(INDEX(\'Guia Transferência\'!$B$2:$B$501,MATCH(A{r},' + GA + ',0)),""))', None),
-    ("Código da atividade", 18, "calc", None, '=IF(A{r}="","",IFERROR(INDEX(\'Guia Transferência\'!$C$2:$C$501,MATCH(A{r},' + GA + ',0)),""))', None),
+    ("Atividade", 26, "calc", None, '=IF(A{r}="","",IFERROR(INDEX(\'Guia Transferência\'!$C$2:$C$501,MATCH(A{r},' + GA + ',0)),""))', None),
     ("Turma", 9, "calc", None, '=IF(C{r}="","",IFERROR(INDEX(Atividades!$D$2:$D$501,MATCH(C{r},Atividades!$A$2:$A$501,0)),""))', None),
     ("Preparação", 26, "in", None, None, "Para que preparação da guia foi usada (ex.: Bolo de chocolate)."),
     ("Matéria-prima de apoio", 24, "in", None, None, "Só o que foi tirado da cozinha, economato ou arca fora da requisição."),
@@ -268,9 +268,9 @@ EV = '{dest}{r}="Outro evento"'
 gt = sheet("Guia Transferência", [
     ("N.º guia", 9, "in", "@", None, "O mesmo número da guia em papel assinada."),
     ("Data", 11, "in", DATE, None, None),
-    ("Código da atividade (origem)", 18, "in", None, None, None),
+    ("Atividade de origem", 26, "in", None, None, "Aula, evento ou almoço de onde sai o produto."),
     ("Destino", 13, "in", None, None, "Bar ou Outro evento."),
-    ("Código do evento de destino", 18, "in", None, None, "Só quando o destino é outro evento."),
+    ("Evento de destino", 26, "in", None, None, "Só quando o destino é outro evento."),
     ("Preparação", 24, "in", None, None, None),
     ("Forma de consumo", 20, "in", None, None, "Como vai ser servido. Ex.: prato quente reaquecido, fatia, taça individual."),
     ("Estado do produto", 13, "in", None, None, "Fresco, confecionado ou congelado."),
@@ -305,9 +305,9 @@ dv_list(gt, "Atividades!$A$2:$A$501", G["dest_cod"]); dv_list(gt, '"Fresco,Confe
 dv_list(gt, LE, G["equiv"]); dv_list(gt, '"Sim,Não"', G["fecho"])
 dv_list(gt, '"Fim do prazo,Aspeto / qualidade,Quebra,Outro"', G["motivo"])
 ex_gt = [
-    dict(num="EX-G01", data=datetime.date(2026, 12, 9), orig="EX-BAR-10CP", dest="Bar", prep="Bolo de chocolate", forma="Fatia", estado="Confecionado", equiv="Bolo / Fatia", peso=2.4, cap=120, custo_prep=14.20, ate=datetime.date(2026, 12, 11), aut="Chefe de cozinha", rec_por="Resp. bar", receb=20, vend=17, preco_prat=1.20, pessoal=2, rejeit=1, motivo="Aspeto / qualidade", fecho="Sim"),
-    dict(num="EX-G02", data=datetime.date(2026, 12, 18), orig="EX-EVT-NATAL", dest="Bar", prep="Bacalhau com natas", forma="Prato quente reaquecido", estado="Congelado", equiv="Refeição de bar", peso=3.2, cap=320, custo_prep=11.50, ate=datetime.date(2026, 12, 19), aut="Chefe de cozinha", rec_por="Resp. bar", fecho="Não"),
-    dict(num="EX-G03", data=datetime.date(2026, 12, 18), orig="EX-EVT-NATAL", dest="Outro evento", dest_cod="EX-EVT-JANTAR", prep="Mini quiches", forma="Canapé no coffee break", estado="Congelado", equiv="Snack", peso=1.5, cap=30, custo_prep=9.00, ate=datetime.date(2026, 12, 20), aut="Chefe de cozinha", rec_por="Prof. responsável", receb=50, vend=46, rejeit=4, motivo="Quebra", fecho="Sim"),
+    dict(num="EX-G01", data=datetime.date(2026, 12, 9), orig="Pastelaria para o bar (exemplo)", dest="Bar", prep="Bolo de chocolate", forma="Fatia", estado="Confecionado", equiv="Bolo / Fatia", peso=2.4, cap=120, custo_prep=14.20, ate=datetime.date(2026, 12, 11), aut="Chefe de cozinha", rec_por="Resp. bar", receb=20, vend=17, preco_prat=1.20, pessoal=2, rejeit=1, motivo="Aspeto / qualidade", fecho="Sim"),
+    dict(num="EX-G02", data=datetime.date(2026, 12, 18), orig="Almoço de Natal (exemplo)", dest="Bar", prep="Bacalhau com natas", forma="Prato quente reaquecido", estado="Congelado", equiv="Refeição de bar", peso=3.2, cap=320, custo_prep=11.50, ate=datetime.date(2026, 12, 19), aut="Chefe de cozinha", rec_por="Resp. bar", fecho="Não"),
+    dict(num="EX-G03", data=datetime.date(2026, 12, 18), orig="Almoço de Natal (exemplo)", dest="Outro evento", dest_cod="Jantar de Gala (exemplo)", prep="Mini quiches", forma="Canapé no coffee break", estado="Congelado", equiv="Snack", peso=1.5, cap=30, custo_prep=9.00, ate=datetime.date(2026, 12, 20), aut="Chefe de cozinha", rec_por="Prof. responsável", receb=50, vend=46, rejeit=4, motivo="Quebra", fecho="Sim"),
 ]
 for i, d in enumerate(ex_gt, start=2):
     for k, v in d.items():
@@ -319,8 +319,8 @@ R0 = 4  # primeira linha de dados
 GT = "'Guia Transferência'!$"
 def gcol(k): return GT + G[k] + ":$" + G[k]
 res_cols = [
-    ("Código da atividade", 18, None, '=IF(Atividades!A{a}="","",Atividades!A{a})'),
-    ("Designação", 30, None, '=IF(A{r}="","",Atividades!B{a})'),
+    ("Atividade", 30, None, '=IF(Atividades!A{a}="","",Atividades!A{a})'),
+    ("Notas", 26, None, '=IF(A{r}="","",Atividades!B{a}&"")'),
     ("Tipo", 18, None, '=IF(A{r}="","",Atividades!C{a})'),
     ("Custo estimado (requisições)", 13, EUR, '=IF(A{r}="","",SUMIFS(Requisições!$K:$K,Requisições!$C:$C,A{r}))'),
     ("Custo real (requisições)", 13, EUR, '=IF(A{r}="","",SUMIFS(Requisições!$R:$R,Requisições!$C:$C,A{r}))'),

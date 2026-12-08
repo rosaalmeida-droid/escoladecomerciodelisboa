@@ -64,26 +64,32 @@ td.eq { font-size: 6.8pt; }
 .dest b { color: #b5651d; letter-spacing: .5px; }
 .dest .box { width: 11px; height: 11px; vertical-align: -2px; }
 .dest .ln { flex: 1; color: #8a4a12; font-size: 7.5pt; border-bottom: 1px solid #c9a27f; padding-bottom: 2px; }
+.f.w4 { flex: 4; }
+.hint { font-size: 6.5pt; color: #9aaab0; margin-left: 6px; }
+.f .hint { position: absolute; }
+.f { position: relative; }
+.f .hint { top: 4px; right: 8px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo { height: 15mm; width: auto; }
 </style></head><body>
 
 <!-- ============ GUIA DE TRANSFERÊNCIA INTERNA ============ -->
 <div class="page">
   <div class="top">
-    <div><div class="school">Escola de Comércio de Lisboa · Restaurante Pedagógico</div>
+    <div class="brand"><img class="logo" src="logo-ecl.png" alt="" onerror="this.remove()"><div><div class="school">Escola de Comércio de Lisboa · Restaurante Pedagógico</div>
       <h1>Guia de Transferência Interna</h1>
-      <div class="sub">Excedentes de produção e produções de aulas práticas · Cozinha → Bar ou outro evento</div></div>
+      <div class="sub">Excedentes de produção e produções de aulas práticas · Cozinha → Bar ou outro evento</div></div></div>
     <div class="num"><b>N.º da guia</b><span></span></div>
   </div>
 
   <div class="meta">
     <div class="f"><b>Data</b></div>
     <div class="f"><b>Hora</b></div>
-    <div class="f w2"><b>Código da atividade de origem</b></div>
-    <div class="f w2"><b>Aula / evento / almoço</b></div>
+    <div class="f w4"><b>Atividade de origem</b><small class="hint">aula, evento ou almoço de onde sai o produto</small></div>
     <div class="f"><b>Turma</b></div>
     <div class="f w2"><b>Professor / responsável</b></div>
   </div>
-  <div class="dest"><b>DESTINO</b><span><span class="box"></span> Bar</span><span><span class="box"></span> Outro evento</span><span class="ln">Código / nome do evento:</span></div>
+  <div class="dest"><b>DESTINO</b><span><span class="box"></span> Bar</span><span><span class="box"></span> Outro evento</span><span class="ln">Nome do evento:</span></div>
 
   <div class="step"><i>1</i><strong>Produtos que vão para o bar</strong><small>a cozinha preenche ao entregar; quem recebe completa as colunas laranja no fecho</small></div>
   <table>
@@ -147,9 +153,9 @@ td.eq { font-size: 6.8pt; }
 <!-- ============ REGISTO DE RECEÇÃO ============ -->
 <div class="page">
   <div class="top">
-    <div><div class="school">Escola de Comércio de Lisboa · Restaurante Pedagógico</div>
+    <div class="brand"><img class="logo" src="logo-ecl.png" alt="" onerror="this.remove()"><div><div class="school">Escola de Comércio de Lisboa · Restaurante Pedagógico</div>
       <h1>Registo de Receção de Mercadorias</h1>
-      <div class="sub">Controlo interno: o que foi pedido e o que chegou</div></div>
+      <div class="sub">Controlo interno: o que foi pedido e o que chegou</div></div></div>
     <div class="num"><b>N.º encomenda</b><span></span></div>
   </div>
   <div class="meta">

@@ -8,7 +8,7 @@ const CASES = [
   story: 'Na aula de Pastelaria de 9 de dezembro, o 10.º CP fez um <b>bolo de chocolate</b> e <b>queques de laranja</b> para vender no bar. Os ovos e a manteiga vieram do economato e o açúcar e as laranjas da cozinha, <b>fora da requisição da aula</b>. No fim do dia seguinte, o bar vendeu os queques mais baratos para não sobrarem.',
   who: 'Cozinha: cabeçalho, partes 1 e 2, assinatura 3 · Bar: assinatura 4 e, no fecho, colunas laranja e assinatura 5',
   fill: {
-    num: 'G-014', meta: ['09/12/2026', '12:30', 'BAR-10CP-0912', 'Aula prática de Pastelaria', '10.º CP', 'Formador de Pastelaria'],
+    num: 'G-014', meta: ['09/12/2026', '12:30', 'Aula prática de Pastelaria', '10.º CP', 'Formador de Pastelaria'],
     dest: 0, destTxt: '',
     rows: [
       { c: ['Bolo de chocolate', 'Fatia', null, null, '2,4', '120', '20', '1,20 €', '24,00 €', '11/12 17h', '20', '17', '1,20 €', '2', '1 aspeto', '20,40 €'], estado: 1, eq: 5 },
@@ -22,7 +22,7 @@ const CASES = [
     ['num', 1], ['dest', 2], ['row0c0', 3], ['row0c4', 4], ['row0c7', 5], ['row0c9', 6], ['apoio', 7], ['sign0', 8], ['sign1', 9], ['row0c10', 10], ['row1c12', 11], ['sign2', 12],
   ],
   legend: [
-    ['Cabeçalho', 'N.º da guia, data, hora e o <b>código da atividade</b>, o mesmo que está na requisição da aula.'],
+    ['Cabeçalho', 'N.º da guia, data, hora e a <b>atividade</b> de onde sai o produto: aqui, a aula de Pastelaria do 10.º CP.'],
     ['Destino', 'Assinalar <b>Bar</b>.'],
     ['O produto', 'Nome, como vai ser servido, estado (fresco, confecionado ou congelado) e equivalência.'],
     ['Peso e capitação', 'Pesar tudo e dizer quanto pesa uma dose. Doses = peso ÷ capitação: 2,4 kg ÷ 120 g = <b>20 fatias</b>.'],
@@ -41,8 +41,8 @@ const CASES = [
   story: 'No <b>Almoço de Natal</b> de 18 de dezembro sobraram 1,5 kg de <b>mini quiches</b> que nunca saíram da cozinha. Foram congeladas e usadas no welcome drink do <b>Jantar de Gala</b> de 20 de dezembro. Quatro partiram-se ao descongelar.',
   who: 'Cozinha: cabeçalho, parte 1 e assinatura 3 · Responsável do Jantar de Gala: assinatura 4 e, no fim do jantar, colunas laranja e assinatura 5',
   fill: {
-    num: 'G-021', meta: ['18/12/2026', '16:00', 'EVT-NATAL-1812', 'Almoço de Natal', '12.º CP', 'Chefe de Cozinha'],
-    dest: 1, destTxt: 'EVT-GALA-2012 · Jantar de Gala',
+    num: 'G-021', meta: ['18/12/2026', '16:00', 'Almoço de Natal', '12.º CP', 'Chefe de Cozinha'],
+    dest: 1, destTxt: 'Jantar de Gala (20/12)',
     rows: [
       { c: ['Mini quiches de legumes', 'Canapé no welcome drink', null, null, '1,5', '30', '50', '–', '–', '20/12 19h', '50', '46', '–', '0', '4 partidas', '–'], estado: 2, eq: 6 },
     ],
@@ -52,7 +52,7 @@ const CASES = [
   },
   badges: [['dest', 1], ['row0c0', 2], ['row0c7', 3], ['apoio', 4], ['sign1', 5], ['row0c10', 6], ['sign2', 7]],
   legend: [
-    ['Destino', 'Assinalar <b>Outro evento</b> e escrever o código do evento que vai usar o produto. O código da atividade, no cabeçalho, é o do evento de onde o produto <b>sai</b>.'],
+    ['Destino', 'Assinalar <b>Outro evento</b> e escrever o nome do evento que vai usar o produto. No cabeçalho, a atividade é a de onde o produto <b>sai</b>: o Almoço de Natal.'],
     ['O produto', 'Igual ao Caso 1: estado <b>Congelado</b>, equivalência Snack, 1,5 kg ÷ 30 g = 50 doses.'],
     ['Sem preço', 'Não vai ser vendido, por isso o preço, o valor previsto e o valor realizado ficam com um traço.'],
     ['Sem apoio', 'A parte 2 fica em branco: o custo das quiches já está na requisição do Almoço de Natal.'],
