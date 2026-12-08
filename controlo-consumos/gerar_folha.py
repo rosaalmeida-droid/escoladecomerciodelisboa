@@ -506,7 +506,7 @@ R0 = 4  # primeira linha de dados
 GT = "'Guia Transferência'!$"
 def gcol(k): return GT + G[k] + ":$" + G[k]
 RC = ["atv", "notas", "tipo", "p_prev", "p_pres", "p_pag", "faltam", "est", "real", "dif_req", "apoio", "receb_ev", "custo", "custo_pp", "doses", "prev_bar",
-      "realiz", "entregue", "cedido", "oferta", "rejeit", "receita", "resultado", "compart", "res_comp", "receitas", "fc", "margem", "aval", "guias", "pag"]
+      "realiz", "entregue", "ganho_ap", "cedido", "oferta", "rejeit", "receita", "resultado", "compart", "res_comp", "receitas", "fc", "margem", "aval", "guias", "pag"]
 Rz = {k: L(i + 1) for i, k in enumerate(RC)}
 def rg(expr): return expr.replace("{r}", "\x00").replace("{a}", "\x01").format(**Rz).replace("\x00", "{r}").replace("\x01", "{a}")
 def atc(k): return "Atividades!" + A_[k] + "{a}"
@@ -530,6 +530,7 @@ res_cols = [
     ("Valor previsto no bar (€)", 11, EUR, '=IF(A{r}="","",SUMIFS(' + gcol("prev") + ',' + gcol("orig") + ',A{r}))'),
     ("E · Receita do bar (€)", 12, EUR, '=IF(A{r}="","",SUMIFS(' + gcol("realiz") + ',' + gcol("orig") + ',A{r}))'),
     ("Receita entregue pelo bar (Florinda) (€)", 12, EUR, '=IF(A{r}="","",SUMIFS(' + gcol("entregue") + ',' + gcol("orig") + ',A{r}))'),
+    ("Ganho do aproveitamento dos excedentes: E + F − B (€)", 13, EUR, rg('=IF(OR(A{r}="",AND(N({realiz}{r})=0,N({cedido}{r})=0)),"",N({realiz}{r})+N({cedido}{r})-N({apoio}{r}))')),
     ("F · Transferido para outros eventos (€)", 12, EUR, '=IF(A{r}="","",SUMIFS(' + gcol("cedido") + ',' + gcol("orig") + ',A{r}))'),
     ("O · Valor de oferta (informativo) (€)", 12, EUR, '=IF(A{r}="","",SUMIFS(' + gcol("oferta_valor") + ',' + gcol("orig") + ',A{r}))'),
     ("Doses rejeitadas", 9, INT, '=IF(A{r}="","",SUMIFS(' + gcol("rejeit") + ',' + gcol("orig") + ',A{r}))'),
@@ -557,7 +558,7 @@ for j, (h, w, num, f) in enumerate(res_cols, start=1):
         t = rs.cell(row=R0 + N, column=j, value=f"=SUM({L(j)}{R0}:{L(j)}{last})"); fmt_cell(t, bold=True, num=num, fill=TEAL2); t.border = BOX
 # total ao topo, mais visível
 rs["G2"] = "Total geral:"; fmt_cell(rs["G2"], bold=True, align="right")
-for j in [RC.index(k) + 1 for k in ("est", "real", "dif_req", "apoio", "receb_ev", "custo", "realiz", "entregue", "cedido", "oferta", "receita", "resultado", "compart", "res_comp")]:
+for j in [RC.index(k) + 1 for k in ("est", "real", "dif_req", "apoio", "receb_ev", "custo", "realiz", "entregue", "ganho_ap", "cedido", "oferta", "receita", "resultado", "compart", "res_comp")]:
     c = rs.cell(row=2, column=j, value=f"=SUM({L(j)}{R0}:{L(j)}{R0+N-1})"); fmt_cell(c, bold=True, num=EUR, fill=TEAL2); c.border = BOX
 rs.cell(row=R0 + N, column=1, value="TOTAL"); fmt_cell(rs.cell(row=R0 + N, column=1), bold=True, fill=TEAL2)
 rs.row_dimensions[3].height = 45; rs.freeze_panes = "B4"
