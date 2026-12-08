@@ -1,175 +1,272 @@
+// Gera os casos de estudo: cada página mostra uma ficha preenchida, com números e legenda.
+// Uso: node gerar_casos_de_estudo.js <caminho absoluto de fichas-em-papel.html> <pasta>/saida.pdf
 const { chromium } = require('playwright');
 const path = require('path');
 const SRC = process.argv[2], OUT = process.argv[3];
 
-const CASES = [
-{
-  title: 'Caso 1 · Produção de uma aula prática que vai para o bar',
-  story: 'Na aula de Pastelaria de 9 de dezembro, o 2.º ACP do professor Mateus Freire fez um <b>bolo de chocolate</b> e <b>queques de laranja</b> para vender no bar. Da cozinha vieram os ovos, o açúcar e as laranjas (economato) e a manteiga (arca). Do bar veio o leite. Tudo <b>fora da requisição da aula</b>. No fim do dia seguinte, o bar vendeu os queques mais baratos para não sobrarem.',
-  who: 'Professor: cabeçalho, partes 1 e 2, assinatura 3 · Cecília (bar): assinatura 4 e, no fecho, colunas laranja e assinatura 5 · Catarina: bloco 6',
+const FRENTE = 0, VERSO = 1, RECECAO = 2;
+const sg = (k, n, a, d) => ({ [k + 'n']: n, [k + 'a']: '§' + a, [k + 'd']: d });
+const row = (i, vals) => Object.fromEntries(vals.map((v, j) => [`p${i}c${j}`, v]).filter(([, v]) => v !== null));
+const ap = (i, nome, q, un, custo) => ({ [`a${i}c0`]: nome, [`a${i}c1`]: q, [`a${i}c2`]: un, [`a${i}c4`]: custo });
+const rc = (i, vals) => Object.fromEntries(vals.map((v, j) => [`r${i}c${j}`, v]).filter(([, v]) => v !== null && v !== ''));
+
+const COZ_STORY = 'No dia <b>4 de dezembro de 2026</b>, o <b>3.º ACP</b> do professor Mateus Freire serviu o <b>almoço pedagógico de cozido à portuguesa</b> a <b>20 pessoas</b>, a 12,00 € cada (inscreveram-se 20, pagaram 18).';
+
+const PAGES = [
+{ // ---------- COZIDO 1: receção ----------
+  page: RECECAO,
+  kicker: 'Caso 1 · Cozido à portuguesa · passo 1 de 4',
+  title: 'A compra chega: conferir a fatura com a requisição',
+  story: COZ_STORY + ' A requisição R-118 previa <b>73,07 €</b> para 20 pessoas. As compras foram feitas em conjunto com outras aulas: a couve vem em caixa de 10 kg, a batata em saco de 25 kg e a cenoura em saco de 5 kg.',
+  who: 'Quem recebe a mercadoria preenche e assina · responsável pelas compras confirma',
   fill: {
-    num: 'G-014', meta: ['09/12/2026', '12:30', 'Aula prática de Pastelaria', '2.º ACP', 'Mateus Freire'],
-    dest: 0, destTxt: '', serv: 0, servP: ['', ''],
-    rows: [
-      { c: ['Bolo de chocolate', 'Fatia', null, null, '2,4', '120', '20', '1,20 €', '24,00 €', '11/12 17h', '20', '17', '1,20 €', '2', '1 aspeto', '20,40 €'], estado: 1, eq: 5 },
-      { c: ['Queques de laranja', 'Unidade embalada', null, null, '1,5', '60', '25', '1,20 €', '30,00 €', '11/12 17h', '25', '25', '1,00 €', '0', '0', '25,00 €'], estado: 1, eq: 5 },
-    ],
-    apoio: [['Ovos M', '24', 'un', 0], ['Manteiga sem sal', '1', 'kg', 1], ['Açúcar branco', '1,5', 'kg', 0], ['Laranjas', '1', 'kg', 0], ['Leite meio-gordo', '1', 'L', 2]],
-    totals: ['45', '54,00 €', '', '45,40 €'],
-    pay: ['–', '–', '–', '–', '45,40'],
-    sign: [['M. Freire', 'MFreire', '09/12'], ['Cecília', 'Cecília', '09/12'], ['Cecília', 'Cecília', '11/12'], ['Catarina', 'Catarina', '12/12']],
+    enc: 'E-105', r_data: '02/12/2026', r_forn: 'Talho · Frutaria', r_fat: 'A/1203 · 456', r_atv: 'Almoço Pedagógico · Cozido à Portuguesa', r_req: 'R-118', r_guia: 'G-031',
+    ...rc(0, ['Carne de vaca', '2,5 kg', '2,5 kg', '23,75', '24,50', '+0,75', '', 'preço subiu']),
+    ...rc(1, ['Entrecosto', '1,5 kg', '1,5 kg', '8,85', '8,85', '0']),
+    ...rc(2, ['Toucinho', '1 kg', '1 kg', '4,80', '4,80', '0']),
+    ...rc(3, ['Galinha', '2 kg', '2 kg', '8,40', '8,40', '0']),
+    ...rc(4, ['Chouriço · farinheira · morcela', '2 kg', '2 kg', '16,42', '16,42', '0']),
+    ...rc(5, ['Couve portuguesa', '3 kg', '10 kg (1 cx)', '3,60', '12,00', '+8,40', '7 kg · 8,40', 'caixa de 10 kg']),
+    ...rc(6, ['Batata', '4 kg', '25 kg (1 saco)', '2,40', '15,50', '+13,10', '21 kg · 13,02', 'saco de 25 kg']),
+    ...rc(7, ['Cenoura', '2 kg', '5 kg (1 saco)', '1,80', '4,50', '+2,70', '3 kg · 2,70', 'saco de 5 kg']),
+    ...rc(8, ['Nabo · arroz', '2,5 kg', '2,5 kg', '3,05', '3,05', '0']),
+    rt_H: '73,07', rt_fat: '98,02', rt_dif: '+24,95', rt_eco: '24,12', rt_A: '73,90',
+    ...sg('sgr1', 'Florinda', 'Florinda', '02/12'), ...sg('sgr2', 'Compras', 'Compras', '02/12'),
   },
+  ticks: ['r_anexa', ...[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => `r${i}ok`)],
   legend: [
-    ['num', 'Cabeçalho', 'N.º da guia, data, hora e a <b>atividade</b> de onde sai o produto: aqui, a aula de Pastelaria do 2.º ACP.'],
-    ['dest', 'Destino', 'Assinalar <b>Bar</b>.'],
-    ['serv', 'Serviço de origem', 'Assinalar <b>Aula</b>. Numa aula não há pessoas a contar.'],
-    ['row0c0', 'O produto', 'Nome, como vai ser servido, estado (fresco, confecionado ou congelado) e equivalência.'],
-    ['row0c4', 'Peso e capitação', 'Doses = peso ÷ capitação: 2,4 kg ÷ 120 g = <b>20 fatias</b>.'],
-    ['row0c7', 'Preço e valor previsto', 'Preço da tabela (Bolo/Fatia = 1,20 €). Valor previsto = 20 × 1,20 € = <b>24,00 €</b>.'],
-    ['apoio', 'Matérias-primas de apoio', 'Só o que saiu <b>sem estar na requisição</b>, com a origem: cozinha (economato ou arca) ou <b>bar</b>, como o leite.'],
-    ['sign0', 'Cozinha assina', 'O professor Mateus Freire autoriza a saída e confirma que o produto está apto.'],
-    ['sign1', 'Bar assina a receção', 'A Cecília confere os produtos e as etiquetas.'],
-    ['row0c10', 'Fecho: o que aconteceu', 'A Cecília conta as doses recebidas, vendidas, do pessoal e rejeitadas. 20 = 17 + 2 + 1: <b>não falta nenhuma</b>.'],
-    ['row1c12', 'Preço praticado', 'Os queques foram vendidos a <b>1,00 €</b> e não a 1,20 €: 25 × 1,00 € = 25,00 €.'],
-    ['sign2', 'Bar fecha a guia', 'A Cecília assina e entrega o dinheiro das vendas.'],
-    ['sign3', 'Pagamentos', 'A <b>Catarina</b> confirma que recebeu do bar <b>45,40 €</b>, o mesmo que o total realizado. A guia segue para o Excel.'],
+    ['enc', 'Ligação à atividade', 'N.º de encomenda, atividade, n.º da requisição e n.º da guia das sobras. Este registo vai <b>agrafado à guia</b>.'],
+    ['r_how', 'A fatura serve de lista', 'Com a fatura anexada, basta assinalar ✓ o que bate com a requisição. Aqui as linhas foram copiadas para se ver a conta.'],
+    ['r0c4', 'Preço diferente', 'A carne custou 24,50 € em vez de 23,75 €: <b>+0,75 €</b>.'],
+    ['r5c6', 'O que fica no economato', 'Pediram-se 3 kg de couve, mas vem em caixa de 10 kg. Os <b>7 kg</b> que sobram (8,40 €) ficam no economato e <b>não pesam no almoço</b>. O mesmo com a batata e a cenoura.'],
+    ['rt_H', 'H · o que se previa', 'Total da requisição: <b>73,07 €</b>.'],
+    ['rt_A', 'A · o que custou de facto', 'Faturado 98,02 € − 24,12 € que ficam no economato = <b>73,90 €</b>. Passa para a linha A das contas, no verso da guia.'],
+    ['sgr1', 'Assinaturas', 'Quem recebeu e as compras assinam.'],
   ],
 },
-{
-  title: 'Caso 2 · Almoço com menos pessoas: as sobras do cozido viram sopa para o bar',
-  story: 'O <b>almoço pedagógico de cozido à portuguesa</b> de 18 de dezembro estava previsto para <b>20 pessoas</b>, mas só vieram <b>10</b>, a 12,00 € cada. Sobraram carnes, enchidos, couve, cenoura e batata que <b>nunca saíram da cozinha</b>. No dia seguinte, o 2.º ACP fez com elas uma <b>sopa para vender no bar</b>. Para a sopa usou ainda feijão e cebola do economato.',
-  who: 'Professor: cabeçalho, partes 1 e 2, assinatura 3 · Cecília (bar): assinatura 4 e, no fecho, colunas laranja e assinatura 5 · Catarina: bloco 6',
+{ // ---------- COZIDO 2: frente ----------
+  page: FRENTE,
+  kicker: 'Caso 1 · Cozido à portuguesa · passo 2 de 4',
+  title: 'As sobras do cozido viram sopa para o bar',
+  story: 'Mesmo com as 20 pessoas servidas, sobraram caldo, legumes e um pouco de carnes e enchidos que <b>nunca saíram da cozinha</b>. No mesmo dia, o 3.º ACP fez <b>9 kg de sopa de cozido</b>. Para engrossar, <b>comprou de propósito</b> batata, cebola e alho: <b>4,32 €</b>. Como é uma sopa forte, o bar vendeu-a a <b>1,40 €</b> em vez de 1,20 € (preço da tabela).',
+  who: 'Professor: cabeçalho, partes 1 e 2, assinatura 3 · Cecília (bar): assinatura 4 e, no fecho, colunas laranja e assinatura 5',
   fill: {
-    num: 'G-021', meta: ['19/12/2026', '11:30', 'Almoço Pedagógico · Cozido à Portuguesa', '2.º ACP', 'Mateus Freire'],
-    dest: 0, destTxt: '', serv: 1, servP: ['20', '10'],
-    rows: [
-      { c: ['Sopa de cozido', 'Taça de sopa', null, null, '6', '300', '20', '1,00 €', '20,00 €', '20/12 17h', '20', '16', '1,00 €', '2', '2 prazo', '16,00 €'], estado: 1, eq: 2 },
-    ],
-    apoio: [['Feijão encarnado cozido', '1', 'kg', 0], ['Cebola', '0,5', 'kg', 0]],
-    totals: ['20', '20,00 €', '', '16,00 €'],
-    pay: ['10', '12,00', '120,00', '–', '16,00'],
-    sign: [['M. Freire', 'MFreire', '19/12'], ['Cecília', 'Cecília', '19/12'], ['Cecília', 'Cecília', '20/12'], ['Catarina', 'Catarina', '21/12']],
+    num: 'G-031', data: '04/12/2026', hora: '15:00', atv: 'Almoço Pedagógico · Cozido à Portuguesa', turma: '3.º ACP', prof: 'Mateus Freire',
+    ...row(0, ['Sopa de cozido', 'Taça de sopa', null, null, '9', '300', '30', '1,20 €', '36,00 €', '06/12 17h', '30', '24', '1,40 €', '3', '3 prazo', '33,60 €']),
+    ...ap(0, 'Batata', '2', 'kg', '1,98'), ...ap(1, 'Cebola', '1', 'kg', '1,29'), ...ap(2, 'Alho', '0,25', 'kg', '1,05'),
+    t_doses: '30', t_prev: '36,00 €', t_B: '4,32 €', t_real: '33,60 €',
+    ...sg('sg3', 'M. Freire', 'MFreire', '04/12'), ...sg('sg4', 'Cecília', 'Cecília', '04/12'), ...sg('sg5', 'Cecília', 'Cecília', '06/12'),
   },
+  ticks: ['d_bar', 's1', 'p0e1', 'p0q2', 'a0o3', 'a1o3', 'a2o3'],
   legend: [
-    ['num', 'Cabeçalho', 'A atividade de origem é o <b>almoço do cozido</b>, porque é de lá que vêm as sobras, mesmo que a sopa seja feita no dia seguinte.'],
-    ['dest', 'Destino', 'Assinalar <b>Bar</b>.'],
-    ['serv', 'Serviço de origem', 'Almoço pedagógico: <b>20 previstas, 10 estiveram</b>. É isto que explica as sobras.'],
-    ['row0c0', 'O produto', 'A sopa feita com as carnes, enchidos e legumes que sobraram. Estado <b>Confecionado</b>, equivalência <b>Sopa</b>.'],
-    ['row0c4', 'Peso e capitação', '6 kg de sopa ÷ 300 g por taça = <b>20 doses</b>. Valor previsto = 20 × 1,00 € = 20,00 €.'],
-    ['apoio', 'Matérias-primas de apoio', 'O que se juntou às sobras e não estava na requisição: feijão e cebola, do economato da cozinha.'],
-    ['sign0', 'Cozinha assina', 'O professor Mateus Freire confirma que as sobras nunca saíram da cozinha e que a sopa está apta.'],
-    ['sign1', 'Bar assina a receção', 'A Cecília confere a sopa e as etiquetas.'],
-    ['row0c10', 'Fecho', 'Recebidas 20, vendidas 16, pessoal 2, rejeitadas 2 (fim do prazo). 20 = 16 + 2 + 2.'],
-    ['sign2', 'Bar fecha a guia', 'A Cecília assina e entrega os 16,00 € das vendas.'],
-    ['sign3', 'Pagamentos', 'A <b>Catarina</b> confirma o almoço (10 pessoas × 12,00 € = 120,00 €) e os 16,00 € entregues pelo bar.'],
+    ['num', 'Cabeçalho', 'A atividade de origem é o <b>almoço do cozido</b>: é de lá que vêm as sobras.'],
+    ['dest', 'Destino', '<b>Bar</b>. Se fosse oferta, assinalava-se Oferta (ver caso 2).'],
+    ['serv', 'Serviço de origem', 'Almoço pedagógico: o bloco 6, no verso, também se preenche.'],
+    ['p0c0', 'O produto', 'Sopa de cozido, <b>confecionado</b>, equivalência <b>Sopa</b>.'],
+    ['p0c6', 'Doses e valor previsto', '9 kg ÷ 300 g = <b>30 taças</b>. 30 × 1,20 € = <b>36,00 €</b>.'],
+    ['ap', 'Parte 2: só porque aconteceu', 'A batata, a cebola e o alho <b>não estavam na requisição</b>: foram comprados de propósito, por isso origem <b>Compra</b> e custo. Total <b>B = 4,32 €</b>. Se nada se tivesse juntado, assinalava-se “Não houve”.'],
+    ['sg3', 'Cozinha assina', 'O professor confirma que as sobras nunca saíram da cozinha.'],
+    ['sg4', 'Bar recebe', 'A Cecília confere a sopa e as etiquetas.'],
+    ['p0c10', 'Fecho', 'Recebidas 30 = vendidas 24 + pessoal 3 + rejeitadas 3. <b>Não falta nenhuma.</b>'],
+    ['p0c12', 'Preço praticado', 'Sopa forte: <b>1,40 €</b>. 24 × 1,40 € = <b>33,60 €</b>, menos 2,40 € do que o previsto porque 6 taças não foram vendidas.'],
+    ['sg5', 'Bar fecha', 'A Cecília assina o fecho. Segue para o verso.'],
   ],
 },
-{
-  title: 'Caso 3 · Sobras de um coffee break aproveitadas noutro evento',
-  story: 'No <b>coffee break</b> de 15 de dezembro sobraram 1,5 kg de <b>mini quiches</b> que nunca saíram da cozinha. Foram congeladas e usadas no welcome drink do <b>Jantar de Gala</b> de 20 de dezembro. Quatro partiram-se ao descongelar.',
-  who: 'Professor: cabeçalho, parte 1 e assinatura 3 · Responsável do Jantar de Gala: assinatura 4 e, no fim do jantar, colunas laranja e assinatura 5 · Catarina: bloco 6',
+{ // ---------- COZIDO 3: verso ----------
+  page: VERSO,
+  kicker: 'Caso 1 · Cozido à portuguesa · passo 3 de 4',
+  title: 'Verso: pagamentos, dinheiro das sobras e contas finais',
+  story: 'No verso fecham-se as contas do almoço <b>e</b> das sobras, sem calculadora complicada: cada linha tem uma letra e a conta está escrita ao lado. No Excel as letras são as mesmas e a conta faz-se sozinha.',
+  who: 'Catarina: bloco 6 · Florinda: bloco 7 · coordenação de cozinha e Catarina: bloco 8',
   fill: {
-    num: 'G-018', meta: ['15/12/2026', '17:00', 'Coffee Break', '2.º ACP', 'Mateus Freire'],
-    dest: 1, destTxt: 'Jantar de Gala (20/12)', serv: 3, servP: ['', ''],
-    rows: [
-      { c: ['Mini quiches de legumes', 'Canapé no welcome drink', null, null, '1,5', '30', '50', '–', '–', '20/12 19h', '50', '46', '–', '0', '4 partidas', '–'], estado: 2, eq: 6 },
-    ],
-    apoio: [],
-    totals: ['50', '–', '', '–'],
-    pay: ['–', '–', '–', 'FT 2026/315', '–'],
-    sign: [['M. Freire', 'MFreire', '15/12'], ['R. Almeida', 'RAlmeida', '20/12'], ['R. Almeida', 'RAlmeida', '20/12'], ['Catarina', 'Catarina', '16/12']],
+    num2: 'G-031',
+    al_insc: '20', al_est: '20', al_pag: '18', al_falt: '2', al_preco: '12,00', al_val: '216,00', al_rec: '24,00', cb_fat: '–',
+    sb_real: '33,60', sb_ent: '33,60', sb_dif: '0,00', sb_mot: '–',
+    cH: '73,07', cA: '73,90', cAH: '+0,83', cB: '4,32', cC: '78,22', cD: '216,00', cE: '33,60', cF: '0,00', cG: '171,38', cO: '–', cPP: '3,91',
+    ...sg('sg6', 'Catarina', 'Catarina', '05/12'), ...sg('sg7', 'Florinda', 'Florinda', '06/12'),
+    ...sg('sg8', 'R. Almeida', 'RAlmeida', '07/12'), ...sg('sg9', 'Catarina', 'Catarina', '07/12'),
   },
+  ticks: [],
   legend: [
-    ['dest', 'Destino', 'Assinalar <b>Outro evento</b> e escrever o nome do evento que vai usar o produto.'],
-    ['serv', 'Serviço de origem', 'Assinalar <b>Coffee break</b>. Não se contam pessoas.'],
-    ['row0c0', 'O produto', 'Estado <b>Congelado</b>, equivalência Snack, 1,5 kg ÷ 30 g = 50 doses.'],
-    ['row0c7', 'Sem preço', 'Não vai ser vendido: o preço, o valor previsto e o valor realizado ficam com um traço.'],
-    ['apoio', 'Sem apoio', 'A parte 2 fica em branco: o custo das quiches já está na requisição do coffee break.'],
-    ['sign1', 'Quem recebe assina', 'Aqui é a responsável do Jantar de Gala, não o bar.'],
-    ['row0c10', 'Fecho', 'Recebidas 50, usadas 46, rejeitadas 4 (partidas). 50 = 46 + 4.'],
-    ['sign2', 'Fecho assinado', 'No Excel junta-se o <b>custo da preparação</b>: o custo das 46 quiches passa do coffee break para o Jantar de Gala.'],
-    ['sign3', 'Pagamentos', 'Num coffee break, a <b>Catarina</b> escreve só o <b>n.º da fatura</b>.'],
+    ['b6', '6 · Almoços pedagógicos', '<b>Cor diferente</b>, assina a Catarina. 20 inscritas, 20 estiveram, 18 pagaram: <b>faltam pagar 2</b> (24,00 € por receber). Recebido: 18 × 12,00 € = <b>D = 216,00 €</b>.'],
+    ['b7', '7 · Dinheiro das sobras', '<b>Só o dinheiro destas sobras</b>, não o resto do bar. A Florinda confirma que entraram os 33,60 €: diferença 0.'],
+    ['cA', 'A, H e A − H', 'Da receção: custou 73,90 € para 73,07 € previstos, <b>+0,83 €</b>.'],
+    ['cC', 'C = A + B', '73,90 + 4,32 = <b>78,22 €</b>. Tudo o que o almoço e a sopa custaram.'],
+    ['cE', 'D, E e F', 'Tudo o que entrou: almoço 216,00 €, sopa 33,60 €, nada passado a outro evento.'],
+    ['cG', 'G = D + E + F − C', '216,00 + 33,60 + 0 − 78,22 = <b>171,38 €</b>. Sem a guia, os 33,60 € da sopa e os 4,32 € da compra não apareciam em lado nenhum.'],
+    ['cPP', 'Custo por pessoa', '78,22 ÷ 20 = <b>3,91 €</b>.'],
+    ['b8', 'Verificação', 'A coordenação de cozinha assina as contas e a Catarina confirma.'],
+  ],
+},
+{ // ---------- COZIDO 4: cenários ----------
+  special: 'cenarios',
+  kicker: 'Caso 1 · Cozido à portuguesa · passo 4 de 4',
+  title: 'Antes de decidir: o que dá mais, sopa, feijoada ou oferta?',
+  story: 'Com as mesmas sobras havia outras hipóteses. A folha <b>Cenários</b> do Excel faz esta comparação: basta mudar as células amarelas. Os preços do bar estão <b>por confirmar</b> (sopa 1,20 € ou 1,40 € por ser forte, prato 4,20 €, menu 5,50 €).',
+  who: 'Para a coordenação decidir antes de cozinhar',
+},
+{ // ---------- OFERTA ----------
+  page: FRENTE,
+  kicker: 'Caso 2 · Oferta',
+  title: 'E se a sopa fosse oferecida ao Festival das Sopas?',
+  story: 'Mesma sopa, mesmas compras de 4,32 €, mas em vez de ir para o bar é <b>oferecida ao Festival das Sopas</b>. Não entra dinheiro, mas a guia mostra <b>quanto vale a oferta</b>: o que se teria recebido se fosse vendida ao preço da tabela.',
+  who: 'Professor: cabeçalho, partes 1 e 2, assinatura 3 · organização do festival: assinaturas 4 e 5',
+  fill: {
+    num: 'G-032', data: '04/12/2026', hora: '15:00', atv: 'Almoço Pedagógico · Cozido à Portuguesa', turma: '3.º ACP', prof: 'Mateus Freire',
+    of_quem: 'Festival das Sopas', of_val: '36,00',
+    ...row(0, ['Sopa de cozido', 'Taça de sopa', null, null, '9', '300', '30', '1,20 €', '36,00 €', '06/12 17h', '30', '30', '–', '0', '0', '–']),
+    ...ap(0, 'Batata', '2', 'kg', '1,98'), ...ap(1, 'Cebola', '1', 'kg', '1,29'), ...ap(2, 'Alho', '0,25', 'kg', '1,05'),
+    t_doses: '30', t_prev: '36,00 €', t_B: '4,32 €', t_real: '–',
+    ...sg('sg3', 'M. Freire', 'MFreire', '04/12'), ...sg('sg4', 'Festival', 'Organização', '05/12'), ...sg('sg5', 'Festival', 'Organização', '05/12'),
+  },
+  ticks: ['d_of', 's1', 'p0e1', 'p0q2', 'a0o3', 'a1o3', 'a2o3'],
+  legend: [
+    ['dest', 'Destino: Oferta', 'Assinalar <b>Oferta</b>, para quem, e o <b>valor da oferta</b>: 30 doses × 1,20 € = <b>36,00 €</b>.'],
+    ['p0c8', 'Valor previsto', 'Calcula-se na mesma: é a base do valor da oferta.'],
+    ['p0c11', 'Fecho', 'Quem recebe confirma as 30 taças. Não há preço praticado nem valor realizado.'],
+    ['ap', 'Parte 2', 'As compras para a sopa contam como custo (B = 4,32 €), seja venda ou oferta.'],
+    ['sg4', 'Quem recebe assina', 'Aqui é a organização do festival.'],
+    ['t_real', 'Nas contas finais', 'E = 0, por isso G = 216,00 − 78,22 = <b>137,78 €</b> (menos 33,60 € do que vendendo). A linha <b>O = 36,00 €</b> mostra o valor oferecido, sem entrar no resultado.'],
+  ],
+},
+{ // ---------- AULA PARA O BAR ----------
+  page: FRENTE,
+  kicker: 'Caso 3 · Aula prática que produz para o bar',
+  title: 'Bolo e queques: matérias-primas do economato, da arca e do bar',
+  story: 'Na aula de Pastelaria de 9 de dezembro, o 2.º ACP fez um <b>bolo de chocolate</b> e <b>queques de laranja</b> para vender no bar. Os ovos e o açúcar vieram do economato, a manteiga da arca, o leite <b>do bar</b> e as laranjas foram <b>compradas</b>. Nada disto estava na requisição da aula.',
+  who: 'Professor: cabeçalho, partes 1 e 2, assinatura 3 · Cecília (bar): assinaturas 4 e 5 · verso: Florinda (bloco 7)',
+  fill: {
+    num: 'G-014', data: '09/12/2026', hora: '12:30', atv: 'Aula prática de Pastelaria', turma: '2.º ACP', prof: 'Mateus Freire',
+    ...row(0, ['Bolo de chocolate', 'Fatia', null, null, '2,4', '120', '20', '1,20 €', '24,00 €', '11/12 17h', '20', '17', '1,20 €', '2', '1 aspeto', '20,40 €']),
+    ...row(1, ['Queques de laranja', 'Unidade', null, null, '1,5', '60', '25', '1,20 €', '30,00 €', '11/12 17h', '25', '25', '1,00 €', '0', '0', '25,00 €']),
+    ...ap(0, 'Ovos M', '24', 'un', '4,32'), ...ap(1, 'Manteiga', '1', 'kg', '9,80'), ...ap(2, 'Açúcar', '1,5', 'kg', '1,58'),
+    ...ap(3, 'Leite', '1', 'L', '0,85'), ...ap(4, 'Laranjas', '1', 'kg', '1,50'),
+    t_doses: '45', t_prev: '54,00 €', t_B: '18,05 €', t_real: '45,40 €',
+    ...sg('sg3', 'M. Freire', 'MFreire', '09/12'), ...sg('sg4', 'Cecília', 'Cecília', '09/12'), ...sg('sg5', 'Cecília', 'Cecília', '11/12'),
+  },
+  ticks: ['d_bar', 's0', 'p0e1', 'p0q5', 'p1e1', 'p1q5', 'a0o0', 'a1o1', 'a2o0', 'a3o2', 'a4o3'],
+  legend: [
+    ['serv', 'Serviço de origem', '<b>Aula</b>. Não há almoço, por isso o bloco 6 do verso fica em branco.'],
+    ['p0c6', 'Doses', '2,4 kg ÷ 120 g = 20 fatias; 1,5 kg ÷ 60 g = 25 queques.'],
+    ['ap', 'Parte 2: cada origem', 'Economato e arca são da <b>cozinha</b>; o leite veio do <b>bar</b>; as laranjas foram <b>compradas</b>. Total B = <b>18,05 €</b>.'],
+    ['p1c12', 'Preço praticado', 'Os queques foram vendidos a <b>1,00 €</b> para não sobrarem: 25 × 1,00 € = 25,00 €.'],
+    ['t_real', 'Total realizado', '20,40 + 25,00 = <b>45,40 €</b>. No verso, a Florinda confirma este valor no bloco 7.'],
+    ['sg5', 'Fecho', 'A Cecília fecha a guia. Contas: G = 45,40 − (43,08 da requisição + 18,05) = <b>−15,73 €</b>: é o custo da aula, e o bar pagou 3/4 dele.'],
+  ],
+},
+{ // ---------- OUTRO EVENTO ----------
+  page: FRENTE,
+  kicker: 'Caso 4 · Aproveitamento noutro evento',
+  title: 'Mini quiches do coffee break usadas no Jantar de Gala',
+  story: 'No <b>coffee break</b> de 15 de dezembro sobraram 1,5 kg de <b>mini quiches</b> que nunca saíram da cozinha. Foram congeladas (ficam na folha Congelados como <b>reserva para evento</b>) e usadas no welcome drink do <b>Jantar de Gala</b> de 20 de dezembro. Quatro partiram-se ao descongelar.',
+  who: 'Professor: cabeçalho, parte 1, assinatura 3 · responsável do Jantar de Gala: assinaturas 4 e 5 · Catarina: fatura do coffee break no bloco 6',
+  fill: {
+    num: 'G-018', data: '15/12/2026', hora: '17:00', atv: 'Coffee Break', turma: '2.º ACP', prof: 'Mateus Freire', d_evn: 'Jantar de Gala (20/12)',
+    ...row(0, ['Mini quiches de legumes', 'Canapé no welcome drink', null, null, '1,5', '30', '50', '–', '–', '20/12 19h', '50', '46', '–', '0', '4 partidas', '–']),
+    t_doses: '50', t_prev: '–', t_B: '0', t_real: '–',
+    ...sg('sg3', 'M. Freire', 'MFreire', '15/12'), ...sg('sg4', 'R. Almeida', 'RAlmeida', '20/12'), ...sg('sg5', 'R. Almeida', 'RAlmeida', '20/12'),
+  },
+  ticks: ['d_ev', 's3', 'p0e2', 'p0q6', 'a_nao'],
+  legend: [
+    ['dest', 'Destino', '<b>Outro evento</b> e o nome do evento.'],
+    ['serv', 'Serviço de origem', '<b>Coffee break</b>: não se contam pessoas; no verso a Catarina escreve a fatura.'],
+    ['p0c0', 'O produto', '<b>Congelado</b>, equivalência Snack, 1,5 kg ÷ 30 g = 50 doses.'],
+    ['p0c7', 'Sem preço', 'Não vai ser vendido: preço e valores ficam com um traço.'],
+    ['ap', 'Não houve', 'Nada se juntou: assinala-se <b>Não houve</b> e passa-se ao 3.'],
+    ['p0c10', 'Fecho', 'Recebidas 50 = usadas 46 + rejeitadas 4.'],
+    ['sg5', 'Nas contas', 'O custo das 46 quiches sai do coffee break (linha F) e entra no Jantar de Gala (linha B).'],
   ],
 }];
+
+const CEN = `
+<table class="cen">
+  <tr><th></th><th>A · Sopa para o bar</th><th>B · Feijoada com arroz</th><th class="best">A + B · As duas</th><th>C · Sopa oferecida</th></tr>
+  <tr><td>Com as sobras faz-se</td><td>caldo e legumes → sopa</td><td>carnes → feijoada + arroz branco</td><td class="best">caldo → sopa · carnes → feijoada</td><td>caldo e legumes → sopa</td></tr>
+  <tr><td>O que é preciso juntar</td><td>batata, cebola, alho (compra)</td><td>feijão, arroz (compra) · cebola, alho (economato)</td><td class="best">tudo</td><td>batata, cebola, alho (compra)</td></tr>
+  <tr><td>Custo extra</td><td>4,32 €</td><td>7,00 €</td><td class="best">11,32 €</td><td>4,32 €</td></tr>
+  <tr><td>Doses</td><td>30 taças</td><td>12 pratos</td><td class="best">42</td><td>30 taças</td></tr>
+  <tr><td>Preço no bar</td><td>1,40 € (sopa forte)</td><td>4,20 € (prato)</td><td class="best">–</td><td>valor de tabela 1,20 €</td></tr>
+  <tr><td>Vendidas (80 %)</td><td>24</td><td>10</td><td class="best">34</td><td>–</td></tr>
+  <tr><td>Receita no bar</td><td>33,60 €</td><td>42,00 €</td><td class="best">75,60 €</td><td>0 € (oferta vale 36,00 €)</td></tr>
+  <tr class="g"><td>Ganho líquido</td><td>29,28 €</td><td>35,00 €</td><td class="best">64,28 €</td><td>− 4,32 €</td></tr>
+  <tr><td>Ganho por dose</td><td>0,98 €</td><td>2,92 €</td><td class="best">1,53 €</td><td>–</td></tr>
+</table>
+<div class="concl">
+  <div><b>Se for só uma:</b> a <b>feijoada</b> dá um pouco mais (35,00 € contra 29,28 €), porque o prato se vende a 4,20 € e aproveita as carnes. Mas depende de sobrarem carnes para 12 pratos.</div>
+  <div><b>O melhor:</b> fazer <b>as duas</b>, porque usam sobras diferentes: o caldo vai para a sopa e as carnes para a feijoada. <b>≈ 64 €</b> que hoje não aparecem em lado nenhum.</div>
+  <div><b>A oferta</b> não traz dinheiro e custa 4,32 €, mas fica registado que a escola ofereceu <b>36,00 €</b> em sopa. É uma decisão de imagem, tomada com os números à frente.</div>
+  <div class="small">Em menu (prato, sopa, sobremesa e sumo, 5,50 €) a sopa e a feijoada entram no mesmo menu: conta-se cada uma pelo seu preço. Valores para exemplo: os preços do bar e a percentagem vendida mudam-se no Excel, na folha Cenários.</div>
+</div>`;
 
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage();
   const pdfs = [];
-  for (let k = 0; k < CASES.length; k++) {
+  for (let k = 0; k < PAGES.length; k++) {
     await p.goto('file://' + SRC);
-    await p.evaluate((C) => {
-      const page = document.querySelector('.page');
-      document.querySelectorAll('.page').forEach((x, i) => { if (i > 0) x.remove(); });
-      const ap0 = page.querySelector('table.ap'); if (ap0 && ap0.querySelector('tr.ex')) ap0.appendChild(ap0.querySelector('tr:last-child').cloneNode(true));
-      page.querySelectorAll('tr.ex').forEach(r => r.remove());
-      const pen = t => `<span class="pen">${t}</span>`;
-      const tick = box => { box.classList.add('tick'); };
-      const F = C.fill;
-      page.querySelector('.num span').innerHTML = pen(F.num);
-      page.querySelectorAll('.meta .f').forEach((f, i) => f.insertAdjacentHTML('beforeend', pen(F.meta[i])));
-      const dest = page.querySelector('.dest'); tick(dest.querySelectorAll(':scope > span > .box')[F.dest]);
-      if (F.destTxt) dest.querySelector('.ln').insertAdjacentHTML('beforeend', ' ' + pen(F.destTxt));
-      const rows = [...page.querySelector('table').querySelectorAll('tr')].slice(2);
-      const named = {};
-      F.rows.forEach((R, i) => {
-        const tds = rows[i].querySelectorAll('td');
-        R.c.forEach((v, j) => { if (v !== null) tds[j].insertAdjacentHTML('beforeend', pen(v)); named[`row${i}c${j}`] = tds[j]; });
-        tick(tds[2].querySelectorAll('.box')[R.estado]);
-        tick(tds[3].querySelectorAll('.box')[R.eq]);
-      });
-      const apRows = [...page.querySelectorAll('table.ap')].flatMap(t => [...t.querySelectorAll('tr')].slice(1));
-      F.apoio.forEach((A, i) => { const tds = apRows[i].querySelectorAll('td'); [0, 1, 2].forEach(j => tds[j].insertAdjacentHTML('beforeend', pen(A[j]))); tick(tds[3].querySelectorAll('.box')[A[3]]); });
-      named.apoio = page.querySelector('.aprow');
-      page.querySelectorAll('.totals .t span').forEach((s, i) => { if (F.totals[i]) s.innerHTML = pen(F.totals[i]); });
-      page.querySelectorAll('.sign .s').forEach((s, i) => {
-        const d = s.querySelectorAll('.line div');
-        d[0].insertAdjacentHTML('beforeend', ' ' + pen(F.sign[i][0])); d[1].insertAdjacentHTML('beforeend', ' <span class="pen sig">' + F.sign[i][1] + '</span>'); d[2].insertAdjacentHTML('beforeend', ' ' + pen(F.sign[i][2]));
-        named['sign' + i] = s;
-      });
-      named.num = page.querySelector('.num'); named.dest = dest;
-      const serv = page.querySelector('.serv'); named.serv = serv;
-      tick(serv.querySelectorAll(':scope > span > .box')[F.serv]);
-      serv.querySelectorAll('.fld i').forEach((i, k) => { if (F.servP[k]) i.innerHTML = pen(F.servP[k]); });
-      page.querySelectorAll('.s.pay .payl i').forEach((i, k) => { if (F.pay[k]) i.innerHTML = pen(F.pay[k]); });
-      C.legend.map((l, i) => [l[0], i + 1]).forEach(([key, n]) => { const el = named[key]; el.style.position = 'relative'; el.insertAdjacentHTML('beforeend', `<i class="badge${key.startsWith('sign') ? ' br' : ''}">${n}</i>`); });
-      page.querySelector('.foot').remove();
-      // montar a página do caso
+    await p.evaluate(([C, CEN]) => {
+      const all = [...document.querySelectorAll('.page')];
+      const page = C.special ? null : all[C.page];
+      all.forEach(x => { if (x !== page) x.remove(); });
+      const pen = t => t.startsWith('§') ? `<span class="pen sig">${t.slice(1)}</span>` : `<span class="pen">${t}</span>`;
+      const q = key => page.querySelector(`[data-k="${key}"]`);
+      if (page) {
+        Object.entries(C.fill).forEach(([key, v]) => {
+          const el = q(key); if (!el) throw new Error('campo ' + key);
+          const slot = el.querySelector(':scope > span:empty');
+          if (slot) slot.innerHTML = pen(v); else el.insertAdjacentHTML('beforeend', (el.tagName === 'DIV' && !el.classList.contains('f') ? ' ' : '') + pen(v));
+        });
+        C.ticks.forEach(key => { const el = q(key); if (!el) throw new Error('caixa ' + key); el.classList.add('tick'); });
+        C.legend.forEach(([key], i) => {
+          const el = q(key); if (!el) throw new Error('legenda ' + key);
+          if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+          el.insertAdjacentHTML('beforeend', `<i class="badge${/^(sg|b\d|t_real|cG|cE|cC|cA|cPP|rt_A)/.test(key) ? ' br' : ''}">${i + 1}</i>`);
+        });
+        page.querySelector('.foot').remove();
+      }
       const wrap = document.createElement('div'); wrap.className = 'case';
-      wrap.innerHTML = `<div class="ch"><div class="kicker">Como preencher a Guia de Transferência Interna</div><h2>${C.title}</h2>
-        <p class="story">${C.story}</p><p class="who">${C.who}</p></div>
-        <div class="body"><div class="form"></div><ol class="legend">${C.legend.map(([k, h, t]) => `<li><b>${h}.</b> ${t}</li>`).join('')}</ol></div>`;
-      document.body.prepend(wrap); wrap.querySelector('.form').appendChild(page);
+      wrap.innerHTML = `<div class="ch"><div class="kicker">${C.kicker}</div><h2>${C.title}</h2>
+        <p class="story">${C.story}</p><p class="who">${C.who}</p></div>` +
+        (page ? `<div class="body"><div class="form"></div><ol class="legend">${C.legend.map(([, h, t]) => `<li><b>${h}.</b> ${t}</li>`).join('')}</ol></div>` : `<div class="cenw">${CEN}</div>`);
+      document.body.prepend(wrap); if (page) wrap.querySelector('.form').appendChild(page);
       const st = document.createElement('style'); st.textContent = `
         .case { height: 190mm; display: flex; flex-direction: column; }
         .ch { border-left: 5px solid #b5651d; background: #fbf3ea; padding: 6px 12px; margin-bottom: 6px; border-radius: 4px; }
         .kicker { font-size: 8pt; color: #b5651d; text-transform: uppercase; letter-spacing: .6px; font-weight: bold; }
         .ch h2 { margin: 1px 0 3px; color: #1F4E5F; font-size: 15pt; }
-        .story { margin: 0 0 3px; font-size: 9.5pt; line-height: 1.35; }
+        .story { margin: 0 0 3px; font-size: 9.3pt; line-height: 1.35; }
         .who { margin: 0; font-size: 8pt; color: #6b4a2a; }
         .body { display: flex; gap: 10px; flex: 1; }
-        .form { zoom: .76; width: 277mm; flex: none; padding: 12px 4px 0 14px; }
+        .form { zoom: .74; width: 277mm; flex: none; padding: 12px 6px 0 14px; }
         .form .page { height: auto; page-break-after: auto; }
-        .legend { margin: 6px 0 0; padding: 0; list-style: none; counter-reset: n; font-size: 7.9pt; line-height: 1.3; flex: 1; }
+        .legend { margin: 6px 0 0; padding: 0; list-style: none; counter-reset: n; font-size: 7.8pt; line-height: 1.3; flex: 1; }
         .legend li { counter-increment: n; position: relative; padding: 0 0 4px 24px; }
         .legend li::before { content: counter(n); position: absolute; left: 0; top: -1px; width: 17px; height: 17px; border-radius: 50%; background: #d7263d; color: #fff; font-weight: bold; font-size: 8pt; display: flex; align-items: center; justify-content: center; }
-        .badge.br { left: auto; right: -9px; }
         .badge { position: absolute; top: -9px; left: -9px; z-index: 5; width: 22px; height: 22px; border-radius: 50%; background: #d7263d; color: #fff; font: bold 11pt Arial; font-style: normal; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px #fff; }
+        .badge.br { left: auto; right: -9px; }
         .pen { color: #1546c8; font-style: italic; font-size: 9.5pt; font-family: "Liberation Sans", Arial; }
         .f .pen { display: block; margin-top: 1px; }
         .num .pen { font-size: 12pt; font-weight: bold; }
-        .sig { font-family: "Liberation Serif", serif; font-size: 11pt; }
+        .sig { font-family: "Liberation Serif", serif; font-size: 10.5pt; }
         .box.tick { background: #1546c8; border-color: #1546c8; }
-        td .pen { font-size: 8.6pt; }
-        .payl .pen { font-size: 8pt; }
-        .payl i { width: auto !important; min-width: 22px; padding: 0 2px; }
+        td .pen { font-size: 8.4pt; }
+        .payl i .pen, .t .pen { font-size: 9pt; }
         .line .pen { font-size: 8.4pt; }
-        .line .sig { font-size: 10pt; }`;
+        .cenw { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+        table.cen td, table.cen th { border: 1px solid #b9c9ce; padding: 6px 8px; font-size: 9.5pt; height: auto; text-align: center; }
+        table.cen th { background: #1F4E5F; color: #fff; font-size: 10pt; }
+        table.cen td:first-child { text-align: left; font-weight: bold; color: #1F4E5F; background: #f3f6f7; }
+        table.cen th.best { background: #2e7d32; }
+        table.cen td.best { background: #eef7ee; font-weight: bold; }
+        table.cen tr.g td { font-size: 11pt; font-weight: bold; background: #e6eef0; }
+        table.cen tr.g td.best { background: #c9e6c9; }
+        .concl { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; font-size: 9.3pt; line-height: 1.4; }
+        .concl > div { background: #f3f6f7; border-left: 4px solid #1F4E5F; padding: 7px 10px; border-radius: 4px; }
+        .concl > div:nth-child(2) { border-color: #2e7d32; background: #eef7ee; }
+        .concl .small { grid-column: 1 / -1; font-size: 8pt; color: #6b7b80; background: none; border: none; padding: 0; }`;
       document.head.appendChild(st);
-    }, CASES[k]);
+    }, [PAGES[k], CEN]);
     const f = path.join(path.dirname(OUT), `caso${k + 1}.pdf`);
     await p.pdf({ path: f, format: 'A4', landscape: true, printBackground: true, preferCSSPageSize: true });
-    await p.setViewportSize({ width: 1123, height: 794 });
-    await p.screenshot({ path: path.join(path.dirname(OUT), `caso${k + 1}.png`) });
     pdfs.push(f);
   }
   await b.close();

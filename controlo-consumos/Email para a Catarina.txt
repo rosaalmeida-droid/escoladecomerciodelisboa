@@ -1,0 +1,32 @@
+Assunto: Controlo de consumos do restaurante pedagógico: proposta de circuito
+
+Olá Catarina,
+
+Tenho estado a pensar no levantamento de gastos e consumos que a diretora pediu e queria partilhar contigo o que preparei, antes de avançarmos.
+
+Os nossos consumos estão justificados. O problema é que ninguém os consegue seguir: as compras são feitas em conjunto para várias aulas, as sobras dos almoços e eventos vão para o bar ou para outro evento, e no fim não sabemos quanto custou cada atividade nem quanto se recuperou com as sobras. Falta transparência, falta alinhamento entre a cozinha, o bar e os pagamentos, e falta acompanhamento.
+
+A ideia não é criar mais burocracia. É seguir sempre o mesmo caminho, passo a passo:
+
+1. Requisição: o professor pede o que precisa, com o custo previsto.
+2. Receção: quem recebe confere a fatura com a requisição. O que vem a mais (uma caixa de couve de 10 kg quando se pediram 3 kg, por exemplo) fica no economato e não pesa na atividade. A própria fatura pode servir de lista: basta assinalar o que bate certo.
+3. Guia de Transferência Interna: sempre que há sobras que vão para o bar, para outro evento ou para uma oferta. Na frente, a cozinha regista o produto, as doses e o valor previsto, e o bar confirma o que recebeu, o que vendeu e a que preço. Há uma parte 2, que só se preenche se aconteceu, para o que se usou à parte da requisição: do economato, da arca, do bar ou comprado de propósito.
+4. No verso da guia ficam três blocos: os almoços pedagógicos, contigo (pessoas inscritas, que pagaram e que faltam pagar); o dinheiro das sobras vendidas no bar, com a Florinda, que é quem gere esse dinheiro; e as contas finais.
+5. Contas finais: são feitas à mão, como num Excel, com letras. A é o que a requisição custou, B o que se usou à parte, C = A + B. D é o que o almoço rendeu, E as sobras vendidas no bar, F o que passou para outro evento. O resultado é G = D + E + F − C. No Excel as letras são as mesmas e a conta faz-se sozinha.
+
+Fiz o exemplo com o cozido do 3.º ACP de 4 de dezembro. Para 20 pessoas, a requisição previa 73,07 € e custou 73,90 €. O almoço rendeu 216,00 € (pagaram 18 das 20 pessoas, faltam 24,00 €). Com as sobras fez-se sopa: juntaram-se 4,32 € de batata, cebola e alho, e o bar vendeu 24 taças a 1,40 €, 33,60 €. Resultado final: 171,38 €. Hoje esses 33,60 € e esses 4,32 € não aparecem em lado nenhum.
+
+Também comparei o que podíamos ter feito com as mesmas sobras. Só sopa dava cerca de 29 €. Feijoada com arroz branco dava cerca de 35 €. As duas, porque usam sobras diferentes (o caldo e as carnes), davam cerca de 64 €. Se a sopa fosse oferecida ao Festival das Sopas, não entrava dinheiro, mas ficava registado que oferecemos 36,00 €. Os preços do bar que usei estão por confirmar: sopa a 1,20 € (1,40 € por ser forte), prato a 4,20 € e menu a 5,50 €.
+
+Para isto funcionar, há mais três coisas que queria propor:
+
+1. O bar segue exatamente o mesmo processo. Quando produz ou aproveita, usa a mesma guia. Quando tira alguma coisa do economato, mesmo que seja para um pedido da cozinha, regista.
+2. Um inventário mensal do economato, com todos os produtos e quantidades. Pode ser feito pela pessoa responsável pelo apoio à cozinha, até em aulas técnicas.
+3. Um levantamento dos congelados, para decidirmos o que tem de ser consumido rapidamente, o que se escoa no bar e o que fica reservado para eventos, como produção antecipada.
+
+Junto as fichas em papel, os casos de estudo já preenchidos e o Excel. Os valores dos exemplos servem para mostrar como funciona.
+
+Podemos ver isto juntas esta semana?
+
+Beijinhos,
+Rosa
