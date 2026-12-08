@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8">
+<title>Fichas em papel</title>
+<style>
+@page { size: A4 landscape; margin: 9mm 10mm; }
+* { box-sizing: border-box; }
+body { font-family: Arial, Helvetica, sans-serif; color: #1d2a30; margin: 0; font-size: 9pt; }
+.page { page-break-after: always; height: 190mm; display: flex; flex-direction: column; }
+.page:last-child { page-break-after: auto; }
+.top { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #1F4E5F; padding-bottom: 5px; margin-bottom: 7px; }
+.school { font-size: 8pt; color: #5b7f8a; letter-spacing: .5px; text-transform: uppercase; }
+h1 { margin: 2px 0 0; font-size: 18pt; color: #1F4E5F; }
+.sub { font-size: 9pt; color: #5b7f8a; }
+.num { border: 2px solid #1F4E5F; border-radius: 6px; padding: 4px 10px; text-align: center; min-width: 120px; }
+.num b { display: block; font-size: 7.5pt; color: #5b7f8a; text-transform: uppercase; }
+.num span { display: block; height: 18px; }
+.meta { display: flex; gap: 8px; margin-bottom: 7px; }
+.f { flex: 1; border: 1px solid #b9c9ce; border-radius: 5px; padding: 3px 7px; min-height: 30px; }
+.f b { display: block; font-size: 7pt; color: #5b7f8a; text-transform: uppercase; letter-spacing: .3px; }
+.f.w2 { flex: 2; }
+.step { display: flex; align-items: center; gap: 7px; margin: 5px 0 4px; }
+.step i { font-style: normal; background: #1F4E5F; color: #fff; border-radius: 50%; width: 19px; height: 19px; display: inline-flex; align-items: center; justify-content: center; font-weight: bold; font-size: 9pt; }
+.step.bar i { background: #b5651d; }
+.step strong { font-size: 10pt; color: #1F4E5F; }
+.step.bar strong { color: #b5651d; }
+.step small { color: #6b7b80; }
+table { width: 100%; border-collapse: collapse; }
+th { background: #1F4E5F; color: #fff; font-size: 7.3pt; font-weight: bold; padding: 4px 3px; border: 1px solid #1F4E5F; line-height: 1.15; }
+th small { display: block; font-weight: normal; opacity: .85; font-size: 6.5pt; }
+th.calc { background: #5b7f8a; border-color: #5b7f8a; }
+th.bar { background: #b5651d; border-color: #b5651d; }
+td { border: 1px solid #b9c9ce; height: 27px; padding: 2px 4px; }
+td.calc { background: #f3f6f7; }
+td.bar { background: #fbf3ea; }
+tr.ex td { color: #8a9a9f; font-style: italic; font-size: 7.8pt; }
+.eq { font-size: 7pt; line-height: 1.45; padding: 3px 4px; }
+.eq span { white-space: nowrap; margin-right: 4px; }
+.box { display: inline-block; width: 8px; height: 8px; border: 1px solid #1d2a30; margin-right: 2px; vertical-align: -1px; }
+.sign { display: flex; gap: 8px; margin-top: 6px; }
+.s { flex: 1; border: 1.5px solid #1F4E5F; border-radius: 6px; padding: 5px 8px; }
+.s.bar { border-color: #b5651d; }
+.s h3 { margin: 0 0 2px; font-size: 8.5pt; color: #1F4E5F; }
+.s.bar h3 { color: #b5651d; }
+.s p { margin: 0 0 4px; font-size: 7pt; color: #4a5a5f; line-height: 1.25; }
+.line { display: flex; gap: 8px; font-size: 7.5pt; color: #5b7f8a; }
+.line div { flex: 1; border-bottom: 1px solid #8fa5ab; height: 20px; padding-top: 9px; }
+.line div.sm { flex: .55; }
+.totals { display: flex; gap: 8px; margin-top: 5px; }
+.t { flex: 1; border-radius: 5px; padding: 4px 8px; background: #e6eef0; font-size: 7.5pt; color: #1F4E5F; font-weight: bold; display: flex; justify-content: space-between; align-items: center; min-height: 26px; }
+.t.bar { background: #f6e6d6; color: #8a4a12; }
+.t span { display: inline-block; min-width: 70px; border-bottom: 1px solid currentColor; height: 14px; }
+.foot { margin-top: auto; font-size: 6.8pt; color: #7a8a8f; display: flex; justify-content: space-between; padding-top: 4px; }
+.how { font-size: 7.2pt; color: #4a5a5f; background: #f3f6f7; border-left: 3px solid #1F4E5F; padding: 4px 8px; margin-bottom: 6px; }
+</style></head><body>
+
+<!-- ============ GUIA DE TRANSFERÊNCIA INTERNA ============ -->
+<div class="page">
+  <div class="top">
+    <div><div class="school">Escola de Comércio de Lisboa · Restaurante Pedagógico</div>
+      <h1>Guia de Transferência Interna</h1>
+      <div class="sub">Excedentes de produção · Cozinha → Bar</div></div>
+    <div class="num"><b>N.º da guia</b><span></span></div>
+  </div>
+
+  <div class="meta">
+    <div class="f"><b>Data</b></div>
+    <div class="f"><b>Hora</b></div>
+    <div class="f w2"><b>Código da atividade de origem</b></div>
+    <div class="f w2"><b>Aula / evento / almoço</b></div>
+    <div class="f"><b>Turma</b></div>
+  </div>
+
+  <div class="step"><i>1</i><strong>Cozinha</strong><small>preenche ao entregar ao bar</small></div>
+  <table>
+    <tr>
+      <th style="width:15%">Produto / preparação</th>
+      <th style="width:12%">Forma de consumo<small>como vai ser servido</small></th>
+      <th style="width:17%">Equivalência<small>assinalar uma</small></th>
+      <th style="width:6%">Peso total<small>kg</small></th>
+      <th style="width:6%">Capitação<small>g por dose</small></th>
+      <th class="calc" style="width:6%">Doses previstas<small>peso ÷ capitação</small></th>
+      <th class="calc" style="width:6%">Preço por dose<small>€ (tabela)</small></th>
+      <th class="calc" style="width:7%">Valor previsto<small>doses × preço</small></th>
+      <th style="width:7%">Consumir até<small>dia e hora</small></th>
+      <th class="bar" style="width:5%">Vendidas<small>fecho do bar</small></th>
+      <th class="bar" style="width:5%">Pessoal</th>
+      <th class="bar" style="width:5%">Rejeitadas<small>e motivo</small></th>
+    </tr>
+    <tr class="ex"><td>Ex.: Bacalhau com natas</td><td>Prato quente reaquecido</td>
+      <td class="eq"><span><span class="box" style="background:#8a9a9f"></span>Refeição de bar</span></td><td>3,2</td><td>320</td><td class="calc">10</td><td class="calc">3,50 €</td><td class="calc">35,00 €</td><td>19/12 15h</td><td class="bar">8</td><td class="bar">0</td><td class="bar">2 prazo</td></tr>
+    <tr><td></td><td></td><td class="eq"><span><span class="box"></span>Refeição</span><span><span class="box"></span>Prato</span><span><span class="box"></span>Sopa</span><br><span><span class="box"></span>Sandes/Salgado</span><span><span class="box"></span>Sobremesa</span><br><span><span class="box"></span>Bolo/Fatia</span><span><span class="box"></span>Snack</span><span><span class="box"></span>Bebida</span></td><td></td><td></td><td class="calc"></td><td class="calc"></td><td class="calc"></td><td></td><td class="bar"></td><td class="bar"></td><td class="bar"></td></tr>
+    <tr><td></td><td></td><td class="eq"><span><span class="box"></span>Refeição</span><span><span class="box"></span>Prato</span><span><span class="box"></span>Sopa</span><br><span><span class="box"></span>Sandes/Salgado</span><span><span class="box"></span>Sobremesa</span><br><span><span class="box"></span>Bolo/Fatia</span><span><span class="box"></span>Snack</span><span><span class="box"></span>Bebida</span></td><td></td><td></td><td class="calc"></td><td class="calc"></td><td class="calc"></td><td></td><td class="bar"></td><td class="bar"></td><td class="bar"></td></tr>
+    <tr><td></td><td></td><td class="eq"><span><span class="box"></span>Refeição</span><span><span class="box"></span>Prato</span><span><span class="box"></span>Sopa</span><br><span><span class="box"></span>Sandes/Salgado</span><span><span class="box"></span>Sobremesa</span><br><span><span class="box"></span>Bolo/Fatia</span><span><span class="box"></span>Snack</span><span><span class="box"></span>Bebida</span></td><td></td><td></td><td class="calc"></td><td class="calc"></td><td class="calc"></td><td></td><td class="bar"></td><td class="bar"></td><td class="bar"></td></tr>
+    <tr><td></td><td></td><td class="eq"><span><span class="box"></span>Refeição</span><span><span class="box"></span>Prato</span><span><span class="box"></span>Sopa</span><br><span><span class="box"></span>Sandes/Salgado</span><span><span class="box"></span>Sobremesa</span><br><span><span class="box"></span>Bolo/Fatia</span><span><span class="box"></span>Snack</span><span><span class="box"></span>Bebida</span></td><td></td><td></td><td class="calc"></td><td class="calc"></td><td class="calc"></td><td></td><td class="bar"></td><td class="bar"></td><td class="bar"></td></tr>
+    <tr><td></td><td></td><td class="eq"><span><span class="box"></span>Refeição</span><span><span class="box"></span>Prato</span><span><span class="box"></span>Sopa</span><br><span><span class="box"></span>Sandes/Salgado</span><span><span class="box"></span>Sobremesa</span><br><span><span class="box"></span>Bolo/Fatia</span><span><span class="box"></span>Snack</span><span><span class="box"></span>Bebida</span></td><td></td><td></td><td class="calc"></td><td class="calc"></td><td class="calc"></td><td></td><td class="bar"></td><td class="bar"></td><td class="bar"></td></tr>
+  </table>
+
+  <div class="totals">
+    <div class="t">Total de doses previstas <span></span></div>
+    <div class="t">Valor previsto de venda <span></span></div>
+    <div class="t bar">Valor realizado (vendidas × preço) <span></span></div>
+  </div>
+
+  <div class="sign">
+    <div class="s">
+      <h3><i style="font-style:normal">2</i> · Cozinha: autoriza a transferência</h3>
+      <p>Declaro que os produtos acima são excedentes de produção que estiveram sempre sob controlo na cozinha, estão aptos para consumo até à data indicada e seguem para venda no bar.</p>
+      <div class="line"><div>Nome</div><div>Assinatura</div><div class="sm">Data / hora</div></div>
+    </div>
+    <div class="s bar">
+      <h3>3 · Bar: confirma a receção</h3>
+      <p>Recebi os produtos e as doses indicadas, etiquetados com a data de consumo.</p>
+      <div class="line"><div>Nome</div><div>Assinatura</div><div class="sm">Data / hora</div></div>
+    </div>
+    <div class="s bar">
+      <h3>4 · Bar: fecho da guia</h3>
+      <p>Confirmo que as doses registadas nas colunas laranja foram de facto aproveitadas e vendidas no bar.</p>
+      <div class="line"><div>Nome</div><div>Assinatura</div><div class="sm">Data</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Preço por dose segundo a tabela de equivalências do bar aprovada pela direção. Só excedentes que nunca saíram da cozinha; o que foi servido em mesa ou buffet não se aproveita.</span><span>Registar depois na folha "Guia Transferência" com o mesmo n.º.</span></div>
+</div>
+
+<!-- ============ FICHA DE CONSUMOS DE APOIO ============ -->
+<div class="page">
+  <div class="top">
+    <div><div class="school">Escola de Comércio de Lisboa · Restaurante Pedagógico</div>
+      <h1>Ficha de Consumos de Apoio</h1>
+      <div class="sub">Matérias-primas da cozinha usadas em aulas práticas com produção para o bar</div></div>
+    <div class="num"><b>N.º da ficha</b><span></span></div>
+  </div>
+  <div class="meta">
+    <div class="f"><b>Data</b></div>
+    <div class="f w2"><b>Código da atividade</b></div>
+    <div class="f"><b>Turma</b></div>
+    <div class="f w2"><b>Professor responsável</b></div>
+    <div class="f w2"><b>N.º da guia de transferência associada</b></div>
+  </div>
+  <div class="how">Preencher no fim da aula, uma linha por matéria-prima tirada da cozinha ou do economato (não incluir o que veio na requisição da própria aula). O custo é calculado na folha de cálculo pelo preço do catálogo.</div>
+  <table>
+    <tr><th style="width:24%">Preparação<small>o que foi confecionado</small></th><th style="width:26%">Matéria-prima utilizada</th><th style="width:9%">Quantidade</th><th style="width:7%">Unidade<small>kg · L · un</small></th><th style="width:14%">Origem<small>cozinha · economato · arca</small></th><th class="calc" style="width:10%">Custo (€)<small>preenchido na folha</small></th><th style="width:10%">Destino<small>bar · evento · outro</small></th></tr>
+    <tr class="ex"><td>Ex.: Bolo de chocolate</td><td>Ovos M</td><td>24</td><td>un</td><td>Economato</td><td class="calc">4,32 €</td><td>Bar</td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td class="calc"></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td class="calc"></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td class="calc"></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td class="calc"></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td class="calc"></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td class="calc"></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td class="calc"></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td class="calc"></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td class="calc"></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td class="calc"></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td class="calc"></td><td></td></tr>
+  </table>
+  <div class="sign">
+    <div class="s"><h3>Professor responsável</h3><p>Confirmo as matérias-primas utilizadas nesta aula.</p><div class="line"><div>Nome</div><div>Assinatura</div><div class="sm">Data</div></div></div>
+    <div class="s"><h3>Responsável da cozinha / economato</h3><p>Confirmo a saída destes produtos da cozinha ou do economato.</p><div class="line"><div>Nome</div><div>Assinatura</div><div class="sm">Data</div></div></div>
+  </div>
+  <div class="foot"><span>O que foi produzido segue para o bar com uma Guia de Transferência Interna.</span><span>Registar depois na folha "Consumos de Apoio" com o mesmo n.º.</span></div>
+</div>
+
+<!-- ============ REGISTO DE RECEÇÃO ============ -->
+<div class="page">
+  <div class="top">
+    <div><div class="school">Escola de Comércio de Lisboa · Restaurante Pedagógico</div>
+      <h1>Registo de Receção de Mercadorias</h1>
+      <div class="sub">Controlo interno: o que foi pedido e o que chegou</div></div>
+    <div class="num"><b>N.º encomenda</b><span></span></div>
+  </div>
+  <div class="meta">
+    <div class="f"><b>Data</b></div>
+    <div class="f w2"><b>Fornecedor</b></div>
+    <div class="f w2"><b>N.º guia de remessa / fatura</b></div>
+    <div class="f w2"><b>Recebido por</b></div>
+  </div>
+  <div class="how">Contar as embalagens que chegaram e copiar o valor de cada linha da fatura (sem IVA). A comparação com as requisições é feita automaticamente na folha "Receção".</div>
+  <table>
+    <tr><th style="width:24%">Produto</th><th style="width:14%">Embalagem<small>ex.: saco 25 kg</small></th><th style="width:9%">Embalagens pedidas</th><th style="width:9%">Embalagens recebidas</th><th style="width:10%">Valor da linha<small>€ sem IVA</small></th><th style="width:11%">Estado<small>conforme · não conforme</small></th><th style="width:23%">Observações<small>falta, troca, preço diferente…</small></th></tr>
+    <tr class="ex"><td>Ex.: Farinha T55</td><td>Saco 25 kg</td><td>1</td><td>1</td><td>22,00 €</td><td>Conforme</td><td>Preço subiu (21,25 → 22,00)</td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+  <div class="sign">
+    <div class="s"><h3>Quem recebeu</h3><p>Confirmo as quantidades contadas e os valores copiados da fatura.</p><div class="line"><div>Nome</div><div>Assinatura</div><div class="sm">Data</div></div></div>
+    <div class="s"><h3>Responsável pelas compras</h3><p>Verificado contra a nota de encomenda.</p><div class="line"><div>Nome</div><div>Assinatura</div><div class="sm">Data</div></div></div>
+  </div>
+  <div class="foot"><span>Não substitui o registo HACCP de receção (temperaturas e higiene).</span><span>Registar depois na folha "Receção" com o mesmo n.º de encomenda.</span></div>
+</div>
+</body></html>
