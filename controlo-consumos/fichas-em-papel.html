@@ -171,6 +171,12 @@ td.cons { font-size: 6.4pt; }
 .contas td { height: 33px; }
 .contas tr.sub2 td { height: 27px; }
 .eqg { font-size: 6.2pt; } .eqg span .ck { width: auto; height: auto; margin: 0; }
+
+.t i.n { font-style: normal; background: #1F4E5F; color: #fff; border-radius: 50%; width: 17px; height: 17px; display: inline-flex; align-items: center; justify-content: center; font-size: 8.5pt; margin-right: 5px; flex: none; }
+.t { justify-content: flex-start; gap: 4px; }
+.t span { margin-left: auto; }
+.t small { font-weight: normal; font-size: 6.8pt; }
+.s h3 small { font-weight: normal; font-size: 7.5pt; color: #5b7f8a; margin-left: 4px; }
 </style></head><body>
 <div class="page">
   <div class="top">
@@ -178,7 +184,7 @@ td.cons { font-size: 6.4pt; }
       <h1>Guia de Transferência Interna</h1><div class="sub">Produção para o bar e aproveitamento de excedentes de produção · cozinha → bar, outro evento ou oferta · FRENTE</div></div></div>
     <div class="num" data-k="num"><b>N.º da guia</b><span></span></div>
   </div>
-  <div class="order"><b>Preencher por ordem:</b> <span>1 Produtos</span>→<span>2 Matérias-primas complementares <em>(se aplicável)</em></span>→<span>3 Cozinha assina</span>→<span>4 Destino recebe</span>→<span>5 Fecho</span>→<span class="v">verso: 6 Almoços · 7 Dinheiro das sobras · 8 Contas</span></div>
+  <div class="order"><b>Preencher por ordem:</b> <span>1 Produtos</span>→<span>2 Complementares <em>(se aplicável)</em></span>→<span>3 Doses</span>→<span>4 Valor previsto</span>→<span>5 Cozinha assina</span>→<span>6 Destino recebe</span>→<span>7 Fecho</span>→<span class="v">verso: 8 Almoços · 9 Bar · 10 Contas</span></div>
   <div class="meta">
     <div class="f " data-k="data"><b>Data</b></div><div class="f " data-k="hora"><b>Hora</b></div>
     <div class="f w4" data-k="atv"><b>Atividade de origem</b><small class="hint">aula, evento ou almoço de origem</small></div>
@@ -188,11 +194,11 @@ td.cons { font-size: 6.4pt; }
     <span class="sep2"></span><span class="ck"><span class="box" data-k="d_of"></span>Oferta</span><span class="ln" data-k="of_quem">Para quem:</span><span class="ln sm" data-k="of_val">Valor da oferta (doses × preço tabela): €</span></div>
   <div class="serv" data-k="serv"><b>SERVIÇO DE ORIGEM</b>
     <span class="ck"><span class="box" data-k="s0"></span>Aula</span><span class="ck"><span class="box" data-k="s1"></span>Almoço pedagógico</span><span class="ck"><span class="box" data-k="s2"></span>Jantar</span><span class="ck"><span class="box" data-k="s3"></span>Coffee break</span><span class="ck"><span class="box" data-k="s4"></span>Bar</span><span class="ck"><span class="box" data-k="s5"></span>Outro</span>
-    <small>Almoços, jantares e coffee breaks: preencher também o bloco 6 no verso.</small></div>
+    <small>Almoços, jantares e coffee breaks: preencher também o bloco 8 no verso.</small></div>
 
   <div class="step"><i>1</i><strong>Produtos transferidos</strong><small>a cozinha preenche ao entregar; quem recebe completa as colunas laranja no fecho</small></div>
   <table class="prod">
-    <tr><th colspan="11" class="grp1">COZINHA · preenche ao entregar</th><th colspan="6" class="bar grp2">DESTINO (bar ou evento) · preenche no fecho (5)</th></tr>
+    <tr><th colspan="11" class="grp1">COZINHA · preenche ao entregar</th><th colspan="6" class="bar grp2">DESTINO (bar ou evento) · preenche no fecho (7)</th></tr>
     <tr>
       <th style="width:10%">Produto / preparação</th><th style="width:7%">Forma de consumo<small>como vai ser servido</small></th>
       <th style="width:6.5%">Estado<small>assinalar um</small></th><th style="width:8.5%">Método de conservação<small>assinalar e datar</small></th><th style="width:12%">Equivalência<small>assinalar uma</small></th>
@@ -211,18 +217,18 @@ td.cons { font-size: 6.4pt; }
   <div class="aprow"><table class="ap"><tr><th style="width:33%">Matéria-prima</th><th style="width:10%">Quantidade</th><th style="width:7%">Unid.</th><th style="width:36%">Origem<small>de onde veio</small></th><th style="width:14%">Custo previsto<small>€</small></th></tr><tr><td data-k="a0c0"></td><td data-k="a0c1"></td><td data-k="a0c2"></td><td class="eq3" data-k="a0c3"><span class="grp">Cozinha:</span> <span class="ck"><span class="box" data-k="a0o0"></span>Econ.</span> <span class="ck"><span class="box" data-k="a0o1"></span>Arca</span> <span class="sep">|</span> <span class="ck"><span class="box" data-k="a0o2"></span>Bar</span> <span class="sep">|</span> <span class="ck"><span class="box" data-k="a0o3"></span>Compra</span></td><td data-k="a0c4"></td></tr><tr><td data-k="a1c0"></td><td data-k="a1c1"></td><td data-k="a1c2"></td><td class="eq3" data-k="a1c3"><span class="grp">Cozinha:</span> <span class="ck"><span class="box" data-k="a1o0"></span>Econ.</span> <span class="ck"><span class="box" data-k="a1o1"></span>Arca</span> <span class="sep">|</span> <span class="ck"><span class="box" data-k="a1o2"></span>Bar</span> <span class="sep">|</span> <span class="ck"><span class="box" data-k="a1o3"></span>Compra</span></td><td data-k="a1c4"></td></tr><tr><td data-k="a2c0"></td><td data-k="a2c1"></td><td data-k="a2c2"></td><td class="eq3" data-k="a2c3"><span class="grp">Cozinha:</span> <span class="ck"><span class="box" data-k="a2o0"></span>Econ.</span> <span class="ck"><span class="box" data-k="a2o1"></span>Arca</span> <span class="sep">|</span> <span class="ck"><span class="box" data-k="a2o2"></span>Bar</span> <span class="sep">|</span> <span class="ck"><span class="box" data-k="a2o3"></span>Compra</span></td><td data-k="a2c4"></td></tr></table><table class="ap"><tr><th style="width:33%">Matéria-prima</th><th style="width:10%">Quantidade</th><th style="width:7%">Unid.</th><th style="width:36%">Origem<small>de onde veio</small></th><th style="width:14%">Custo previsto<small>€</small></th></tr><tr><td data-k="a3c0"></td><td data-k="a3c1"></td><td data-k="a3c2"></td><td class="eq3" data-k="a3c3"><span class="grp">Cozinha:</span> <span class="ck"><span class="box" data-k="a3o0"></span>Econ.</span> <span class="ck"><span class="box" data-k="a3o1"></span>Arca</span> <span class="sep">|</span> <span class="ck"><span class="box" data-k="a3o2"></span>Bar</span> <span class="sep">|</span> <span class="ck"><span class="box" data-k="a3o3"></span>Compra</span></td><td data-k="a3c4"></td></tr><tr><td data-k="a4c0"></td><td data-k="a4c1"></td><td data-k="a4c2"></td><td class="eq3" data-k="a4c3"><span class="grp">Cozinha:</span> <span class="ck"><span class="box" data-k="a4o0"></span>Econ.</span> <span class="ck"><span class="box" data-k="a4o1"></span>Arca</span> <span class="sep">|</span> <span class="ck"><span class="box" data-k="a4o2"></span>Bar</span> <span class="sep">|</span> <span class="ck"><span class="box" data-k="a4o3"></span>Compra</span></td><td data-k="a4c4"></td></tr><tr><td data-k="a5c0"></td><td data-k="a5c1"></td><td data-k="a5c2"></td><td class="eq3" data-k="a5c3"><span class="grp">Cozinha:</span> <span class="ck"><span class="box" data-k="a5o0"></span>Econ.</span> <span class="ck"><span class="box" data-k="a5o1"></span>Arca</span> <span class="sep">|</span> <span class="ck"><span class="box" data-k="a5o2"></span>Bar</span> <span class="sep">|</span> <span class="ck"><span class="box" data-k="a5o3"></span>Compra</span></td><td data-k="a5c4"></td></tr></table></div>
 
   <div class="totals">
-    <div class="t" data-k="t_doses">Total de doses previstas <span></span></div>
-    <div class="t" data-k="t_prev">Valor previsto <span></span></div>
+    <div class="t" data-k="t_doses"><i class="n">3</i> Total de doses previstas <span></span></div>
+    <div class="t" data-k="t_prev"><i class="n">4</i> Valor previsto total <span></span></div>
     <div class="t lt" data-k="t_B"><em>B</em> Total de matérias-primas complementares <span></span></div>
-    <div class="t bar" data-k="t_real">Total realizado no bar <span></span></div>
+    <div class="t bar" data-k="t_real">Total realizado no bar <small>(fecho 7)</small> <span></span></div>
   </div>
 
   <div class="sign">
-    <div class="s" data-k="sg3"><h3>3 · Cozinha: autoriza a saída</h3>
+    <div class="s" data-k="sg3"><h3>5 · Cozinha: autoriza a saída</h3>
       <p>Produtos mantidos sob controlo na cozinha, no método de conservação indicado, aptos até à data indicada.</p><div class="line"><div data-k="sg3n">Nome</div><div data-k="sg3a">Assinatura</div><div class="sm" data-k="sg3d">Data</div></div></div>
-    <div class="s bar" data-k="sg4"><h3>4 · Destino: confirma a receção</h3>
+    <div class="s bar" data-k="sg4"><h3>6 · Destino: confirma a receção</h3>
       <p>Recebi os produtos, etiquetados com a data de consumo.</p><div class="line"><div data-k="sg4n">Nome</div><div data-k="sg4a">Assinatura</div><div class="sm" data-k="sg4d">Data</div></div></div>
-    <div class="s bar" data-k="sg5"><h3>5 · Destino: fecho</h3>
+    <div class="s bar" data-k="sg5"><h3>7 · Destino: fecho</h3>
       <p>Recebidas = vendidas + pessoal + rejeitadas.</p><div class="line"><div data-k="sg5n">Nome</div><div data-k="sg5a">Assinatura</div><div class="sm" data-k="sg5d">Data</div></div></div>
   </div>
   <div class="foot"><span>Só se aproveitam excedentes de produção que nunca saíram da cozinha; produtos expostos em buffet ou em serviço de sala não são aproveitados. O bar usa esta mesma guia.</span><span>Continua no verso →</span></div>
@@ -235,7 +241,7 @@ td.cons { font-size: 6.4pt; }
   </div>
   <div class="vcols">
     <div class="vleft">
-      <div class="s alm" data-k="b6"><h3>6 · Almoços pedagógicos <small>e jantares · confirma a Catarina</small></h3>
+      <div class="s alm" data-k="b6"><h3>8 · Almoços pedagógicos <small>e jantares · confirma a Catarina</small></h3>
         <div class="grid2">
           <div class="payl">Pessoas inscritas <i data-k="al_insc" class=""></i></div><div class="payl">Refeições servidas <i data-k="al_est" class=""></i></div>
           <div class="payl">Pessoas que pagaram <i data-k="al_pag" class=""></i></div><div class="payl">Pessoas que faltam pagar <small>(inscritas − pagaram)</small> <i data-k="al_falt" class=""></i></div>
@@ -243,7 +249,7 @@ td.cons { font-size: 6.4pt; }
           <div class="payl">Valor por receber € <small>(faltam × preço)</small> <i data-k="al_rec" class="w"></i></div><div class="payl">Coffee break: fatura n.º / valor € <i data-k="cb_fat" class="w"></i></div>
         </div>
         <div class="line"><div data-k="sg6n">Nome</div><div data-k="sg6a">Assinatura</div><div class="sm" data-k="sg6d">Data</div></div></div>
-      <div class="s bar dn" data-k="b7"><h3>7 · Receita do bar: produção e aproveitamentos <small>produtos desta guia · confirma a Florinda</small></h3>
+      <div class="s bar dn" data-k="b7"><h3>9 · Receita do bar: produção e aproveitamentos <small>produtos desta guia · confirma a Florinda</small></h3>
         <p>Refere-se <b>apenas aos produtos desta guia</b> (produção para o bar e aproveitamento de excedentes), e não às restantes vendas do bar. A Florinda é responsável pela gestão desta receita.</p>
         <div class="grid2">
           <div class="payl"><b>E</b> Valor realizado € <small>(total da frente)</small> <i data-k="sb_real" class="w"></i></div><div class="payl">Valor entregue pelo bar € <i data-k="sb_ent" class="w"></i></div>
@@ -252,7 +258,7 @@ td.cons { font-size: 6.4pt; }
         <div class="line"><div data-k="sg7n">Nome</div><div data-k="sg7a">Assinatura</div><div class="sm" data-k="sg7d">Data</div></div></div>
     </div>
     <div class="vright">
-      <div class="s ct" data-k="b8"><h3>8 · Contas finais <small>como no Excel, mas à mão · confirma a coordenação</small></h3>
+      <div class="s ct" data-k="b8"><h3>10 · Contas finais <small>como no Excel, mas à mão · confirma a coordenação</small></h3>
         <table class="contas">
           <tr><th style="width:8%">Linha</th><th style="width:38%">Descrição</th><th style="width:36%">Origem do valor</th><th style="width:18%">Valor €</th></tr>
           <tr><td class="L">H</td><td>Requisição prevista</td><td class="src">requisição (custo estimado)</td><td data-k="cH"></td></tr>
@@ -260,12 +266,12 @@ td.cons { font-size: 6.4pt; }
           <tr class="sub2"><td class="L">A − H</td><td>Desvio orçamental</td><td class="src">positivo: acima do previsto</td><td data-k="cAH"></td></tr>
           <tr><td class="L">B</td><td>Matérias-primas complementares</td><td class="src">frente, total B (+ transferências recebidas de outros eventos)</td><td data-k="cB"></td></tr>
           <tr class="tot"><td class="L">C</td><td><b>Custo total de produção = A + B</b></td><td class="src"></td><td data-k="cC"></td></tr>
-          <tr><td class="L">D</td><td>Receita do serviço</td><td class="src">bloco 6: valor recebido ou fatura</td><td data-k="cD"></td></tr>
-          <tr><td class="L">E</td><td>Receita do bar</td><td class="src">bloco 7: valor realizado</td><td data-k="cE"></td></tr>
+          <tr><td class="L">D</td><td>Receita do serviço</td><td class="src">bloco 8: valor recebido ou fatura</td><td data-k="cD"></td></tr>
+          <tr><td class="L">E</td><td>Receita do bar</td><td class="src">bloco 9: valor realizado</td><td data-k="cE"></td></tr>
           <tr><td class="L">F</td><td>Valor transferido para outro evento</td><td class="src">doses utilizadas × custo por dose</td><td data-k="cF"></td></tr>
           <tr class="tot g"><td class="L">G</td><td><b>Resultado = D + E + F − C</b></td><td class="src">positivo: excedente · negativo: custo formativo</td><td data-k="cG"></td></tr>
           <tr class="sub2"><td class="L">O</td><td>Valor de oferta (informativo, não entra no resultado)</td><td class="src">frente: doses × preço de tabela</td><td data-k="cO"></td></tr>
-          <tr class="sub2"><td class="L">C ÷ R</td><td>Custo por refeição servida</td><td class="src">C ÷ refeições servidas (bloco 6)</td><td data-k="cPP"></td></tr>
+          <tr class="sub2"><td class="L">C ÷ R</td><td>Custo por refeição servida</td><td class="src">C ÷ refeições servidas (bloco 8)</td><td data-k="cPP"></td></tr>
         </table>
         <div class="conc" data-k="concl"><b>Conclusão:</b> <span class="ck"><span class="box" data-k="cc0"></span>Resultado positivo</span> <span class="ck"><span class="box" data-k="cc1"></span>Custo formativo dentro do previsto</span> <span class="ck"><span class="box" data-k="cc2"></span>Desvio a analisar</span><div class="obs" data-k="cobs">Observações:</div></div>
         <div class="two-sign"><div><span class="lbl">Coordenação de cozinha</span><div class="line"><div data-k="sg8n">Nome</div><div data-k="sg8a">Assinatura</div><div class="sm" data-k="sg8d">Data</div></div></div><div><span class="lbl">Catarina: verificado</span><div class="line"><div data-k="sg9n">Nome</div><div data-k="sg9a">Assinatura</div><div class="sm" data-k="sg9d">Data</div></div></div></div>
@@ -294,8 +300,9 @@ td.cons { font-size: 6.4pt; }
     <tr class="totr"><td>Totais</td><td></td><td></td><td></td><td data-k="rt_H"><em>H</em></td><td data-k="rt_fat"></td><td data-k="rt_dif" class="calc"></td><td data-k="rt_eco"></td><td colspan="2" data-k="rt_A"><em>A</em> = faturado − economato: </td></tr>
   </table>
   <div class="sign">
-    <div class="s" data-k="sgr1"><h3>Quem recebeu</h3><p>Contei as quantidades e conferi com a requisição e a fatura.</p><div class="line"><div data-k="sgr1n">Nome</div><div data-k="sgr1a">Assinatura</div><div class="sm" data-k="sgr1d">Data</div></div></div>
+    <div class="s" data-k="sgr1"><h3>Receção das matérias-primas <small>Raquel Ratado</small></h3><p>Contei as quantidades e conferi com a requisição e as faturas.</p><div class="line"><div data-k="sgr1n">Nome</div><div data-k="sgr1a">Assinatura</div><div class="sm" data-k="sgr1d">Data</div></div></div>
     <div class="s" data-k="sgr2"><h3>Responsável pelas compras</h3><p>Verificado contra a nota de encomenda.</p><div class="line"><div data-k="sgr2n">Nome</div><div data-k="sgr2a">Assinatura</div><div class="sm" data-k="sgr2d">Data</div></div></div>
+    <div class="s" data-k="sgr3"><h3>Arquivo das faturas <small>Florinda</small></h3><p>Faturas recebidas e arquivadas com este registo.</p><div class="line"><div data-k="sgr3n">Nome</div><div data-k="sgr3a">Assinatura</div><div class="sm" data-k="sgr3d">Data</div></div></div>
   </div>
   <div class="foot"><span>O total A passa para a linha A das Contas finais da guia. Não substitui o registo HACCP de receção.</span><span>Registar na folha "Receção" com o mesmo n.º de encomenda.</span></div>
 </div>

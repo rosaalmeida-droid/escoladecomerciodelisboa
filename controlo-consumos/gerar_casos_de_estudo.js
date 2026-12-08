@@ -18,7 +18,7 @@ const PAGES = [
   kicker: 'Caso 1 · Cozido à portuguesa · passo 1 de 4',
   title: 'Receção da mercadoria: conferir as faturas com a requisição',
   story: COZ_STORY + ' A requisição R-118 previa <b>73,07 €</b> para 20 refeições. A mercadoria chegou com <b>três faturas</b> (talho, frutaria e mercearia) e as compras foram feitas em conjunto com outras aulas: a couve vem em caixa de 10 kg, a batata em saco de 25 kg e a cenoura em saco de 5 kg.',
-  who: 'Quem recebe a mercadoria preenche e assina · responsável pelas compras confirma',
+  who: 'Raquel Ratado (receção das matérias-primas) preenche e assina · compras verificam · Florinda arquiva as faturas',
   fill: {
     enc: 'E-105', r_data: '02/12/2026', f1f: 'Talho', f1n: 'A/1203', f2f: 'Frutaria', f2n: '456', f3f: 'Mercearia', f3n: 'FT 789', r_atv: 'Almoço Pedagógico · Cozido à Portuguesa', r_req: 'R-118', r_guia: 'G-031',
     ...rc(0, 'F1', ['Carne de vaca', '2,5 kg', '2,5 kg', '23,75', '24,50', '+0,75', '', 'preço subiu']),
@@ -32,7 +32,7 @@ const PAGES = [
     ...rc(8, 'F2', ['Nabo', '1,5 kg', '1,5 kg', '1,65', '1,65', '0']),
     ...rc(9, 'F3', ['Arroz carolino', '1 kg', '1 kg', '1,40', '1,40', '0']),
     rt_H: '73,07', rt_fat: '98,02', rt_dif: '+24,95', rt_eco: '24,12', rt_A: '73,90',
-    ...sg('sgr1', 'Florinda', 'Florinda', '02/12'), ...sg('sgr2', 'Compras', 'Compras', '02/12'),
+    ...sg('sgr1', 'Raquel Ratado', 'RRatado', '02/12'), ...sg('sgr2', 'Compras', 'Compras', '02/12'), ...sg('sgr3', 'Florinda', 'Florinda', '03/12'),
   },
   ticks: ['r_anexa', ...[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `r${i}ok`)],
   legend: [
@@ -43,7 +43,7 @@ const PAGES = [
     ['r5c7', 'O que fica no economato', 'Pediram-se 3 kg de couve, mas vem em caixa de 10 kg. Os <b>7 kg</b> remanescentes (8,40 €) ficam no economato e <b>não são imputados ao almoço</b>. O mesmo com a batata e a cenoura.'],
     ['rt_H', 'H · o que se previa', 'Total da requisição: <b>73,07 €</b>.'],
     ['rt_A', 'A · o que custou de facto', 'Total das três faturas 98,02 € − 24,12 € que ficam no economato = <b>73,90 €</b>. Passa para a linha A das contas, no verso da guia.'],
-    ['sgr1', 'Assinaturas', 'Quem recebeu e as compras assinam.'],
+    ['sgr1', 'Assinaturas', 'A <b>Raquel Ratado</b> recebe e confere as matérias-primas; as compras verificam; a <b>Florinda</b> arquiva as faturas.'],
   ],
 },
 { // ---------- COZIDO 2: frente ----------
@@ -51,7 +51,7 @@ const PAGES = [
   kicker: 'Caso 1 · Cozido à portuguesa · passo 2 de 4',
   title: 'Aproveitamento: os excedentes do cozido dão origem a uma sopa para o bar',
   story: 'Com as 20 refeições servidas, ficaram excedentes de produção (caldo, legumes, carnes e enchidos) que <b>nunca saíram da cozinha</b>. No mesmo dia, o 3.º ACP confecionou <b>9 kg de sopa de cozido</b>, que foi <b>congelada</b> a 4/12. Para a finalizar foram adquiridos batata, cebola e alho: <b>4,32 €</b>. A 10/12 a sopa foi <b>regenerada</b> e transferida para o bar, que a vendeu a <b>1,40 €</b> (sopa forte) em vez de 1,20 € (preço de tabela).',
-  who: 'Rosa Almeida (formadora): cabeçalho, partes 1 e 2, assinatura 3 · Cecília (bar): assinatura 4 e, no fecho, colunas laranja e assinatura 5',
+  who: 'Rosa Almeida (formadora): cabeçalho, partes 1 a 4, assinatura 5 · Cecília (bar): assinatura 6 e, no fecho, colunas laranja e assinatura 7',
   fill: {
     num: 'G-031', data: '10/12/2026', hora: '11:00', atv: 'Almoço Pedagógico · Cozido à Portuguesa', turma: '3.º ACP', prof: 'Rosa Almeida',
     ...row(0, ['Sopa de cozido', 'Taça (regenerada)', null, null, '9', '300', '30', '1,20 €', '36,00 €', '11/12 17h', '30', '24', '1,40 €', '3', '3 prazo', '33,60 €'], '04/12'),
@@ -63,16 +63,17 @@ const PAGES = [
   legend: [
     ['num', 'Cabeçalho', 'A atividade de origem é o <b>almoço do cozido</b>: é daí que vêm os excedentes. A formadora é a <b>Rosa Almeida</b>.'],
     ['dest', 'Destino', '<b>Bar</b>. Se fosse oferta, assinalava-se Oferta (ver caso 2).'],
-    ['serv', 'Serviço de origem', 'Almoço pedagógico: o bloco 6, no verso, também se preenche.'],
+    ['serv', 'Serviço de origem', 'Almoço pedagógico: o bloco 8, no verso, também se preenche.'],
     ['p0c0', 'O produto', 'Sopa de cozido, <b>confecionado</b>, equivalência <b>Sopa</b>.'],
     ['p0c3', 'Método de conservação', '<b>Congelado</b> desde 04/12. É obrigatório: só se aproveita o que esteve sempre controlado; nada que tenha estado exposto em buffet ou em serviço de sala.'],
     ['p0c7', 'Doses e valor previsto', '9 kg ÷ 300 g = <b>30 taças</b>. 30 × 1,20 € = <b>36,00 €</b>.'],
+    ['t_doses', '3 e 4 · Totais', 'Não esquecer: <b>total de doses previstas</b> (30) e <b>valor previsto total</b> (36,00 €).'],
     ['ap', 'Parte 2: matérias-primas complementares', 'Batata, cebola e alho <b>não estavam na requisição</b> e foram usados na finalização da sopa: origem <b>Compra</b>, com o custo. Total <b>B = 4,32 €</b>. Se não houvesse, assinalava-se “Não aplicável”.'],
-    ['sg3', 'Cozinha assina', 'A <b>Rosa Almeida</b> confirma que os excedentes nunca saíram da cozinha e que a sopa foi conservada e regenerada corretamente.'],
-    ['sg4', 'Bar recebe', 'A Cecília confere a sopa e as etiquetas.'],
+    ['sg3', '5 · Cozinha assina', 'A <b>Rosa Almeida</b> confirma que os excedentes nunca saíram da cozinha e que a sopa foi conservada e regenerada corretamente.'],
+    ['sg4', '6 · Bar recebe', 'A Cecília confere a sopa e as etiquetas.'],
     ['p0c11', 'Fecho', 'Recebidas 30 = vendidas 24 + pessoal 3 + rejeitadas 3. <b>Não falta nenhuma.</b>'],
     ['p0c13', 'Preço praticado', 'Sopa forte: <b>1,40 €</b>. 24 × 1,40 € = <b>33,60 €</b>, menos 2,40 € do que o previsto porque 6 taças não foram vendidas.'],
-    ['sg5', 'Bar fecha', 'A Cecília assina o fecho. Segue para o verso.'],
+    ['sg5', '7 · Bar fecha', 'A Cecília assina o fecho. Segue para o verso.'],
   ],
 },
 { // ---------- COZIDO 3: verso ----------
@@ -80,7 +81,7 @@ const PAGES = [
   kicker: 'Caso 1 · Cozido à portuguesa · passo 3 de 4',
   title: 'Verso: receitas, pagamentos e contas finais',
   story: 'No verso fecham-se as contas do almoço <b>e</b> do aproveitamento: cada linha tem uma letra e a conta está escrita ao lado. No Excel as letras são as mesmas e a conta faz-se sozinha.',
-  who: 'Catarina: bloco 6 · Florinda: bloco 7 · coordenação de cozinha e Catarina: bloco 8',
+  who: 'Catarina: bloco 8 · Florinda: bloco 9 · coordenação de cozinha e Catarina: bloco 10',
   fill: {
     num2: 'G-031',
     al_insc: '20', al_est: '20', al_pag: '18', al_falt: '2', al_preco: '12,00', al_val: '216,00', al_rec: '24,00', cb_fat: '–',
@@ -92,8 +93,8 @@ const PAGES = [
   },
   ticks: ['cc0'],
   legend: [
-    ['b6', '6 · Almoços pedagógicos', '<b>Cor diferente</b>, assina a Catarina. 20 inscritas, 20 refeições servidas, 18 pagaram: <b>faltam pagar 2</b> (24,00 € por receber). Recebido: 18 × 12,00 € = <b>D = 216,00 €</b>.'],
-    ['b7', '7 · Receita do bar', '<b>Só a receita dos produtos desta guia</b>, não as restantes vendas do bar. A Florinda confirma a entrada dos 33,60 €: diferença 0.'],
+    ['b6', '8 · Almoços pedagógicos', '<b>Cor diferente</b>, assina a Catarina. 20 inscritas, 20 refeições servidas, 18 pagaram: <b>faltam pagar 2</b> (24,00 € por receber). Recebido: 18 × 12,00 € = <b>D = 216,00 €</b>.'],
+    ['b7', '9 · Receita do bar', '<b>Só a receita dos produtos desta guia</b>, não as restantes vendas do bar. A Florinda confirma a entrada dos 33,60 €: diferença 0.'],
     ['cA', 'A, H e A − H', 'Da receção (três faturas): 73,90 € para 73,07 € previstos, desvio de <b>+0,83 €</b>.'],
     ['cC', 'C = A + B', '73,90 + 4,32 = <b>78,22 €</b>: custo total de produção do almoço e da sopa.'],
     ['cE', 'D, E e F', 'Receitas: serviço 216,00 €, bar 33,60 €, nada transferido para outro evento.'],
@@ -114,7 +115,7 @@ const PAGES = [
   kicker: 'Caso 2 · Oferta',
   title: 'E se a sopa fosse oferecida ao Festival das Sopas?',
   story: 'Mesma sopa, mesmas compras de 4,32 €, mas em vez de ir para o bar é <b>oferecida ao Festival das Sopas</b>. Não entra dinheiro, mas a guia mostra <b>quanto vale a oferta</b>: o que se teria recebido se fosse vendida ao preço da tabela.',
-  who: 'Rosa Almeida (formadora): cabeçalho, partes 1 e 2, assinatura 3 · organização do festival: assinaturas 4 e 5',
+  who: 'Rosa Almeida (formadora): cabeçalho, partes 1 a 4, assinatura 5 · organização do festival: assinaturas 6 e 7',
   fill: {
     num: 'G-032', data: '10/12/2026', hora: '11:00', atv: 'Almoço Pedagógico · Cozido à Portuguesa', turma: '3.º ACP', prof: 'Rosa Almeida',
     of_quem: 'Festival das Sopas', of_val: '36,00',
@@ -138,7 +139,7 @@ const PAGES = [
   kicker: 'Caso 3 · Aula prática que produz para o bar',
   title: 'Bolo e queques: matérias-primas do economato, da arca e do bar',
   story: 'Na aula de Pastelaria de 9 de dezembro, o 2.º ACP fez um <b>bolo de chocolate</b> e <b>queques de laranja</b> para vender no bar. Os ovos e o açúcar vieram do economato, a manteiga da arca, o leite <b>do bar</b> e as laranjas foram <b>compradas</b>. Nada disto estava na requisição da aula.',
-  who: 'Professor: cabeçalho, partes 1 e 2, assinatura 3 · Cecília (bar): assinaturas 4 e 5 · verso: Florinda (bloco 7)',
+  who: 'Professor: cabeçalho, partes 1 a 4, assinatura 5 · Cecília (bar): assinaturas 6 e 7 · verso: Florinda (bloco 9)',
   fill: {
     num: 'G-014', data: '09/12/2026', hora: '12:30', atv: 'Aula prática de Pastelaria', turma: '2.º ACP', prof: 'Mateus Freire',
     ...row(0, ['Bolo de chocolate', 'Fatia', null, null, '2,4', '120', '20', '1,20 €', '24,00 €', '11/12 17h', '20', '17', '1,20 €', '2', '1 aspeto', '20,40 €'], '09/12'),
@@ -150,11 +151,11 @@ const PAGES = [
   },
   ticks: ['d_bar', 's0', 'p0e1', 'p0k2', 'p0q5', 'p1e1', 'p1k2', 'p1q5', 'a0o0', 'a1o1', 'a2o0', 'a3o2', 'a4o3'],
   legend: [
-    ['serv', 'Serviço de origem', '<b>Aula</b>. Não há almoço, por isso o bloco 6 do verso fica em branco.'],
+    ['serv', 'Serviço de origem', '<b>Aula</b>. Não há almoço, por isso o bloco 8 do verso fica em branco.'],
     ['p0c7', 'Doses', '2,4 kg ÷ 120 g = 20 fatias; 1,5 kg ÷ 60 g = 25 queques.'],
     ['ap', 'Parte 2: cada origem', 'Matérias-primas complementares, fora da requisição da aula: economato e arca são da <b>cozinha</b>; o leite veio do <b>bar</b>; as laranjas foram <b>compra específica</b>. Total B = <b>18,05 €</b>.'],
     ['p1c13', 'Preço praticado', 'Os queques foram vendidos a <b>1,00 €</b> para escoar a produção: 25 × 1,00 € = 25,00 €.'],
-    ['t_real', 'Total realizado', '20,40 + 25,00 = <b>45,40 €</b>. No verso, a Florinda confirma este valor no bloco 7.'],
+    ['t_real', 'Total realizado', '20,40 + 25,00 = <b>45,40 €</b>. No verso, a Florinda confirma este valor no bloco 9.'],
     ['sg5', 'Fecho', 'A Cecília fecha a guia. Contas: G = 45,40 − (43,08 da requisição + 18,05) = <b>−15,73 €</b>: é o custo da aula, e o bar pagou 3/4 dele.'],
   ],
 },
@@ -163,7 +164,7 @@ const PAGES = [
   kicker: 'Caso 4 · Aproveitamento noutro evento',
   title: 'Mini quiches do coffee break usadas no Jantar de Gala',
   story: 'No <b>coffee break</b> de 15 de dezembro ficaram 1,5 kg de <b>mini quiches</b> excedentes, que nunca saíram da cozinha. Foram congeladas (ficam na folha Congelados como <b>reserva para evento</b>) e usadas no welcome drink do <b>Jantar de Gala</b> de 20 de dezembro. Quatro partiram-se ao descongelar.',
-  who: 'Professor: cabeçalho, parte 1, assinatura 3 · responsável do Jantar de Gala: assinaturas 4 e 5 · Catarina: fatura do coffee break no bloco 6',
+  who: 'Professor: cabeçalho, partes 1, 3 e 4, assinatura 5 · responsável do Jantar de Gala: assinaturas 6 e 7 · Catarina: fatura do coffee break no bloco 8',
   fill: {
     num: 'G-018', data: '15/12/2026', hora: '17:00', atv: 'Coffee Break', turma: '2.º ACP', prof: 'Mateus Freire', d_evn: 'Jantar de Gala (20/12)',
     ...row(0, ['Mini quiches de legumes', 'Canapé no welcome drink', null, null, '1,5', '30', '50', '–', '–', '20/12 19h', '50', '46', '–', '0', '4 partidas', '–'], '15/12'),

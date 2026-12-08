@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" width="600" height="300">
+  <g fill="#17868a">
+    <circle cx="16" cy="25" r="10"/><circle cx="47" cy="22" r="15"/><circle cx="78" cy="25" r="9.5"/>
+    <circle cx="16" cy="72" r="15"/><circle cx="47" cy="72" r="15.5"/><circle cx="80" cy="72" r="15"/>
+    <circle cx="16" cy="119" r="8.5"/><circle cx="46" cy="121" r="15"/><circle cx="76" cy="118" r="8"/>
+  </g>
+  <g transform="translate(104 0) scale(0.86 1) translate(-104 0)" fill="#17868a" font-family="Inter, 'Liberation Sans', Arial, sans-serif" font-weight="300">
+    <text x="104" y="42" font-size="44" letter-spacing="2">E<tspan font-size="36">SCOLA</tspan></text>
+    <text x="104" y="89" font-size="44" letter-spacing="1">C<tspan font-size="36">OMÉRCIO</tspan></text>
+    <text x="104" y="136" font-size="44" letter-spacing="2">L<tspan font-size="36">ISBOA</tspan></text>
+  </g>
+</svg>

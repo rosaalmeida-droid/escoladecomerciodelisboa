@@ -103,6 +103,13 @@ fmt_cell(ws0["B6"], bold=True, color=TEAL, size=12); fmt_cell(ws0["B11"], bold=T
 ws0["C7"].fill = PatternFill("solid", fgColor=INPUT)
 ws0["C9"].fill = PatternFill("solid", fgColor=TEAL); ws0["C9"].font = Font(name=F, color=WHITE)
 ws0.sheet_view.showGridLines = False
+import os
+_logo = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logo-ecl.png")
+if os.path.exists(_logo):  # logótipo da ECL, se estiver na pasta
+    from openpyxl.drawing.image import Image as XLImage
+    _img = XLImage(_logo); _w, _h = _img.width, _img.height
+    _img.height = 58; _img.width = round(_w * 58 / _h)
+    ws0.add_image(_img, "C1")
 
 # ---------------- Equivalências Bar ----------------
 eq = wb.create_sheet("Equivalências Bar"); eq.sheet_properties.tabColor = "7F6000"
@@ -140,7 +147,7 @@ at = sheet("Atividades", [
     ("Professor / Responsável", 20, "in", None, None, None),
     ("Data", 12, "in", DATE, None, None),
     ("Pessoas inscritas (previstas)", 10, "in", INT, None, "Almoços e jantares: quantas pessoas se inscreveram."),
-    ("Refeições servidas", 10, "in", INT, None, "Número de refeições efetivamente servidas (bloco 6 da guia)."),
+    ("Refeições servidas", 10, "in", INT, None, "Número de refeições efetivamente servidas (bloco 8 da guia)."),
     ("Pessoas que pagaram", 10, "in", INT, None, "Confirmado pela Catarina."),
     ("Pessoas que faltam pagar", 10, "calc", INT, ag('=IF(OR({atv}{r}="",{p_prev}{r}=""),"",MAX(0,{p_prev}{r}-N({p_pag}{r})))'), "Inscritas - pagaram."),
     ("Preço por pessoa (€)", 10, "in", EUR, None, None),
@@ -262,7 +269,7 @@ rc = sheet("Receção", [
     ("Situação", 19, "calc", None, '=IF(OR(I{r}="",N{r}=""),"",IF(N{r}=0,"Não requisitado",IF(O{r}=0,"Conforme",IF(O{r}<0,"Falta","Excesso p/ economato"))))', None),
     ("Valor do excesso p/ economato (€)", 12, "calc", EUR, '=IF(OR(O{r}="",I{r}="",I{r}=0),"",IF(O{r}>0,O{r}*J{r}/I{r},0))', "Fica em stock e não é imputado à atividade."),
     ("Estado da mercadoria", 13, "in", None, None, None),
-    ("Recebido por", 16, "in", None, None, None),
+    ("Recebido por", 16, "in", None, None, "Receção das matérias-primas: Raquel Ratado. As faturas são arquivadas pela Florinda."),
     ("Observações", 28, "in", None, None, None),
 ])
 dv_list(rc, LP, "E"); dv_list(rc, '"Conforme,Não conforme"', "R")

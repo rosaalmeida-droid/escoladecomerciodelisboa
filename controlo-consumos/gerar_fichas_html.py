@@ -45,7 +45,7 @@ CSS = open(__file__.replace("gerar_fichas_html.py", "fichas.css"), encoding="utf
 
 frente = f'''<div class="page">
   {head("Guia de Transferência Interna", "Produção para o bar e aproveitamento de excedentes de produção · cozinha → bar, outro evento ou oferta · FRENTE", "N.º da guia", "num")}
-  <div class="order"><b>Preencher por ordem:</b> <span>1 Produtos</span>→<span>2 Matérias-primas complementares <em>(se aplicável)</em></span>→<span>3 Cozinha assina</span>→<span>4 Destino recebe</span>→<span>5 Fecho</span>→<span class="v">verso: 6 Almoços · 7 Dinheiro das sobras · 8 Contas</span></div>
+  <div class="order"><b>Preencher por ordem:</b> <span>1 Produtos</span>→<span>2 Complementares <em>(se aplicável)</em></span>→<span>3 Doses</span>→<span>4 Valor previsto</span>→<span>5 Cozinha assina</span>→<span>6 Destino recebe</span>→<span>7 Fecho</span>→<span class="v">verso: 8 Almoços · 9 Bar · 10 Contas</span></div>
   <div class="meta">
     {fld("data", "Data")}{fld("hora", "Hora")}
     <div class="f w4" data-k="atv"><b>Atividade de origem</b><small class="hint">aula, evento ou almoço de origem</small></div>
@@ -55,11 +55,11 @@ frente = f'''<div class="page">
     <span class="sep2"></span>{box("d_of", "Oferta")}<span class="ln" data-k="of_quem">Para quem:</span><span class="ln sm" data-k="of_val">Valor da oferta (doses × preço tabela): €</span></div>
   <div class="serv" data-k="serv"><b>SERVIÇO DE ORIGEM</b>
     {box("s0", "Aula")}{box("s1", "Almoço pedagógico")}{box("s2", "Jantar")}{box("s3", "Coffee break")}{box("s4", "Bar")}{box("s5", "Outro")}
-    <small>Almoços, jantares e coffee breaks: preencher também o bloco 6 no verso.</small></div>
+    <small>Almoços, jantares e coffee breaks: preencher também o bloco 8 no verso.</small></div>
 
   <div class="step"><i>1</i><strong>Produtos transferidos</strong><small>a cozinha preenche ao entregar; quem recebe completa as colunas laranja no fecho</small></div>
   <table class="prod">
-    <tr><th colspan="11" class="grp1">COZINHA · preenche ao entregar</th><th colspan="6" class="bar grp2">DESTINO (bar ou evento) · preenche no fecho (5)</th></tr>
+    <tr><th colspan="11" class="grp1">COZINHA · preenche ao entregar</th><th colspan="6" class="bar grp2">DESTINO (bar ou evento) · preenche no fecho (7)</th></tr>
     <tr>
       <th style="width:10%">Produto / preparação</th><th style="width:7%">Forma de consumo<small>como vai ser servido</small></th>
       <th style="width:6.5%">Estado<small>assinalar um</small></th><th style="width:8.5%">Método de conservação<small>assinalar e datar</small></th><th style="width:12%">Equivalência<small>assinalar uma</small></th>
@@ -78,18 +78,18 @@ frente = f'''<div class="page">
   <div class="aprow"><table class="ap">{AP_HEAD}{ap_row(0)}{ap_row(1)}{ap_row(2)}</table><table class="ap">{AP_HEAD}{ap_row(3)}{ap_row(4)}{ap_row(5)}</table></div>
 
   <div class="totals">
-    <div class="t" data-k="t_doses">Total de doses previstas <span></span></div>
-    <div class="t" data-k="t_prev">Valor previsto <span></span></div>
+    <div class="t" data-k="t_doses"><i class="n">3</i> Total de doses previstas <span></span></div>
+    <div class="t" data-k="t_prev"><i class="n">4</i> Valor previsto total <span></span></div>
     <div class="t lt" data-k="t_B"><em>B</em> Total de matérias-primas complementares <span></span></div>
-    <div class="t bar" data-k="t_real">Total realizado no bar <span></span></div>
+    <div class="t bar" data-k="t_real">Total realizado no bar <small>(fecho 7)</small> <span></span></div>
   </div>
 
   <div class="sign">
-    <div class="s" data-k="sg3"><h3>3 · Cozinha: autoriza a saída</h3>
+    <div class="s" data-k="sg3"><h3>5 · Cozinha: autoriza a saída</h3>
       <p>Produtos mantidos sob controlo na cozinha, no método de conservação indicado, aptos até à data indicada.</p>{signl("sg3")}</div>
-    <div class="s bar" data-k="sg4"><h3>4 · Destino: confirma a receção</h3>
+    <div class="s bar" data-k="sg4"><h3>6 · Destino: confirma a receção</h3>
       <p>Recebi os produtos, etiquetados com a data de consumo.</p>{signl("sg4")}</div>
-    <div class="s bar" data-k="sg5"><h3>5 · Destino: fecho</h3>
+    <div class="s bar" data-k="sg5"><h3>7 · Destino: fecho</h3>
       <p>Recebidas = vendidas + pessoal + rejeitadas.</p>{signl("sg5")}</div>
   </div>
   <div class="foot"><span>Só se aproveitam excedentes de produção que nunca saíram da cozinha; produtos expostos em buffet ou em serviço de sala não são aproveitados. O bar usa esta mesma guia.</span><span>Continua no verso →</span></div>
@@ -102,7 +102,7 @@ verso = f'''<div class="page">
   {head("Guia de Transferência Interna", "Receitas, pagamentos e contas finais · VERSO", "N.º da guia", "num2")}
   <div class="vcols">
     <div class="vleft">
-      <div class="s alm" data-k="b6"><h3>6 · Almoços pedagógicos <small>e jantares · confirma a Catarina</small></h3>
+      <div class="s alm" data-k="b6"><h3>8 · Almoços pedagógicos <small>e jantares · confirma a Catarina</small></h3>
         <div class="grid2">
           {row("Pessoas inscritas", "al_insc")}{row("Refeições servidas", "al_est")}
           {row("Pessoas que pagaram", "al_pag")}{row("Pessoas que faltam pagar <small>(inscritas − pagaram)</small>", "al_falt")}
@@ -110,7 +110,7 @@ verso = f'''<div class="page">
           {row("Valor por receber € <small>(faltam × preço)</small>", "al_rec", "w")}{row("Coffee break: fatura n.º / valor €", "cb_fat", "w")}
         </div>
         {signl("sg6")}</div>
-      <div class="s bar dn" data-k="b7"><h3>7 · Receita do bar: produção e aproveitamentos <small>produtos desta guia · confirma a Florinda</small></h3>
+      <div class="s bar dn" data-k="b7"><h3>9 · Receita do bar: produção e aproveitamentos <small>produtos desta guia · confirma a Florinda</small></h3>
         <p>Refere-se <b>apenas aos produtos desta guia</b> (produção para o bar e aproveitamento de excedentes), e não às restantes vendas do bar. A Florinda é responsável pela gestão desta receita.</p>
         <div class="grid2">
           {row("<b>E</b> Valor realizado € <small>(total da frente)</small>", "sb_real", "w")}{row("Valor entregue pelo bar €", "sb_ent", "w")}
@@ -119,7 +119,7 @@ verso = f'''<div class="page">
         {signl("sg7")}</div>
     </div>
     <div class="vright">
-      <div class="s ct" data-k="b8"><h3>8 · Contas finais <small>como no Excel, mas à mão · confirma a coordenação</small></h3>
+      <div class="s ct" data-k="b8"><h3>10 · Contas finais <small>como no Excel, mas à mão · confirma a coordenação</small></h3>
         <table class="contas">
           <tr><th style="width:8%">Linha</th><th style="width:38%">Descrição</th><th style="width:36%">Origem do valor</th><th style="width:18%">Valor €</th></tr>
           <tr><td class="L">H</td><td>Requisição prevista</td><td class="src">requisição (custo estimado)</td><td data-k="cH"></td></tr>
@@ -127,12 +127,12 @@ verso = f'''<div class="page">
           <tr class="sub2"><td class="L">A − H</td><td>Desvio orçamental</td><td class="src">positivo: acima do previsto</td><td data-k="cAH"></td></tr>
           <tr><td class="L">B</td><td>Matérias-primas complementares</td><td class="src">frente, total B (+ transferências recebidas de outros eventos)</td><td data-k="cB"></td></tr>
           <tr class="tot"><td class="L">C</td><td><b>Custo total de produção = A + B</b></td><td class="src"></td><td data-k="cC"></td></tr>
-          <tr><td class="L">D</td><td>Receita do serviço</td><td class="src">bloco 6: valor recebido ou fatura</td><td data-k="cD"></td></tr>
-          <tr><td class="L">E</td><td>Receita do bar</td><td class="src">bloco 7: valor realizado</td><td data-k="cE"></td></tr>
+          <tr><td class="L">D</td><td>Receita do serviço</td><td class="src">bloco 8: valor recebido ou fatura</td><td data-k="cD"></td></tr>
+          <tr><td class="L">E</td><td>Receita do bar</td><td class="src">bloco 9: valor realizado</td><td data-k="cE"></td></tr>
           <tr><td class="L">F</td><td>Valor transferido para outro evento</td><td class="src">doses utilizadas × custo por dose</td><td data-k="cF"></td></tr>
           <tr class="tot g"><td class="L">G</td><td><b>Resultado = D + E + F − C</b></td><td class="src">positivo: excedente · negativo: custo formativo</td><td data-k="cG"></td></tr>
           <tr class="sub2"><td class="L">O</td><td>Valor de oferta (informativo, não entra no resultado)</td><td class="src">frente: doses × preço de tabela</td><td data-k="cO"></td></tr>
-          <tr class="sub2"><td class="L">C ÷ R</td><td>Custo por refeição servida</td><td class="src">C ÷ refeições servidas (bloco 6)</td><td data-k="cPP"></td></tr>
+          <tr class="sub2"><td class="L">C ÷ R</td><td>Custo por refeição servida</td><td class="src">C ÷ refeições servidas (bloco 8)</td><td data-k="cPP"></td></tr>
         </table>
         <div class="conc" data-k="concl"><b>Conclusão:</b> {box("cc0", "Resultado positivo")} {box("cc1", "Custo formativo dentro do previsto")} {box("cc2", "Desvio a analisar")}<div class="obs" data-k="cobs">Observações:</div></div>
         <div class="two-sign"><div><span class="lbl">Coordenação de cozinha</span>{signl("sg8")}</div><div><span class="lbl">Catarina: verificado</span>{signl("sg9")}</div></div>
@@ -160,8 +160,9 @@ recepcao = f'''<div class="page">
     <tr class="totr"><td>Totais</td><td></td><td></td><td></td><td data-k="rt_H"><em>H</em></td><td data-k="rt_fat"></td><td data-k="rt_dif" class="calc"></td><td data-k="rt_eco"></td><td colspan="2" data-k="rt_A"><em>A</em> = faturado − economato: </td></tr>
   </table>
   <div class="sign">
-    <div class="s" data-k="sgr1"><h3>Quem recebeu</h3><p>Contei as quantidades e conferi com a requisição e a fatura.</p>{signl("sgr1")}</div>
+    <div class="s" data-k="sgr1"><h3>Receção das matérias-primas <small>Raquel Ratado</small></h3><p>Contei as quantidades e conferi com a requisição e as faturas.</p>{signl("sgr1")}</div>
     <div class="s" data-k="sgr2"><h3>Responsável pelas compras</h3><p>Verificado contra a nota de encomenda.</p>{signl("sgr2")}</div>
+    <div class="s" data-k="sgr3"><h3>Arquivo das faturas <small>Florinda</small></h3><p>Faturas recebidas e arquivadas com este registo.</p>{signl("sgr3")}</div>
   </div>
   <div class="foot"><span>O total A passa para a linha A das Contas finais da guia. Não substitui o registo HACCP de receção.</span><span>Registar na folha "Receção" com o mesmo n.º de encomenda.</span></div>
 </div>'''

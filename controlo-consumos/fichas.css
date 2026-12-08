@@ -170,3 +170,9 @@ td.cons { font-size: 6.4pt; }
 .contas td { height: 33px; }
 .contas tr.sub2 td { height: 27px; }
 .eqg { font-size: 6.2pt; } .eqg span .ck { width: auto; height: auto; margin: 0; }
+
+.t i.n { font-style: normal; background: #1F4E5F; color: #fff; border-radius: 50%; width: 17px; height: 17px; display: inline-flex; align-items: center; justify-content: center; font-size: 8.5pt; margin-right: 5px; flex: none; }
+.t { justify-content: flex-start; gap: 4px; }
+.t span { margin-left: auto; }
+.t small { font-weight: normal; font-size: 6.8pt; }
+.s h3 small { font-weight: normal; font-size: 7.5pt; color: #5b7f8a; margin-left: 4px; }
