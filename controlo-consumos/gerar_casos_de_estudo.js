@@ -10,7 +10,7 @@ const row = (i, vals, cons) => Object.fromEntries([...vals.slice(0, 3), cons || 
 const ap = (i, nome, q, un, custo) => ({ [`a${i}c0`]: nome, [`a${i}c1`]: q, [`a${i}c2`]: un, [`a${i}c4`]: custo });
 const rc = (i, f, vals) => Object.fromEntries([vals[0], f, ...vals.slice(1)].map((v, j) => [`r${i}c${j}`, v]).filter(([, v]) => v !== null && v !== ''));
 
-const COZ_STORY = 'No dia <b>4 de dezembro de 2026</b>, o <b>3.º ACP</b>, com a formadora <b>Rosa Almeida</b>, serviu o <b>almoço pedagógico de cozido à portuguesa</b> a <b>25 pessoas</b>: 3 alunos (8 €), 18 professores ou familiares (12 €) e 4 em takeaway (10 €). Pagaram todos.';
+const COZ_STORY = 'No dia <b>4 de dezembro de 2026</b>, o <b>3.º ACP</b>, com a formadora <b>Rosa Almeida</b>, serviu o <b>almoço pedagógico de cozido à portuguesa</b> a <b>23 pessoas</b> (havia 25 reservas, mas 2 não vieram): 3 alunos (8 €), 14 internos, convidados ou familiares (12 €) e 6 em takeaway (8 € mais 0,20 € por caixa). Pagaram todos.';
 
 const PAGES = [
 { // ---------- COZIDO 1: receção ----------
@@ -53,7 +53,7 @@ const PAGES = [
   page: FRENTE,
   kicker: 'Caso 1 · Cozido à portuguesa · passo 2 de 4',
   title: 'Aproveitamento: os excedentes do cozido dão origem a uma sopa para o bar',
-  story: 'Com as 25 refeições servidas, ficaram excedentes de produção (caldo, legumes, carnes e enchidos) que <b>nunca saíram da cozinha</b>. No mesmo dia, o 3.º ACP confecionou <b>9 kg de sopa de cozido</b>, que foi <b>congelada</b> a 4/12. Para a finalizar foram adquiridos batata, cebola e alho: <b>4,32 €</b>. A 10/12 a sopa foi <b>regenerada</b> e transferida para o bar, que a vendeu a <b>1,40 €</b> (sopa forte) em vez de 1,20 € (preço de tabela).',
+  story: 'Com as 23 refeições servidas, ficaram excedentes de produção (caldo, legumes, carnes e enchidos) que <b>nunca saíram da cozinha</b>. No mesmo dia, o 3.º ACP confecionou <b>9 kg de sopa de cozido</b>, que foi <b>congelada</b> a 4/12. Para a finalizar foram adquiridos batata, cebola e alho: <b>4,32 €</b>. A 10/12 a sopa foi <b>regenerada</b> e transferida para o bar, que a vendeu a <b>1,40 €</b> (sopa forte) em vez de 1,20 € (preço de tabela).',
   who: 'Rosa Almeida (formadora): cabeçalho, partes 1 a 4, assinatura 5 · Cecília (bar): assinatura 6 e, no fecho, colunas laranja e assinatura 7',
   fill: {
     num: 'G-031', data: '10/12/2026', hora: '11:00', atv: 'Almoço Pedagógico · Cozido à Portuguesa', turma: '3.º ACP', prof: 'Rosa Almeida',
@@ -87,26 +87,26 @@ const PAGES = [
   who: 'Rosário recebe o dinheiro e Rosa Bule (serviço de restaurante) confirma os valores: bloco 8 · Florinda: bloco 9 · coordenação de cozinha e Catarina: bloco 10',
   fill: {
     num2: 'G-031',
-    al_a_i: '3', al_a_p: '3', al_a_f: '0', al_a_v: '24,00', al_a_c: '21,00', al_p_i: '18', al_p_p: '18', al_p_f: '0', al_p_v: '216,00', al_p_c: '54,00', al_e_i: '0', al_e_p: '0', al_e_f: '0', al_e_v: '0,00', al_e_c: '0,00', al_k_i: '4', al_k_p: '4', al_k_f: '0', al_k_v: '40,00', al_k_c: '0,00',
-    al_t_i: '25', al_t_p: '25', al_t_f: '0', al_t_v: '280,00', al_t_c: '75,00', al_est: '25', al_rec: '0,00', cb_fat: '–',
+    al_a_i: '3', al_a_p: '3', al_a_f: '0', al_a_v: '24,00', al_a_c: '21,00', al_p_i: '14', al_p_p: '14', al_p_f: '0', al_p_v: '168,00', al_p_c: '42,00', al_e_i: '0', al_e_p: '0', al_e_f: '0', al_e_v: '0,00', al_e_c: '0,00', al_k_i: '6', al_k_p: '6', al_k_f: '0', al_k_v: '48,00', al_k_c: '0,00', al_ext: '5,60',
+    al_t_i: '23', al_t_p: '23', al_t_f: '0', al_t_v: '245,60', al_t_c: '63,00', al_est: '23', al_rec: '0,00', cb_fat: '–',
     sb_real: '33,60', sb_ent: '33,60', sb_dif: '0,00', sb_mot: '–',
-    cH: '147,87', cA: '148,69', cAH: '+0,82', cB: '4,32', cC: '153,01', cD: '280,00', cE: '33,60', cF: '0,00', cG: '160,59', cP: '75,00', cGP: '235,59', cM: '39%', cO: '–', cPP: '6,12',
+    cH: '147,87', cA: '148,69', cAH: '+0,82', cB: '4,32', cC: '153,01', cD: '245,60', cE: '33,60', cF: '0,00', cG: '126,19', cP: '63,00', cGP: '189,19', cM: '45%', cO: '–', cPP: '6,65',
     cobs: 'excedentes aproveitados e vendidos; pagamentos todos recebidos',
     ...sg('sg6', 'Rosário', 'Rosário', '04/12'), ...sg('sg6c', 'Rosa Bule', 'RBule', '05/12'), ...sg('sg7', 'Florinda', 'Florinda', '11/12'),
     ...sg('sg8', 'R. Almeida', 'RAlmeida', '14/12'), ...sg('sg9', 'Catarina', 'Catarina', '14/12'),
   },
   ticks: ['cc1'],
   legend: [
-    ['b6', '8 · Almoços pedagógicos', '<b>Cor diferente</b>. A <b>Rosário</b> recebe o dinheiro e a <b>Rosa Bule</b>, responsável pelo serviço de restaurante, confirma os valores. Quatro preços: alunos 8 €, professores e familiares 12 €, externos 15 €, takeaway 10 €. Recebido: 3 × 8 + 18 × 12 + 4 × 10 = <b>D = 280,00 €</b>. Pagaram todos: nada por receber. <b>Margem oferecida pela escola</b> (15 € − preço pago): 3 × 7 + 18 × 3 = <b>P = 75,00 €</b>. O takeaway não tem margem: não inclui bebidas.'],
+    ['b6', '8 · Almoços pedagógicos', '<b>Cor diferente</b>. A <b>Rosário</b> recebe o dinheiro e a <b>Rosa Bule</b>, responsável pelo serviço de restaurante, confirma os valores. Quatro preços: alunos 8 €, internos e familiares 12 €, externos 15 €, takeaway 8 €. Recebido: 3 × 8 + 14 × 12 + 6 × 8 + 5,60 € de caixas e extras = <b>D = 245,60 €</b>. Pagaram todos: nada por receber. Quem reservou e não veio não conta. <b>Margem oferecida pela escola</b> (15 € − preço pago): 3 × 7 + 14 × 3 = <b>P = 63,00 €</b>. O takeaway não tem margem: não inclui bebidas.'],
     ['b7', '9 · Receita do bar', '<b>Só a receita dos produtos desta guia</b>, não as restantes vendas do bar. A Florinda confirma a entrada dos 33,60 €: diferença 0.'],
     ['cA', 'A, H e A − H', 'Da receção (três faturas): 148,69 € para 147,87 € previstos, desvio de <b>+0,82 €</b>.'],
     ['cC', 'C = A + B', '148,69 + 4,32 = <b>153,01 €</b>: custo total de produção do almoço e da sopa.'],
-    ['cE', 'D, E e F', 'Receitas: serviço 280,00 €, bar 33,60 €, nada transferido para outro evento.'],
-    ['cG', 'G · Resultado de caixa', 'O dinheiro que entrou de facto: 280,00 + 33,60 + 0 − 153,01 = <b>160,59 €</b>. Sem a guia, os 33,60 € da sopa e os 4,32 € da compra não apareciam em lado nenhum.'],
-    ['cGP', 'G + P · ao preço de referência', 'Se tudo fosse cobrado ao preço de referência: 160,59 + 75,00 = <b>235,59 €</b>. A diferença para o resultado de caixa é a margem que a escola oferece.'],
-    ['cPP', 'Custo por refeição servida', '153,01 ÷ 25 refeições = <b>6,12 €</b>.'],
-    ['cM', 'FC · Food cost', '153,01 ÷ (280,00 + 33,60 + 75,00) = <b>39%</b>, um pouco acima dos 35% de referência da restauração.'],
-    ['b8', 'Avaliação e verificação', 'Com food cost de 39%, entre 35% e 100%, assinala-se <b>Positivo fraco</b>. O Excel faz esta avaliação sozinho. A coordenação de cozinha assina e a Catarina confirma.'],
+    ['cE', 'D, E e F', 'Receitas: serviço 245,60 €, bar 33,60 €, nada transferido para outro evento.'],
+    ['cG', 'G · Resultado de caixa', 'O dinheiro que entrou de facto: 245,60 + 33,60 + 0 − 153,01 = <b>126,19 €</b>. Sem a guia, os 33,60 € da sopa e os 4,32 € da compra não apareciam em lado nenhum.'],
+    ['cGP', 'G + P · ao preço de referência', 'Se tudo fosse cobrado ao preço de referência: 126,19 + 63,00 = <b>189,19 €</b>. A diferença para o resultado de caixa é a margem que a escola oferece.'],
+    ['cPP', 'Custo por refeição servida', '153,01 ÷ 23 refeições = <b>6,65 €</b>. A requisição foi feita para 25 pessoas.'],
+    ['cM', 'FC · Food cost', '153,01 ÷ (245,60 + 33,60 + 63,00) = <b>45%</b>, acima dos 35% de referência da restauração.'],
+    ['b8', 'Avaliação e verificação', 'Com food cost de 45%, entre 35% e 100%, assinala-se <b>Positivo fraco</b>. O Excel faz esta avaliação sozinho. A coordenação de cozinha assina e a Catarina confirma.'],
   ],
 },
 { // ---------- COZIDO 4: cenários ----------
@@ -137,7 +137,7 @@ const PAGES = [
     ['p0c12', 'Fecho', 'Quem recebe confirma as 30 taças. Não há preço praticado nem valor realizado.'],
     ['ap', 'Parte 2', 'As matérias-primas complementares contam como custo (B = 4,32 €), seja venda ou oferta.'],
     ['sg4', 'Quem recebe assina', 'Aqui é a organização do festival.'],
-    ['t_real', 'Nas contas finais', 'E = 0, por isso G = 280,00 − 153,01 = <b>126,99 €</b> (menos 33,60 € do que vendendo). A linha <b>O = 36,00 €</b> mostra o valor de oferta, sem entrar no resultado.'],
+    ['t_real', 'Nas contas finais', 'E = 0, por isso G = 245,60 − 153,01 = <b>92,59 €</b> (menos 33,60 € do que vendendo). A linha <b>O = 36,00 €</b> mostra o valor de oferta, sem entrar no resultado.'],
   ],
 },
 { // ---------- AULA PARA O BAR ----------
