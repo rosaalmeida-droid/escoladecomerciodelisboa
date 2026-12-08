@@ -174,7 +174,7 @@ recepcao = f'''<div class="page">
     <tr class="totr"><td>Totais</td><td></td><td></td><td></td><td data-k="rt_H"><em>H</em></td><td data-k="rt_fat"></td><td data-k="rt_dif" class="calc"></td><td data-k="rt_eco"></td><td colspan="2" data-k="rt_A"><em>A</em> = faturado − economato: </td></tr>
   </table>
   <div class="sign">
-    <div class="s" data-k="sgr1"><h3>Receção das matérias-primas <small>Raquel Ratados</small></h3><p>Contei as quantidades e conferi com a requisição e as faturas.</p>{signl("sgr1")}</div>
+    <div class="s" data-k="sgr1"><h3>Receção das matérias-primas <small>Raquel Ratado</small></h3><p>Contei as quantidades e conferi com a requisição e as faturas.</p>{signl("sgr1")}</div>
     <div class="s" data-k="sgr2"><h3>Responsável pelas compras</h3><p>Verificado contra a nota de encomenda.</p>{signl("sgr2")}</div>
     <div class="s" data-k="sgr3"><h3>Arquivo das faturas <small>Florinda</small></h3><p>Faturas recebidas e arquivadas com este registo.</p>{signl("sgr3")}</div>
   </div>

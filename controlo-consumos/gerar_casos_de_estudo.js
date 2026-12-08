@@ -18,7 +18,7 @@ const PAGES = [
   kicker: 'Caso 1 · Cozido à portuguesa · passo 1 de 4',
   title: 'Receção da mercadoria: conferir as faturas com a requisição',
   story: COZ_STORY + ' A requisição R-118 é a ficha técnica do buffet de cozido: <b>25 pessoas, 36 matérias-primas, 147,87 €</b>. As carnes, o grão e o feijão chegaram na quarta-feira, 2/12, para salgar e demolhar; o resto na quinta. Vieram <b>três faturas</b> (talho, frutaria e mercearia). Na mercearia há produtos que só se vendem em pacote ou garrafa.',
-  who: 'Raquel Ratados (receção das matérias-primas) preenche e assina · compras verificam · Florinda arquiva as faturas',
+  who: 'Raquel Ratado (receção das matérias-primas) preenche e assina · compras verificam · Florinda arquiva as faturas',
   fill: {
     enc: 'E-105', r_data: '02/12/2026', f1f: 'Talho', f1n: 'A/1203', f2f: 'Frutaria', f2n: '456', f3f: 'Mercearia', f3n: 'FT 789', r_atv: 'Almoço Pedagógico · Cozido à Portuguesa', r_req: 'R-118', r_guia: 'G-031',
     ...rc(0, 'F1', ['Aba da costela de vaca', '2 kg', '2 kg', '17,00', '17,80', '+0,80', '', 'preço: 8,90 €/kg']),
@@ -35,7 +35,7 @@ const PAGES = [
     ...rc(11, 'F3', ['Açúcar branco', '0,6 kg', '1 kg', '0,53', '0,89', '+0,36', '0,4 kg · 0,36', 'pacote de 1 kg']),
     ...rc(12, 'F3', ['Farinha T55', '0,12 kg', '1 kg', '0,12', '0,99', '+0,87', '0,88 kg · 0,87', 'pacote de 1 kg']),
     rt_H: '147,87', rt_fat: '158,01', rt_dif: '+10,14', rt_eco: '9,32', rt_A: '148,69',
-    ...sg('sgr1', 'Raquel Ratados', 'RRatados', '02/12'), ...sg('sgr2', 'Compras', 'Compras', '02/12'), ...sg('sgr3', 'Florinda', 'Florinda', '03/12'),
+    ...sg('sgr1', 'Raquel Ratado', 'RRatado', '02/12'), ...sg('sgr2', 'Compras', 'Compras', '02/12'), ...sg('sgr3', 'Florinda', 'Florinda', '03/12'),
   },
   ticks: ['r_anexa', ...[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(i => `r${i}ok`)],
   legend: [
@@ -46,7 +46,7 @@ const PAGES = [
     ['r8c7', 'O que fica no economato', 'Pediram-se 0,3 L de azeite, mas vem em garrafa de 1 L. Os <b>0,7 L</b> remanescentes (4,38 €) ficam no economato e <b>não são imputados ao almoço</b>. O mesmo com o grão, o feijão, o arroz, o leite, os ovos, o açúcar e a farinha.'],
     ['rt_H', 'H · o que se previa', 'Total da requisição: <b>147,87 €</b>.'],
     ['rt_A', 'A · o que custou de facto', 'Total das três faturas 158,01 € − 9,32 € que ficam no economato = <b>148,69 €</b>. Passa para a linha A das contas, no verso da guia.'],
-    ['sgr1', 'Assinaturas', 'A <b>Raquel Ratados</b> recebe e confere as matérias-primas; as compras verificam; a <b>Florinda</b> arquiva as faturas.'],
+    ['sgr1', 'Assinaturas', 'A <b>Raquel Ratado</b> recebe e confere as matérias-primas; as compras verificam; a <b>Florinda</b> arquiva as faturas.'],
   ],
 },
 { // ---------- COZIDO 2: frente ----------
