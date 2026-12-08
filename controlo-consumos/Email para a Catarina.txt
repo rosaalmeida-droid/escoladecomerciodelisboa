@@ -25,7 +25,7 @@ Cada parte tem um responsável, e isso fica escrito na própria guia:
 
 Para testar, fiz o exemplo do cozido à portuguesa que fiz com o 3.º ACP a 4 de dezembro, para 20 pessoas: 10 externos, 8 professores ou familiares e 2 alunos. A requisição previa 73,07 € e as faturas deram 73,90 €, e a diferença fica explicada. Pagaram todos e recebemos 262,00 €. Com os excedentes fez-se uma sopa, que foi congelada e depois vendida no bar por 33,60 €. Somando a comparticipação da escola (38,00 €) e tirando todos os custos (78,22 €), o resultado foi 255,38 €, com um food cost de 23%: positivo forte. Hoje nada disto aparece em lado nenhum.
 
-O balanço que pediste à Raquel, gastos reais pelas faturas contra a entrada de dinheiro dos almoços, é exatamente o que o Excel faz para cada almoço. Se começarmos já, em janeiro temos os números para comparar.
+O balanço que pediste à Raquel, gastos reais pelas faturas contra a entrada de dinheiro dos almoços, pode e deve avançar na mesma. A minha sugestão é que, a partir de janeiro, comecemos também a fazer este levantamento em todos os almoços, e que os ajustes se façam à medida que o formos usando. Acho que nos vai dar uma forma de trabalhar, uma triagem e uma perceção muito melhor do que se faz em termos de custos. E o Excel faz, para cada almoço, exatamente a comparação que pediste.
 
 Este procedimento pode também ficar ligado diretamente à requisição do professor, o que o torna muito mais rápido, e às reservas e pagamentos dos almoços. Se assim entenderem, podemos avançar com isso. Para já, conseguimos trabalhar com o que preparei e ficar com tudo ligado no mesmo processo.
 
