@@ -90,7 +90,7 @@ const PAGES = [
     al_a_i: '3', al_a_p: '3', al_a_f: '0', al_a_v: '24,00', al_a_c: '21,00', al_p_i: '14', al_p_p: '8', al_p_f: '6', al_p_v: '96,00', al_p_c: '42,00', al_e_i: '0', al_e_p: '0', al_e_f: '0', al_e_v: '0,00', al_e_c: '0,00', al_k_i: '6', al_k_p: '5', al_k_f: '1', al_k_v: '40,00', al_k_c: '18,00', al_ext: '5,60', al_D: '245,60',
     al_t_i: '23', al_t_p: '16', al_t_f: '7', al_t_v: '165,20', al_t_c: '81,00', al_est: '23', al_rec: '80,40', cb_fat: '–',
     sb_real: '33,60', sb_ent: '33,60', sb_dif: '0,00', sb_mot: '–',
-    cH: '147,87', cA: '148,69', cAH: '+0,82', cB: '4,32', cC: '153,01', cD: '245,60', cR: '80,40', cE: '33,60', cF: '0,00', cG: '126,19', cME: '45,2%', cP: '81,00', cGP: '207,19', cMR: '57,5%', cM: '42,5%', cO: '–', cPP: '6,65',
+    cH: '147,87', cA: '148,69', cAH: '+0,82', cB: '4,32', cC: '153,01', cD: '245,60', cR: '80,40', cE: '33,60', cF: '0,00', cG: '126,19', cG2: '126,19', cME: '45,2%', cP: '81,00', cGP: '207,19', cMR: '57,5%', cM: '42,5%', cO: '–', cPP: '6,65',
     cobs: 'excedentes aproveitados e vendidos; pagamentos todos recebidos',
     ...sg('sg6', 'Rosário', 'Rosário', '04/12'), ...sg('sg6c', 'Rosa Bule', 'RBule', '05/12'), ...sg('sg7', 'Florinda', 'Florinda', '11/12'),
     ...sg('sg8', 'R. Almeida', 'RAlmeida', '14/12'), ...sg('sg9', 'Catarina', 'Catarina', '14/12'),

@@ -228,3 +228,9 @@ table.alt td.pr, table.alt td.cp { white-space: nowrap; font-size: 8pt; } table.
 .vleft .s .two-sign { padding-top: 4px; }
 .vleft .s.bar > p { margin: 2px 0; line-height: 1.25; }
 .vleft .s .refp { margin-top: 2px; }
+/* Resultado real repetido junto da avaliação: é o valor mais importante */
+.realbox { display: flex; align-items: center; gap: 8px; margin-top: 5px; border: 2px solid #2e7d32; border-radius: 6px; background: #d9ecd9; padding: 3px 8px; }
+.realbox .rl { flex: 1; font-size: 7.8pt; color: #1d2a30; }
+.realbox .rl b { background: #2e7d32; color: #fff; border-radius: 3px; padding: 0 4px; }
+.realbox .rv { font-size: 11pt; font-weight: bold; color: #2e7d32; min-width: 90px; text-align: right; border-bottom: 1px solid #2e7d32; }
+.realbox .rv > span { display: inline-block; min-width: 60px; }

@@ -146,6 +146,7 @@ verso = f'''<div class="page">
           <tr class="ref tot"><td class="L">MR</td><td><b>Margem de excedente = (G + P) ÷ (D + E + F + P)</b></td><td class="src">% que sobraria a 15 € por refeição</td><td data-k="cMR"></td></tr>
           <tr class="ref"><td class="L">FC</td><td>Food cost = C ÷ (D + E + F + P)</td><td class="src">custo das matérias-primas ÷ receitas</td><td data-k="cM"></td></tr>
         </table>
+        <div class="realbox"><span class="rl">Resultado real <b>G</b> · o que fica para a escola, com os pagamentos todos efetuados</span><span class="rv" data-k="cG2"><span></span> €</span></div>
         <div class="conc" data-k="concl"><b>Avaliação ao preço de referência (pelo food cost):</b> {box("cc0", "Positivo forte")} {box("cc1", "Positivo")} {box("cc2", "Positivo fraco")} {box("cc3", "Negativo próximo do custo")} {box("cc4", "Muito negativo")}
           <div class="rule">Pelo food cost (FC): <b>positivo forte</b> até 35% (o normal na restauração) · <b>positivo</b> de 35% a 50% · <b>positivo fraco</b> de 50% a 100% · <b>negativo próximo do custo</b> de 100% a 140% · <b>muito negativo</b> acima de 140%.</div>
           <div class="obs" data-k="cobs">Observações:</div></div>

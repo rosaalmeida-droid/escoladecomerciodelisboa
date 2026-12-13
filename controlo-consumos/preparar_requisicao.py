@@ -398,6 +398,10 @@ for i, (lt, desc, f, n, kind) in enumerate(contas):
     put(cf, f"K{rr}", desc, size=9, bold=kind in ("tot", "g", "ref_t"), fill=fill, border=True)
     put(cf, f"L{rr}", f, num=n, size=9, bold=True, fill=fill, border=True)
     C[lt] = f"L{rr}"
+put(cf, "J25", "G", bold=True, color=WHITE, fill=GREEN, align="center", size=11, border=True)
+put(cf, "K25", "Resultado real · o que fica para a escola, com os pagamentos todos efetuados", bold=True, fill=GREEN2, size=9, border=True, wrap=True)
+put(cf, "L25", f"={C['G']}", bold=True, num=EUR, fill=GREEN2, size=12, color=GREEN, border=True)
+cf.row_dimensions[25].height = 26
 put(cf, "K26", f'=IF({C["FC"]}="","","Avaliação: "&IF({C["FC"]}<=0.35,"Positivo forte",IF({C["FC"]}<=0.5,"Positivo",IF({C["FC"]}<=1,"Positivo fraco",IF({C["FC"]}<=1.4,"Negativo próximo do custo","Muito negativo")))))',
     bold=True, size=11, border=True)
 cf.merge_cells("K26:L26")
