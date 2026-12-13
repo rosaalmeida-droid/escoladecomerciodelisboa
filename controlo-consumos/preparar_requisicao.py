@@ -18,6 +18,7 @@ from openpyxl.utils import get_column_letter as L
 from openpyxl.formatting.rule import CellIsRule, FormulaRule
 
 SRC, OUT = sys.argv[1], sys.argv[2]
+VAZIO = "--vazio" in sys.argv  # modelo: sem os valores do exemplo
 wb = openpyxl.load_workbook(SRC)
 ft = wb.worksheets[0]
 F = "'" + ft.title.replace("'", "''") + "'!"
@@ -90,7 +91,7 @@ def right_of(label):
 
 hdr, tot = find("Ingredientes"), find("Total Custo")
 first, last = hdr.row + 2, tot.row - 1
-rows = [r for r in range(first, last + 1) if ft.cell(row=r, column=3).value]
+rows = list(range(first, last + 1))  # todas as linhas da ficha: as vazias ficam em branco
 X = {"receita": right_of("NOME DA RECEITA"), "pax": right_of("Encomendas"), "turma": right_of("Turma"),
      "data": right_of("Data aula"), "prof": right_of("Formador"), "H": F + ft.cell(row=tot.row, column=18).coordinate}
 a = find("Atividade:")
@@ -122,7 +123,8 @@ pr.column_dimensions["B"].width = 32
 pr.column_dimensions["C"].width = 16
 pr.column_dimensions["D"].width = 50
 put(pr, "A1", "Preencher só as células amarelas", bold=True, color=TEAL, size=14)
-put(pr, "A2", "O resto vem da ficha técnica. As folhas «(imprimir)» preenchem-se sozinhas. Os valores amarelos são do exemplo do cozido: substituir pelos reais.",
+put(pr, "A2", ("Preenche-se por ordem, à medida que as coisas acontecem: 1 requisição → 2 compras → 3 receção → 4 almoço → 5 bar. "
+               "As folhas «(imprimir)» e as contas finais preenchem-se sozinhas." + ("" if VAZIO else " Os valores amarelos são do exemplo do cozido.")),
     color=GREY, italic=True, size=9, wrap=True)
 pr.merge_cells("A2:D2")
 pr.row_dimensions[2].height = 26
@@ -148,7 +150,7 @@ def linha(key, rotulo, valor, num=None, calc=False, nota="", col=2):
     r += 1
 
 
-titulo("Da ficha técnica (não mexer)")
+titulo("1 · Requisição · vem da ficha técnica (não mexer)")
 linha("atv", "Atividade", f'={X["receita"]}&" "&TEXT({X["data"]},"dd/mm")', calc=True)
 linha("tipo", "Tipo", f'=IF({X["tipo"]}="","",UPPER(LEFT({X["tipo"]},1))&LOWER(MID({X["tipo"]},2,100)))', calc=True)
 linha("data", "Data da aula / serviço", f'={X["data"]}', DATE, calc=True)
@@ -157,13 +159,13 @@ linha("prof", "Formador(a)", f'=PROPER({X["prof"]})', calc=True)
 linha("pax", "Pessoas previstas na requisição", f'={X["pax"]}', INT, calc=True)
 linha("H", "H · Requisição prevista (€)", f'={X["H"]}', EUR, calc=True)
 r += 1
-titulo("Números")
+titulo("2 · Compras · números da requisição e da encomenda")
 linha("nreq", "N.º da requisição", "R-118")
 linha("nenc", "N.º da encomenda", "E-105")
 linha("nguia", "N.º da guia de transferência", "G-031")
 linha("drec", "Data de receção das mercadorias", datetime.date(2026, 12, 2), DATE)
 r += 1
-titulo("Faturas (Raquel Ratado)")
+titulo("3 · Receção das mercadorias · Raquel Ratado")
 put(pr, f"A{r}", "Fornecedor", bold=True, fill=TEAL2, border=True)
 put(pr, f"B{r}", "N.º da fatura", bold=True, fill=TEAL2, border=True)
 put(pr, f"C{r}", "Total € sem IVA", bold=True, fill=TEAL2, border=True)
@@ -179,7 +181,7 @@ for k, (forn, nf, v) in zip(("1", "2", "3"), (("Talho", "FT A/1203", 112.75), ("
 linha("eco", "Fica no economato (€): o que veio a mais", 9.32, EUR, col=3, nota="Ex.: pacote de 1 kg quando a requisição pedia 0,5 kg.")
 linha("A", "A · Custo real = faturas − economato (€)", f'={P["vf1"]}+{P["vf2"]}+{P["vf3"]}-{P["eco"]}', EUR, calc=True, col=3)
 r += 1
-titulo("Almoço (Rosário recebe · Rosa Bule confirma)", GREEN)
+titulo("4 · Almoço · Rosário recebe o dinheiro, Rosa Bule confirma", GREEN)
 put(pr, f"A{r}", "Tipo de pessoa", bold=True, fill=GREEN2, border=True)
 put(pr, f"B{r}", "Inscritos", bold=True, fill=GREEN2, border=True)
 put(pr, f"C{r}", "Já pagaram", bold=True, fill=GREEN2, border=True)
@@ -200,7 +202,7 @@ P["ext"], P["ext_r"] = f"Preencher!$B${r}", f"Preencher!$C${r}"
 r += 1
 linha("cb", "Coffee break: valor da fatura (€), se houver", None, EUR)
 r += 1
-titulo("Aproveitamento e bar (Florinda confirma)", ORANGE)
+titulo("5 · Aproveitamento e bar · cozinha e Florinda", ORANGE)
 linha("B", "B · Matérias-primas complementares (€)", 4.32, EUR, nota="Compradas ou tiradas do economato/arca para aproveitar os excedentes.")
 linha("E", "E · Receita do bar (€)", 33.60, EUR, nota="Só os produtos desta guia.")
 linha("Eent", "Valor entregue pelo bar (€)", 33.60, EUR)
@@ -235,7 +237,7 @@ rc.row_dimensions[HR].height = 28
 R0 = HR + 1
 for i, fr in enumerate(rows):
     rr = R0 + i
-    vals = [nome_limpo(f"{F}C{fr}"), fatura(str(ft.cell(row=fr, column=3).value)), f"={F}K{fr}", f"={F}J{fr}", f"={F}R{fr}"] + [None] * 6
+    vals = [nome_limpo(f"{F}C{fr}"), (fatura(str(ft.cell(row=fr, column=3).value)) if ft.cell(row=fr, column=3).value else None), f"={F}K{fr}", f"={F}J{fr}", f"={F}R{fr}"] + [None] * 6
     for j, v in enumerate(vals, start=1):
         fmt(rc.cell(row=rr, column=j, value=v), num={3: QTY, 5: EUR}.get(j), align="center" if j in (2, 4, 11) else None, size=8, border=True)
     rc.cell(row=rr, column=11).value = "☐"
@@ -411,6 +413,13 @@ put(cf, "J27", "Pelo food cost: positivo forte até 35% · positivo 35–50% · 
     color=GREY, size=7, italic=True)
 put(cf, "J29", "Coordenação de cozinha: ______________        Catarina, verificado: ______________", color=GREY, size=8)
 imprimir(cf)
+
+titulo("6 · Contas finais · automático (folha «Contas finais (imprimir)»)", "8FA5AB")
+if VAZIO:
+    for row in pr.iter_rows():
+        for c in row:
+            if c.fill and c.fill.fgColor and c.fill.fgColor.rgb in ("00" + INPUT, "FF" + INPUT, INPUT) and c.column > 1:
+                c.value = None
 
 ordem = [ft.title, "Preencher", "Receção (imprimir)", "Guia frente (imprimir)", "Contas finais (imprimir)"]
 wb._sheets = [wb[n] for n in ordem] + [x for x in wb.worksheets if x.title not in ordem]
