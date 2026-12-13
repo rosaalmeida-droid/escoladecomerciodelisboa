@@ -128,7 +128,7 @@ verso = f'''<div class="page">
         <table class="contas">
           <tr><th style="width:8%">Linha</th><th style="width:38%">Descrição</th><th style="width:36%">Origem do valor</th><th style="width:18%">Valor €</th></tr>
           <tr><td class="L">H</td><td>Requisição prevista</td><td class="src">requisição (custo estimado)</td><td data-k="cH"></td></tr>
-          <tr><td class="L">A</td><td>Custo real das matérias-primas requisitadas</td><td class="src">Registo de Receção, total A (todas as faturas)</td><td data-k="cA"></td></tr>
+          <tr><td class="L">A</td><td>Custo real das matérias-primas requisitadas</td><td class="src">Registo de Receção, total A (sem registo: A = H)</td><td data-k="cA"></td></tr>
           <tr class="sub2"><td class="L">A − H</td><td>Desvio orçamental</td><td class="src">positivo: acima do previsto</td><td data-k="cAH"></td></tr>
           <tr><td class="L">B</td><td>Matérias-primas complementares</td><td class="src">frente, total B (+ transferências recebidas de outros eventos)</td><td data-k="cB"></td></tr>
           <tr class="tot"><td class="L">C</td><td><b>Custo total de produção = A + B</b></td><td class="src"></td><td data-k="cC"></td></tr>
@@ -179,7 +179,7 @@ recepcao = f'''<div class="page">
     <div class="s" data-k="sgr2"><h3>Responsável pelas compras</h3><p>Verificado contra a nota de encomenda.</p>{signl("sgr2")}</div>
     <div class="s" data-k="sgr3"><h3>Arquivo das faturas <small>Florinda</small></h3><p>Faturas recebidas e arquivadas com este registo.</p>{signl("sgr3")}</div>
   </div>
-  <div class="foot"><span>O total A passa para a linha A das Contas finais da guia. Não substitui o registo HACCP de receção.</span><span>Registar na folha "Receção" com o mesmo n.º de encomenda.</span></div>
+  <div class="foot"><span>O total A passa para a linha A das Contas finais da guia. Se este registo não for preenchido, considera-se que chegou tudo exatamente como na requisição (A = H). Não substitui o registo HACCP de receção.</span><span>Registar na folha "Receção" com o mesmo n.º de encomenda.</span></div>
 </div>'''
 
 def simple_table(cols, n, cls=""):

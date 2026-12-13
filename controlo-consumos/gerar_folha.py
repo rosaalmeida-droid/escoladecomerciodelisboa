@@ -295,7 +295,7 @@ rq = sheet("Requisições", [
     ("Estado da receção", 17, "calc", None, '=IF(E{r}="","",IF(L{r}="","Por encomendar",IF(M{r}=0,"Não recebido",IF(M{r}<N{r},"Recebido parcial",IF(M{r}>N{r},"Recebido com excesso","Recebido")))))', None),
     ("Qtd atribuída", 10, "calc", QTY, '=IF(OR(M{r}="",N{r}="",N{r}=0),"",G{r}*MIN(1,M{r}/N{r}))', "Se a entrega foi parcial, o recebido é repartido pelas requisições na proporção do pedido."),
     ("Custo unitário real (€)", 12, "calc", EUR4, '=IF(OR(M{r}="",M{r}=0),"",SUMIFS(Receção!$J:$J,Receção!$D:$D,L{r},Receção!$E:$E,E{r})/M{r})', "Valor faturado ÷ quantidade recebida."),
-    ("Custo real (€)", 12, "calc", EUR, '=IF(OR(P{r}="",Q{r}=""),"",P{r}*Q{r})', None),
+    ("Custo real (€)", 12, "calc", EUR, '=IF(OR(P{r}="",Q{r}=""),K{r},P{r}*Q{r})', "Sem registo de receção, considera-se que chegou exatamente o que foi requisitado: custo real = custo estimado."),
     ("Diferença real - estimado (€)", 12, "calc", EUR, '=IF(OR(R{r}="",K{r}=""),"",R{r}-K{r})', None),
 ])
 dv_list(rq, "Atividades!$A$2:$A$501", "C"); dv_list(rq, LP, "E")

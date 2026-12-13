@@ -179,7 +179,9 @@ for k, (forn, nf, v) in zip(("1", "2", "3"), (("Talho", "FT A/1203", 112.75), ("
         put(pr, f"D{r}", f"F{k}: carnes e enchidos · F2: frutas e legumes · F3: mercearia", color=GREY, size=8)
     r += 1
 linha("eco", "Fica no economato (€): o que veio a mais", 9.32, EUR, col=3, nota="Ex.: pacote de 1 kg quando a requisição pedia 0,5 kg.")
-linha("A", "A · Custo real = faturas − economato (€)", f'={P["vf1"]}+{P["vf2"]}+{P["vf3"]}-{P["eco"]}', EUR, calc=True, col=3)
+linha("A", "A · Custo real = faturas − economato (€)",
+      f'=IF(COUNT({P["vf1"]},{P["vf2"]},{P["vf3"]})>0,N({P["vf1"]})+N({P["vf2"]})+N({P["vf3"]})-N({P["eco"]}),\'Receção (imprimir)\'!$K${9 + len(rows)})',
+      EUR, calc=True, col=3, nota="Sem faturas aqui, usa o Registo de Receção; se também não for preenchido, considera-se que chegou tudo como na requisição (A = H).")
 r += 1
 titulo("4 · Almoço · Rosário recebe o dinheiro, Rosa Bule confirma", GREEN)
 put(pr, f"A{r}", "Tipo de pessoa", bold=True, fill=GREEN2, border=True)
@@ -214,7 +216,7 @@ pr.freeze_panes = "A4"
 rc = wb.create_sheet("Receção (imprimir)")
 rc.sheet_properties.tabColor = TEAL
 COLS = [("Produto", 36), ("Fatura", 7), ("Qtd\nrequisitada", 10), ("Unid.", 6), ("Valor previsto €\nrequisição", 12), ("Qtd\nrecebida", 10),
-        ("Valor faturado €\nsem IVA", 12), ("Diferença €\nfaturado − previsto", 13), ("Fica no\neconomato", 11), ("Observações", 22), ("Bate\ncerto ✓", 8)]
+        ("Valor faturado €\nsem IVA", 12), ("Diferença €\nfaturado − previsto", 13), ("Fica no\neconomato €", 11), ("Observações", 22), ("Bate\ncerto ✓", 8)]
 for j, (_, w) in enumerate(COLS, start=1):
     rc.column_dimensions[L(j)].width = w
 cabecalho(rc, "Registo de Receção de Mercadorias", "Confere a fatura com a requisição · vai agrafado à guia da mesma atividade", len(COLS))
@@ -247,17 +249,17 @@ for j in range(1, 12):
 rc[f"A{RT}"] = "Totais"
 rc[f"D{RT}"] = "H"
 rc[f"E{RT}"] = f"=SUM(E{R0}:E{RT - 1})"
-rc[f"G{RT}"] = f'=IF({P["vf1"]}+{P["vf2"]}+{P["vf3"]}=0,"",{P["vf1"]}+{P["vf2"]}+{P["vf3"]})'
-rc[f"H{RT}"] = f'=IF(G{RT}="","",G{RT}-E{RT})'
-rc[f"I{RT}"] = f'=IF({P["eco"]}="","",{P["eco"]})'
+rc[f"G{RT}"] = f'=IF(COUNT({P["vf1"]},{P["vf2"]},{P["vf3"]})>0,N({P["vf1"]})+N({P["vf2"]})+N({P["vf3"]}),SUM(G{R0}:G{RT - 1})+SUMIFS(E{R0}:E{RT - 1},G{R0}:G{RT - 1},""))'
+rc[f"H{RT}"] = f'=G{RT}-E{RT}'
+rc[f"I{RT}"] = f'=IF({P["eco"]}="",SUM(I{R0}:I{RT - 1}),{P["eco"]})'
 rc[f"J{RT}"] = "A = faturado − economato"
-rc[f"K{RT}"] = f'=IF(G{RT}="","",G{RT}-N(I{RT}))'
+rc[f"K{RT}"] = f'=G{RT}-N(I{RT})'
 rc[f"J{RT}"].alignment = Alignment(horizontal="right", vertical="center")
 rs = RT + 2
 for col, t, n in (("A", "Receção das matérias-primas", "Raquel Ratado"), ("E", "Responsável pelas compras", ""), ("I", "Arquivo das faturas", "Florinda")):
     put(rc, f"{col}{rs}", t + (f"  ·  {n}" if n else ""), bold=True, color=TEAL, size=9)
     put(rc, f"{col}{rs + 2}", "Nome ____________  Assinatura ____________  Data ______", color=GREY, size=8)
-put(rc, f"A{rs + 4}", "O total A passa para a linha A das Contas finais. Não substitui o registo HACCP de receção.", color=GREY, size=8, italic=True)
+put(rc, f"A{rs + 4}", "O total A passa para a linha A das Contas finais. Linha sem valor faturado: conta como na requisição. Registo por preencher: A = H. Não substitui o registo HACCP de receção.", color=GREY, size=8, italic=True)
 rc.freeze_panes = f"A{R0}"
 imprimir(rc)
 
